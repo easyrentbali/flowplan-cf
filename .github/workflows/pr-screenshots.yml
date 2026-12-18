@@ -16,9 +16,7 @@
 name: PR screenshots
 
 on:
-  workflow_run:
-    workflows: [Browser specs]
-    types: [completed]
+  workflow_dispatch:
 
 permissions:
   contents: read

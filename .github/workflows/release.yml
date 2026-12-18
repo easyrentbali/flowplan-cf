@@ -22,6 +22,7 @@ on:
         options: [patch, minor, major]
         default: patch
 
+
 permissions:
   contents: write
   packages: write

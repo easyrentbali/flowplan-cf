@@ -26,6 +26,7 @@ on:
         description: Rebuild this release (e.g. 1.2.3); empty builds :beta
         type: string
         required: false
+
   workflow_call:
     inputs:
       version:
@@ -33,6 +34,7 @@ on:
         type: string
         required: false
         default: ""
+
 
 permissions:
   contents: read

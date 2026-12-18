@@ -14,11 +14,7 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  # A merge queue, should the ruleset ever use one.
-  merge_group:
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -27,6 +27,18 @@
 name: Infrastructure retry (reusable)
 
 on:
+  workflow_dispatch:
+    inputs:
+      run-id:
+        description: The id of the completed workflow run to look at (github.event.workflow_run.id)
+        type: string
+        required: true
+      ref:
+        description: The ref of yannicschuller/flowplan whose scripts/infra-retry.mjs decides
+        type: string
+        default: main
+
+
   workflow_call:
     inputs:
       run-id:
@@ -37,6 +49,7 @@ on:
         description: The ref of yannicschuller/flowplan whose scripts/infra-retry.mjs decides
         type: string
         default: main
+
 
 jobs:
   retry:

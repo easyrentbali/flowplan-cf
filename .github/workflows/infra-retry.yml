@@ -5,9 +5,7 @@
 name: Infrastructure retry
 
 on:
-  workflow_run:
-    workflows: [CI, Browser specs, Visual regression, Docker image, Beta image, Generated files, Helm chart]
-    types: [completed]
+  workflow_dispatch:
 
 permissions:
   contents: read

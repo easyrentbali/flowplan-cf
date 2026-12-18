@@ -13,16 +13,13 @@
 name: Visual regression
 
 on:
-  pull_request:
-  push:
-    branches: [main]
-  merge_group:
   workflow_dispatch:
     inputs:
       update:
         description: Make new baselines (commit on this branch, artifact "visual-baselines") instead of comparing
         type: boolean
         default: false
+
 
 permissions:
   contents: read

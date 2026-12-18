@@ -16,12 +16,8 @@
 name: Docs deploy
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/content/**"
-      - "docs/public/**"
   workflow_dispatch:
+
 
 permissions:
   contents: read

@@ -7,15 +7,7 @@
 name: Helm chart
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - deploy/helm/**
-      - .github/workflows/helm.yml
-  pull_request:
-    paths:
-      - deploy/helm/**
-      - .github/workflows/helm.yml
+  workflow_dispatch:
 
 permissions:
   contents: read

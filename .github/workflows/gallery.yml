@@ -10,10 +10,6 @@ name: UI gallery
 
 on:
   workflow_dispatch:
-  schedule:
-    # Nightly on the default branch (main), off the full hour and after the
-    # browser specs (02:23).
-    - cron: "47 3 * * *"
 
 permissions:
   contents: read

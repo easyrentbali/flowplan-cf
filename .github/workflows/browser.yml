@@ -17,19 +17,12 @@
 name: Browser specs
 
 on:
-  pull_request:
-  push:
-    branches: [main]
-  merge_group:
   workflow_dispatch:
     inputs:
       nightly:
         description: Every spec twice with a flake report, as at night
         type: boolean
         default: false
-  schedule:
-    # Nightly on the default branch (main), off the full hour.
-    - cron: "23 2 * * *"
 
 permissions:
   contents: read

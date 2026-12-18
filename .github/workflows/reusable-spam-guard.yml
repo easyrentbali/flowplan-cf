@@ -26,6 +26,18 @@
 name: Spam guard (reusable)
 
 on:
+  workflow_dispatch:
+    inputs:
+      maintainer:
+        description: GitHub login whose own edits are never checked
+        type: string
+        default: yannicschuller
+      ref:
+        description: The ref of yannicschuller/flowplan whose scripts/spam-guard.mjs decides
+        type: string
+        default: main
+
+
   workflow_call:
     inputs:
       maintainer:
@@ -36,6 +48,7 @@ on:
         description: The ref of yannicschuller/flowplan whose scripts/spam-guard.mjs decides
         type: string
         default: main
+
 
 jobs:
   guard:

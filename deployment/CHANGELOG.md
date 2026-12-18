@@ -15,3 +15,6 @@
 - Publish hosted HTTPS, native OIDC/recovery, role boundaries, R2 hash and container recreation evidence.
 - Add checkpointed browser control regression and record the fixed hosting expiry.
 - Remove synthetic identity fixtures, revoke their app sessions, and verify browser cleanup.
+
+## 0.1.3 — 2026-12-18
+- Require manual dispatch for all repository workflow entry points; preserve manual inputs and reusable helpers invoked by manually started workflows.

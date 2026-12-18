@@ -10,9 +10,6 @@ name: Site media
 
 on:
   workflow_dispatch:
-  schedule:
-    # Mondays, off the full hour and after the nightly UI gallery (03:47).
-    - cron: "37 4 * * 1"
 
 permissions:
   contents: read
