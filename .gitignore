@@ -13,3 +13,6 @@ gallery-out/
 test-results-e2ee/
 # The draw.io editor Flowplan ships (scripts/drawio-fetch.mjs, #454)
 vendor/
+/dist/
+.vinext/
+.cloudflare/

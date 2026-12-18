@@ -1,0 +1,61 @@
+npm notice run flowplan@0.15.0-erb.3 npx
+npm notice run 'vinext' check
+
+  vinext check
+
+  Scanning project...
+
+
+  vinext compatibility report
+  ========================================
+
+  Imports: 6/6 fully supported
+    ✓  next/server (62 files) — NextRequest, NextResponse, NextFetchEvent, userAgent, userAgentFromString, after, connection
+    ✓  next/headers (16 files)
+    ✓  next/navigation (11 files)
+    ✓  next/og (1 file) — ImageResponse via @vercel/og
+    ✓  next/dynamic (72 files)
+    ✓  next/error (1 file)
+
+  Config: 7/9 options supported
+    ~  images — remotePatterns, deviceSizes/imageSizes, qualities, localPatterns (production only) and SVG/CSP options honoured; resizing needs an optimizer via vinext({ images: { optimizer } }), images are served as-is otherwise; loader/loaderFile are ignored
+    ~  turbopack — resolveAlias and resolveExtensions are honoured; rules (loaders) are ignored
+    ✓  redirects
+    ✓  headers
+    ✓  env
+    ✓  output — 'export' mode and 'standalone' output (dist/standalone/server.js)
+    ✓  serverExternalPackages — externalized on the Node.js server; Cloudflare Workers and Nitro builds bundle them, since there are no node_modules at runtime
+    ✓  skipTrailingSlashRedirect
+    ✓  poweredByHeader — vinext never sends an X-Powered-By header
+
+  Libraries: 2/2 compatible
+    ✓  @radix-ui/react-dialog
+    ✓  zod
+
+  Project structure:
+    ✓  App Router (app/) — pageExtensions in next.config can't be read statically or differs between phases — files counted with vinext's default extensions
+    ✓  22 page(s)
+    ✓  1 layout(s)
+    ✓  12 route handler(s)
+    ✓  1 error boundary(ies)
+    ✓  1 not-found page(s)
+    ✓  proxy.ts (Next.js 16)
+    ~  ViewTransition (React canary API) — vinext auto-shims with a passthrough fallback, view transitions won't animate
+
+  ----------------------------------------
+  Overall: 94% compatible (22 supported, 3 partial, 0 issues)
+
+  Partial support (may need attention):
+    ~  images — remotePatterns, deviceSizes/imageSizes, qualities, localPatterns (production only) and SVG/CSP options honoured; resizing needs an optimizer via vinext({ images: { optimizer } }), images are served as-is otherwise; loader/loaderFile are ignored
+    ~  turbopack — resolveAlias and resolveExtensions are honoured; rules (loaders) are ignored
+    ~  ViewTransition (React canary API) — vinext auto-shims with a passthrough fallback, view transitions won't animate
+       components/database-view.tsx
+
+  Recommended next steps:
+    Run vinext init to set up your project automatically
+
+  Or manually:
+    1. Add "type": "module" to package.json
+    2. Install: npm install -D vinext vite @vitejs/plugin-react @vitejs/plugin-rsc react-server-dom-webpack
+    3. Create vite.config.ts with plugins: [vinext()]
+    4. Run: npx vite dev

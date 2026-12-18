@@ -1,0 +1,6 @@
+npm notice run typecheck
+npm notice run cf workers types && vp check --no-fmt --no-lint
+{
+  "path": ".cloudflare/types/index.d.ts"
+}
+pass: Found no type errors in 3 files (10.7s, 16 threads)

@@ -1,0 +1,2 @@
+npm notice run flowplan@0.15.0-erb.3 typecheck
+npm notice run tsc --noEmit

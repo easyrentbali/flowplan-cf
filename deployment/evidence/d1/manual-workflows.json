@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "files": 16,
+  "report": [
+    {
+      "file": ".github/workflows/beta.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/browser.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/docker.yml",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/docs-deploy.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/gallery.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/helm.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/infra-retry.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/pr-screenshots.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/regen.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/reusable-infra-retry.yml",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/reusable-spam-guard.yml",
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/site-media.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/spam-guard.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    },
+    {
+      "file": ".github/workflows/visual.yml",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "manualInputsPreserved": true,
+      "jobsPreserved": true
+    }
+  ]
+}

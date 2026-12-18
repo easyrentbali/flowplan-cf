@@ -1,0 +1,3043 @@
+{
+  "snapshotSHA256": "db6ba2b9c5504f0f2d0519ba09f84ccdcf470c144ba6b6e3c0c2c24b57313087",
+  "readOnly": true,
+  "customerValuesIncluded": false,
+  "integrity": true,
+  "schemaTables": 376,
+  "tables": [
+    {
+      "table": "access_requests",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 418,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_access_rules",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 291,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_auto_dirty",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 101,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_blocks",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 172,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_cell_jobs",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 368,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_cell_meta",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 340,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_embed_dirty",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 110,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_embeddings",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 253,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_instance",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 163,
+      "estimatedMaximumRowBytes": 565,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_meta",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 62,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_model_rules",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 279,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_quota_after_usage",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 247,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_quota_alerts",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 100,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_quota_rules",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 317,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_quota_usage",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 322,
+      "estimatedMaximumRowBytes": 86,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_user_policy",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 117,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ai_user_settings",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 197,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "anonymous_uploads",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 94,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "api_tokens",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 385,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "app_devices",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 225,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "audit",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 136,
+      "estimatedMaximumRowBytes": 178,
+      "oversizedCells": []
+    },
+    {
+      "table": "auth_challenges",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 130,
+      "estimatedMaximumRowBytes": 120,
+      "oversizedCells": []
+    },
+    {
+      "table": "auth_tokens",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 162,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "automation_runs",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 154,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "background_jobs",
+      "columns": 15,
+      "virtual": false,
+      "schemaBytes": 452,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "bibliography",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 223,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "branding_assets",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 235,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "brandings",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 315,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "cache_versions",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 85,
+      "estimatedMaximumRowBytes": 50,
+      "oversizedCells": []
+    },
+    {
+      "table": "caldav_accesses",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 253,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "caldav_profile_links",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 172,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "calendar_connections",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 336,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "calendar_feeds",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 252,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "calendar_oauth_flows",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 226,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "calendar_sync_items",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 311,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "calendar_sync_mappings",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 565,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_answer_tickets",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 245,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_app_tokens",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 390,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_attendance",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 241,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_consents",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 242,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_devices",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 338,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_guest_consents",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 257,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_guest_links",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 335,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_history",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 275,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_history_rings",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 298,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_members",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 386,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_page_shares",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 268,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_poll_votes",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 194,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_polls",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 320,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_question_votes",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 201,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_questions",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 245,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_recordings",
+      "columns": 20,
+      "virtual": false,
+      "schemaBytes": 645,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "call_rings",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 217,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "calls",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 412,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "capture_targets",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 269,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "card_events",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 449,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "card_states",
+      "columns": 21,
+      "virtual": false,
+      "schemaBytes": 844,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "carddav_accesses",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 232,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "carddav_profile_links",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 210,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "cell_search",
+      "columns": 4,
+      "virtual": true,
+      "schemaBytes": 137,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "cell_search_config",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 65,
+      "estimatedMaximumRowBytes": 15,
+      "oversizedCells": []
+    },
+    {
+      "table": "cell_search_content",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 74,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "cell_search_data",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 67,
+      "estimatedMaximumRowBytes": 15,
+      "oversizedCells": []
+    },
+    {
+      "table": "cell_search_docsize",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 67,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "cell_search_idx",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 89,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_admins",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 270,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_attachments",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 231,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_channels",
+      "columns": 26,
+      "virtual": false,
+      "schemaBytes": 788,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_links",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 285,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_members",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 272,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_messages",
+      "columns": 23,
+      "virtual": false,
+      "schemaBytes": 643,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_reactions",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 247,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_reads",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 347,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_reminders",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 229,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_scheduled",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 342,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "chat_webhooks",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 319,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "collection_order",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 222,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "collections",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 369,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "comment_reactions",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 245,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "comments",
+      "columns": 20,
+      "virtual": false,
+      "schemaBytes": 470,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "contact_ldap_links",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 333,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "contact_ldap_sources",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 280,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "content_reports",
+      "columns": 21,
+      "virtual": false,
+      "schemaBytes": 469,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "counters",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 77,
+      "estimatedMaximumRowBytes": 21,
+      "oversizedCells": []
+    },
+    {
+      "table": "custom_domains",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 237,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "dashboards",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 163,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "data_migrations",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 71,
+      "estimatedMaximumRowBytes": 35,
+      "oversizedCells": []
+    },
+    {
+      "table": "databases",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 233,
+      "estimatedMaximumRowBytes": 3569,
+      "oversizedCells": []
+    },
+    {
+      "table": "date_reminders",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 460,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "deadman_switches",
+      "columns": 17,
+      "virtual": false,
+      "schemaBytes": 796,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "demo_starts",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 67,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "directory_group_members",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 183,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "directory_status",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 99,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "doc_tasks",
+      "columns": 15,
+      "virtual": false,
+      "schemaBytes": 367,
+      "estimatedMaximumRowBytes": 668,
+      "oversizedCells": []
+    },
+    {
+      "table": "document_authors",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 294,
+      "estimatedMaximumRowBytes": 160,
+      "oversizedCells": []
+    },
+    {
+      "table": "documents",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 189,
+      "estimatedMaximumRowBytes": 1459462,
+      "oversizedCells": []
+    },
+    {
+      "table": "doi_cache",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 91,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "e2ee_identities",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 270,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "e2ee_snapshots",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 206,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "e2ee_space_keys",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 288,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "e2ee_updates",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 217,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "editor_presence",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 403,
+      "estimatedMaximumRowBytes": 189,
+      "oversizedCells": []
+    },
+    {
+      "table": "emergency_contacts",
+      "columns": 15,
+      "virtual": false,
+      "schemaBytes": 557,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "emergency_keys",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 310,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "error_digest_state",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 192,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "error_groups",
+      "columns": 14,
+      "virtual": false,
+      "schemaBytes": 459,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "favorites",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 151,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "file_credits",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 316,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "file_ink",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 241,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "file_ink_versions",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 209,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "file_links",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 233,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "file_texts",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 201,
+      "estimatedMaximumRowBytes": 63385,
+      "oversizedCells": []
+    },
+    {
+      "table": "files",
+      "columns": 16,
+      "virtual": false,
+      "schemaBytes": 330,
+      "estimatedMaximumRowBytes": 321,
+      "oversizedCells": []
+    },
+    {
+      "table": "form_blocked",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 154,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "form_challenges",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 74,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "form_drafts",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 256,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "form_senders",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 92,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "form_submissions",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 102,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "forms",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 217,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "getting_started",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 295,
+      "estimatedMaximumRowBytes": 131,
+      "oversizedCells": []
+    },
+    {
+      "table": "git_backlinks",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 228,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "git_links",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 302,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "grants",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 159,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "group_limits",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 112,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "group_members",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 163,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "groups",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 121,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "home_defaults",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 166,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "home_layouts",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 208,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "idempotency_keys",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 371,
+      "estimatedMaximumRowBytes": 412,
+      "oversizedCells": []
+    },
+    {
+      "table": "inbound_addresses",
+      "columns": 15,
+      "virtual": false,
+      "schemaBytes": 579,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inbound_deliveries",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 77,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inbound_messages",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 220,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inbound_review",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 287,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inbound_sender_hits",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 99,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inbox_sort_history",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 245,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inbox_sort_rules",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 229,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inline_messages",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 439,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inline_reactions",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 233,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "inline_threads",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 375,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "instance_banner_seen",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 265,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "instance_banners",
+      "columns": 14,
+      "virtual": false,
+      "schemaBytes": 387,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "instance_settings",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 72,
+      "estimatedMaximumRowBytes": 80,
+      "oversizedCells": []
+    },
+    {
+      "table": "instance_state",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 69,
+      "estimatedMaximumRowBytes": 4968076,
+      "oversizedCells": [
+        {
+          "column": "value",
+          "bytes": 4968046
+        }
+      ]
+    },
+    {
+      "table": "invite_grants",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 229,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "invite_links",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 431,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "invites",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 231,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "issue_comment_links",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 220,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "issue_connections",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 495,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "issue_links",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 411,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "issue_sync_maps",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 289,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "issue_sync_queue",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 135,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "journal_day_meta",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 221,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "journal_drafts",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 183,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "journal_entries",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 193,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "journal_settings",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 228,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "journal_templates",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 190,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "journal_unlocks",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 203,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ldap_accounts",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 319,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "local_accounts",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 312,
+      "estimatedMaximumRowBytes": 230,
+      "oversizedCells": []
+    },
+    {
+      "table": "login_failures",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 66,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "mail_queue",
+      "columns": 19,
+      "virtual": false,
+      "schemaBytes": 368,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "meeting_notes",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 254,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "meeting_reminders",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 320,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "meetings",
+      "columns": 18,
+      "virtual": false,
+      "schemaBytes": 612,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "members",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 231,
+      "estimatedMaximumRowBytes": 78,
+      "oversizedCells": []
+    },
+    {
+      "table": "messenger_deliveries",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 462,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "messenger_settings",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 183,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "messenger_targets",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 580,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_ai",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 200,
+      "estimatedMaximumRowBytes": 39,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_ai_usage",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 510,
+      "estimatedMaximumRowBytes": 180,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_calls_open",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 309,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_comms_day",
+      "columns": 17,
+      "virtual": false,
+      "schemaBytes": 678,
+      "estimatedMaximumRowBytes": 130,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_day",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 188,
+      "estimatedMaximumRowBytes": 58,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_hour",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 225,
+      "estimatedMaximumRowBytes": 119,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_minute",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 173,
+      "estimatedMaximumRowBytes": 91,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_push",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 153,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_routes",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 226,
+      "estimatedMaximumRowBytes": 132,
+      "oversizedCells": []
+    },
+    {
+      "table": "metrics_server",
+      "columns": 32,
+      "virtual": false,
+      "schemaBytes": 954,
+      "estimatedMaximumRowBytes": 342,
+      "oversizedCells": []
+    },
+    {
+      "table": "mobile_devices",
+      "columns": 14,
+      "virtual": false,
+      "schemaBytes": 586,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "mobile_focus",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 142,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "mobile_live_activities",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 286,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "mobile_push_relay",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 217,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "mobile_widget_push",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 224,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "my_task_properties",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 240,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "my_task_targets",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 327,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notebook_recordings",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 304,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notebook_sheet_trash",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 205,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notebook_sheets",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 350,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notebook_stickers",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 311,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notebook_templates",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 424,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notebooks",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 215,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notification_defaults",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 163,
+      "estimatedMaximumRowBytes": 46,
+      "oversizedCells": []
+    },
+    {
+      "table": "notification_prefs",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 300,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notification_targets",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 135,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "notifications",
+      "columns": 19,
+      "virtual": false,
+      "schemaBytes": 343,
+      "estimatedMaximumRowBytes": 571,
+      "oversizedCells": []
+    },
+    {
+      "table": "offline_changes",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 131,
+      "estimatedMaximumRowBytes": 80,
+      "oversizedCells": []
+    },
+    {
+      "table": "offline_log",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 85,
+      "estimatedMaximumRowBytes": 16,
+      "oversizedCells": []
+    },
+    {
+      "table": "oidc_flows",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 226,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "oidc_pending_links",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 370,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ops_alerts",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 136,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "ops_events",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 63,
+      "estimatedMaximumRowBytes": 21,
+      "oversizedCells": []
+    },
+    {
+      "table": "ops_workers",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 106,
+      "estimatedMaximumRowBytes": 18,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_edits",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 195,
+      "estimatedMaximumRowBytes": 80,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_follows",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 205,
+      "estimatedMaximumRowBytes": 80,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_ink",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 321,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_ink_versions",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 239,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_property_defs",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 328,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_property_values",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 226,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_record_origins",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 164,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_reminders",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 388,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_tag_links",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 217,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_tags",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 350,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_view_prefs",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 373,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "page_visits",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 211,
+      "estimatedMaximumRowBytes": 209033,
+      "oversizedCells": []
+    },
+    {
+      "table": "pages",
+      "columns": 36,
+      "virtual": false,
+      "schemaBytes": 942,
+      "estimatedMaximumRowBytes": 628,
+      "oversizedCells": []
+    },
+    {
+      "table": "passkeys",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 280,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "pdf_templates",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 485,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "pending_file_deletions",
+      "columns": 1,
+      "virtual": false,
+      "schemaBytes": 56,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "personal_task_pages",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 288,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "plugins",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 415,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "presence",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 90,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "print_snapshots",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 217,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "public_share_events",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 134,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "publication_pages",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 164,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "publication_themes",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 157,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "publications",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 348,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "push_deliveries",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 360,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "push_identity_keys",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 179,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "push_live_queue",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 227,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "push_subscriptions",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 298,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "push_tests",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 231,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "rack_device_templates",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 260,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "record_share_fields",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 116,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "record_share_requests",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 133,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "record_shares",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 487,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "record_views",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 246,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "recovery_codes",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 160,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "relation_changes",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 126,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "relation_endpoints",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 180,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "relation_initializations",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 140,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "relation_sync_control",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 105,
+      "estimatedMaximumRowBytes": 16,
+      "oversizedCells": []
+    },
+    {
+      "table": "replay_guard",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 98,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "requester_known",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 180,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "requester_mails",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 239,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "requester_threads",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 173,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "restart_events",
+      "columns": 16,
+      "virtual": false,
+      "schemaBytes": 384,
+      "estimatedMaximumRowBytes": 632,
+      "oversizedCells": []
+    },
+    {
+      "table": "review_log",
+      "columns": 20,
+      "virtual": false,
+      "schemaBytes": 657,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_activity",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 249,
+      "estimatedMaximumRowBytes": 167,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_activity_queue",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 197,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_changes",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 166,
+      "estimatedMaximumRowBytes": 124,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_counters",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 112,
+      "estimatedMaximumRowBytes": 44,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_documents",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 195,
+      "estimatedMaximumRowBytes": 181254,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_favorites",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 269,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_grants",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 266,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_preview_dirty",
+      "columns": 1,
+      "virtual": false,
+      "schemaBytes": 93,
+      "estimatedMaximumRowBytes": 36,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_previews",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 144,
+      "estimatedMaximumRowBytes": 98492,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_seq",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 110,
+      "estimatedMaximumRowBytes": 52,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_sla",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 361,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_snapshots",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 242,
+      "estimatedMaximumRowBytes": 81757,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_status_log",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 186,
+      "estimatedMaximumRowBytes": 160,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_templates",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 244,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "row_trash",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 246,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "rows",
+      "columns": 16,
+      "virtual": false,
+      "schemaBytes": 531,
+      "estimatedMaximumRowBytes": 63969,
+      "oversizedCells": []
+    },
+    {
+      "table": "sample_spaces",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 318,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "saved_searches",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 343,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_actions",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 327,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_attendees",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 375,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_guests",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 324,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_meetings",
+      "columns": 23,
+      "virtual": false,
+      "schemaBytes": 770,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_occurrences",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 253,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_poll_slots",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 212,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_poll_votes",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 229,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sched_sent",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 156,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "scim_group_members",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 224,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "scim_groups",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 215,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "scim_requests",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 194,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "scim_tokens",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 217,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "scim_users",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 330,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_dirty",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 108,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_index",
+      "columns": 4,
+      "virtual": true,
+      "schemaBytes": 130,
+      "estimatedMaximumRowBytes": 141338,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_index_config",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 66,
+      "estimatedMaximumRowBytes": 15,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_index_content",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 75,
+      "estimatedMaximumRowBytes": 141346,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_index_data",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 68,
+      "estimatedMaximumRowBytes": 4060,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_index_docsize",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 68,
+      "estimatedMaximumRowBytes": 15,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_index_idx",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 90,
+      "estimatedMaximumRowBytes": 26,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_meta",
+      "columns": 1,
+      "virtual": false,
+      "schemaBytes": 46,
+      "estimatedMaximumRowBytes": 12,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_state",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 84,
+      "estimatedMaximumRowBytes": 16,
+      "oversizedCells": []
+    },
+    {
+      "table": "search_visits",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 263,
+      "estimatedMaximumRowBytes": 205,
+      "oversizedCells": []
+    },
+    {
+      "table": "security_blocks",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 228,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "security_events",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 379,
+      "estimatedMaximumRowBytes": 192,
+      "oversizedCells": []
+    },
+    {
+      "table": "security_incidents",
+      "columns": 14,
+      "virtual": false,
+      "schemaBytes": 384,
+      "estimatedMaximumRowBytes": 267,
+      "oversizedCells": []
+    },
+    {
+      "table": "sessions",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 363,
+      "estimatedMaximumRowBytes": 307,
+      "oversizedCells": []
+    },
+    {
+      "table": "share_link_pages",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 186,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "share_links",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 379,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "share_live",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 193,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "share_live_requests",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 81,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "share_requests",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 124,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "share_uploads",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 154,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "shared_comments",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 267,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "sidebar_state",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 253,
+      "estimatedMaximumRowBytes": 122,
+      "oversizedCells": []
+    },
+    {
+      "table": "snapshots",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 286,
+      "estimatedMaximumRowBytes": 512788,
+      "oversizedCells": []
+    },
+    {
+      "table": "space_git_exports",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 408,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "space_protection",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 191,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "space_trash_pages",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 185,
+      "estimatedMaximumRowBytes": 72,
+      "oversizedCells": []
+    },
+    {
+      "table": "space_unlocks",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 234,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "spaces",
+      "columns": 23,
+      "virtual": false,
+      "schemaBytes": 740,
+      "estimatedMaximumRowBytes": 251,
+      "oversizedCells": []
+    },
+    {
+      "table": "sso_group_reports",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 298,
+      "estimatedMaximumRowBytes": 149,
+      "oversizedCells": []
+    },
+    {
+      "table": "sso_mappings",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 292,
+      "estimatedMaximumRowBytes": 109,
+      "oversizedCells": []
+    },
+    {
+      "table": "sso_sources",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 253,
+      "estimatedMaximumRowBytes": 95,
+      "oversizedCells": []
+    },
+    {
+      "table": "staged_uploads",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 261,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "storage_queue",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 136,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "storage_sealed",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 70,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "storage_state",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 69,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "study_cards",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 316,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "study_dirty",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 96,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "study_prefs",
+      "columns": 16,
+      "virtual": false,
+      "schemaBytes": 433,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "task_done_log",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 219,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "task_reminders",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 188,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "telegram_links",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 205,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "template_files",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 232,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "templates",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 326,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "text_link_dirty",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 122,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "text_links",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 145,
+      "estimatedMaximumRowBytes": 74,
+      "oversizedCells": []
+    },
+    {
+      "table": "ticket_messages",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 169,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "tickets",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 206,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "time_billing",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 137,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "time_entries",
+      "columns": 11,
+      "virtual": false,
+      "schemaBytes": 311,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "time_rates",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 262,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "today_favorites",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 218,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "transcription_reservations",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 211,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "transcription_usage",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 212,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "two_way_relations",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 229,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "unconfirmed_deletions",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 206,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "upstream_failures",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 391,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "user_avatars",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 175,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "user_identities",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 294,
+      "estimatedMaximumRowBytes": 236,
+      "oversizedCells": []
+    },
+    {
+      "table": "user_shortcuts",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 156,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "user_status",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 226,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "user_totp",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 269,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "users",
+      "columns": 65,
+      "virtual": false,
+      "schemaBytes": 1472,
+      "estimatedMaximumRowBytes": 323,
+      "oversizedCells": []
+    },
+    {
+      "table": "video_clips",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 261,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "webhook_deliveries",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 287,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "webhook_messages",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 242,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "webhooks",
+      "columns": 13,
+      "virtual": false,
+      "schemaBytes": 375,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "weekly_digests",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 246,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_card_dirty",
+      "columns": 1,
+      "virtual": false,
+      "schemaBytes": 61,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_cards",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 198,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_estimate_votes",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 275,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_estimation",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 146,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_mention_notices",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 256,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_presence",
+      "columns": 6,
+      "virtual": false,
+      "schemaBytes": 253,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_private",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 252,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_private_clients",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 291,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_private_parts",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 283,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboard_templates",
+      "columns": 7,
+      "virtual": false,
+      "schemaBytes": 338,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "whiteboards",
+      "columns": 4,
+      "virtual": false,
+      "schemaBytes": 196,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "widget_counter_days",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 182,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "widget_focus",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 261,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "widget_push_dirty",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 138,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_ai_usage",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 169,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_approvals",
+      "columns": 12,
+      "virtual": false,
+      "schemaBytes": 459,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_credentials",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 316,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_drafts",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 182,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_events",
+      "columns": 16,
+      "virtual": false,
+      "schemaBytes": 390,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_hooks",
+      "columns": 10,
+      "virtual": false,
+      "schemaBytes": 362,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_mail_usage",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 170,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_notices",
+      "columns": 5,
+      "virtual": false,
+      "schemaBytes": 238,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_runs",
+      "columns": 20,
+      "virtual": false,
+      "schemaBytes": 648,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_steps",
+      "columns": 21,
+      "virtual": false,
+      "schemaBytes": 662,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_triggers",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 303,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflow_versions",
+      "columns": 8,
+      "virtual": false,
+      "schemaBytes": 282,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workflows",
+      "columns": 15,
+      "virtual": false,
+      "schemaBytes": 634,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workspace_activity",
+      "columns": 3,
+      "virtual": false,
+      "schemaBytes": 218,
+      "estimatedMaximumRowBytes": 80,
+      "oversizedCells": []
+    },
+    {
+      "table": "workspace_fonts",
+      "columns": 9,
+      "virtual": false,
+      "schemaBytes": 374,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workspace_guests",
+      "columns": 2,
+      "virtual": false,
+      "schemaBytes": 211,
+      "estimatedMaximumRowBytes": 0,
+      "oversizedCells": []
+    },
+    {
+      "table": "workspaces",
+      "columns": 16,
+      "virtual": false,
+      "schemaBytes": 419,
+      "estimatedMaximumRowBytes": 100,
+      "oversizedCells": []
+    }
+  ],
+  "blockers": [
+    {
+      "table": "instance_state",
+      "kind": "estimatedRowBytes",
+      "actual": 4968076,
+      "limit": 1900000
+    },
+    {
+      "table": "instance_state",
+      "kind": "cellBytes",
+      "column": "value",
+      "actual": 4968046,
+      "limit": 1900000
+    }
+  ],
+  "readyForDirectImport": false,
+  "notes": [
+    "Row size is a conservative payload estimate; hosted D1 import must independently verify actual limits.",
+    "This does not check query dialects, triggers, application transaction behavior or runtime parity.",
+    "Oversized contents must retain their exact bytes in private R2 with verified metadata; never truncate."
+  ]
+}

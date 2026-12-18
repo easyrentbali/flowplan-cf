@@ -1,0 +1,22 @@
+{
+  "name": "flowplan-cf-framework-tooling",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "vinext": "1.4.9",
+    "@vinext/cloudflare": "1.5.1",
+    "@cloudflare/vite-plugin": "2.0.0",
+    "cf": "1.1.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1",
+    "@vitejs/plugin-react": "6.0.0",
+    "@vitejs/plugin-rsc": "0.5.37",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "fflate": "0.7.5"
+  }
+}

@@ -45,7 +45,11 @@
     "regen:docs": "node scripts/docs-reference.mjs && node scripts/help-docs.mjs",
     "move": "node scripts/move.mjs",
     "marketplace-official": "node --import tsx scripts/marketplace-official.mjs",
-    "shortcut-cards": "node --import tsx scripts/shortcut-cards.mjs"
+    "shortcut-cards": "node --import tsx scripts/shortcut-cards.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vp build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "engines": {
     "node": ">=24"
@@ -123,7 +127,10 @@
     "yauzl": "^3.4.0",
     "yazl": "^3.3.1",
     "yjs": "^13.6.33",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "vinext": "1.4.9",
+    "react-server-dom-webpack": "19.3.1",
+    "@vinext/cloudflare": "1.5.1"
   },
   "devDependencies": {
     "@babel/parser": "^8.1.3",
@@ -144,7 +151,17 @@
     "fast-check": "4.11.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "@vitejs/plugin-react": "6.0.0",
+    "@vitejs/plugin-rsc": "0.5.37",
+    "@cloudflare/vite-plugin": "2.0.0",
+    "cf": "1.1.0",
+    "vite-plus": "1.11.1"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "fflate": "0.7.5"
+  }
 }

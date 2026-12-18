@@ -26,3 +26,10 @@
 - Add a native D1 client with atomic statement plans, durable operation reservations, receipt reconciliation and guarded change counts.
 - Reject unsupported callback transactions explicitly; the full application is not yet wired to D1.
 - Research current Vinext, Payload and Mailflare implementations and retain the source-pinned port plan.
+
+## 0.2.1 — 2026-12-18 (native port in progress)
+- Add pinned Vinext Workers build configuration while preserving ordinary Next standalone builds.
+- Use the optional SSH CPU detection fallback and patch the transitive fflate archive-parser advisory.
+- Record native hosted D1/R2 verification, source admission limits and zero active container state.
+- Keep PostgreSQL exports and verify-only connections read-only; schema creation is limited to admitted writable destinations.
+- Add a read-only D1 source guard that blocks oversized/dynamic values and overwide tables without exporting row contents.

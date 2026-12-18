@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="D1 atomic command commits writes and receipt together, and duplicate identity replays only the receipt" time="0.009137" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="a later failure rolls back earlier business writes and leaves the operation pending for reconciliation" time="0.002108" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="optimistic precondition failure rolls back the entire batch" time="0.001196" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="a lost committed response is resolved by its receipt without sending the writes again" time="0.001166" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="an uncertain reservation never admits business writes, including on a later request" time="0.000984" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="identical concurrent operation identities execute the mutation once; conflicting content is refused" time="0.001488" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="binary values preserve byte offsets and BLOB responses normalize to Uint8Array" time="0.000568" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="unsupported transaction callbacks fail before executing any application code" time="0.000401" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="D1 input budgets and explicit transaction control fail before remote admission" time="0.002652" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<!-- tests 9 -->
+	<!-- suites 0 -->
+	<!-- pass 9 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 108.870856 -->
+</testsuites>

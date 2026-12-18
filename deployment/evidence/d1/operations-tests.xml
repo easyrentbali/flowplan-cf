@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="valid SQLite data passes offline D1 admission without exporting its values" time="0.035248" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/d1-admission.test.mjs"/>
+	<testcase name="dynamic-type oversized values block import and retain only schema/size facts" time="0.053293" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/d1-admission.test.mjs"/>
+	<testcase name="wide tables block D1 admission and quoted identifiers remain safe" time="0.034571" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/d1-admission.test.mjs"/>
+	<testcase name="expired trials cannot start a new container and retain external data" time="0.000770" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/runtime.test.mjs"/>
+	<testcase name="one stable singleton and authenticated recreation control" time="0.000187" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/runtime.test.mjs"/>
+	<testcase name="startup requires external SQL,objects and stable secrets" time="0.000250" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/runtime.test.mjs"/>
+	<testcase name="trial public provenance is sanitized and host restricted" time="0.021165" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/worker.test.mjs"/>
+	<testcase name="expiration blocks startup, destroys running container and alarm stops it" time="0.000454" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/worker.test.mjs"/>
+	<testcase name="recreation needs bearer authorization and preserves external storage" time="0.001047" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/worker.test.mjs"/>
+	<testcase name="requests start one container and forward trusted canonical headers" time="0.001919" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/worker.test.mjs"/>
+	<testcase name="runtime failures give a bounded retry response without internals" time="0.000381" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/worker.test.mjs"/>
+	<testcase name="unready ports fail without forwarding an application request" time="0.002965" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/worker.test.mjs"/>
+	<testcase name="retired container mode stops the instance and rejects startup" time="0.000412" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/worker.test.mjs"/>
+	<!-- tests 13 -->
+	<!-- suites 0 -->
+	<!-- pass 13 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 171.770434 -->
+</testsuites>

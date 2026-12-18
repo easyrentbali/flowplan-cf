@@ -8,12 +8,33 @@
   "ownedPaths": [
     "deployment/",
     "tasks/learnings.md",
-    "docs/session-summaries/2026-12-18-flowplan-cloudflare.md"
+    "docs/session-summaries/2026-12-18-flowplan-cloudflare.md",
+    "lib/db-driver/",
+    "lib/cluster/",
+    "docs/plans/2026-12-18-d1-workers/",
+    "package.json",
+    "package-lock.json",
+    "next.config.ts",
+    "next-env.d.ts",
+    "tsconfig.json",
+    "vite.config.ts",
+    "cloudflare.config.ts",
+    ".gitignore",
+    "scripts/db-migrate.mjs",
+    "tests/db-d1.test.ts"
   ],
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "2f50eaf0581dc8468f6ef2b4d62b007c67462110",
+  "currentSource": "7bcd4e6bb35dce8477f2268a2350a97366543ec3",
   "runtimeSource": "64ce9dd8cd8a85da1368d6aa0f859b05abd2565e",
-  "pushStatus": "verified on origin/main for current implementation; final evidence commit published at handoff"
+  "pushStatus": "verified on origin/main for current implementation; final evidence commit published at handoff",
+  "requestedTarget": {
+    "runtime": "Cloudflare Workers",
+    "database": "D1",
+    "files": "R2",
+    "containers": false,
+    "postgres": false,
+    "zeroExtraCost": "Requested constraint; must verify actual included usage and runtime suitability"
+  }
 }

@@ -1,0 +1,27 @@
+{
+  "anonymousDenied": 401,
+  "result": {
+    "applicationReady": false,
+    "bookmarkPresent": true,
+    "cases": [
+      "atomic guarded writes",
+      "duplicate receipt replay without duplicate mutation",
+      "conflicting operation identity refused",
+      "failed later write rolls back earlier write",
+      "pending failure receipt retained",
+      "binary parameters and results",
+      "oversized synthetic R2 value with D1 reference"
+    ],
+    "containers": false,
+    "database": "D1",
+    "entries": 1,
+    "finalBalance": 13,
+    "passed": true,
+    "r2Bytes": 4968046,
+    "r2SHA256": "a66ebfdc8ccf289c16592228a3acf519c9914c79fb4406a3ec7033e9d1f8ebc1",
+    "runtime": "Workers",
+    "source": "7bcd4e6bb35dce8477f2268a2350a97366543ec3",
+    "syntheticOnly": true
+  },
+  "status": 200
+}

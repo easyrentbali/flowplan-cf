@@ -228,6 +228,40 @@
         "deployment/evidence/acceptance.json"
       ],
       "blockers": []
+    },
+    {
+      "id": "FP-20",
+      "expected": "Cloudflare Workers only; no container execution and no PostgreSQL dependency",
+      "status": "in_progress",
+      "evidence": [
+        "deployment/evidence/d1/container-retirement.json"
+      ],
+      "blockers": [
+        "Full Flowplan runtime and D1 command wiring are not complete"
+      ]
+    },
+    {
+      "id": "FP-21",
+      "expected": "D1 adapter preserves Flowplan data, atomicity, concurrency and rollback; R2 retains files",
+      "status": "in_progress",
+      "evidence": [
+        "deployment/evidence/d1/hosted-native-contract.json",
+        "deployment/evidence/d1/client-tests.xml"
+      ],
+      "blockers": [
+        "Native atomic-plan adapter verified; 249 textual callback-transaction call sites require semantic porting",
+        "Existing Notion sync receipt exceeds D1 row limit; preserve in R2 without truncation"
+      ]
+    },
+    {
+      "id": "FP-22",
+      "expected": "Research current upstream Payload/Mailflare and Cloudflare changes with source-pinned findings",
+      "status": "verified",
+      "evidence": [
+        "docs/plans/2026-12-18-d1-workers/research.md",
+        "deployment/evidence/d1/vinext-check.txt"
+      ],
+      "blockers": []
     }
   ],
   "limitations": [
@@ -272,5 +306,15 @@
       "implementationSource": "2f50eaf0581dc8468f6ef2b4d62b007c67462110",
       "pushStatus": "verified"
     }
+  },
+  "nativeD1": {
+    "databaseId": "8c752094-9ce9-49ba-a10b-5b0ebb515115",
+    "worker": "flowplan-cf-d1-preview",
+    "url": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
+    "version": "448c3e26-ecee-44ad-8118-ee4a919ab3dd",
+    "source": "7bcd4e6bb35dce8477f2268a2350a97366543ec3",
+    "contract": "verified",
+    "fullApplication": "pending",
+    "containersActive": 0
   }
 }

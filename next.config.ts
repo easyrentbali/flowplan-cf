@@ -53,7 +53,7 @@ const config: NextConfig = {
   // The CI checks types; image builds there set FLOWPLAN_SKIP_TYPECHECK=1 so
   // the check does not run again per architecture.
   typescript: { ignoreBuildErrors: process.env.FLOWPLAN_SKIP_TYPECHECK === "1" },
-  output: "standalone",
+  output: process.env.FLOWPLAN_RUNTIME === "workers" ? undefined : "standalone",
   ...(deployment
     ? {
         deploymentId: deployment,

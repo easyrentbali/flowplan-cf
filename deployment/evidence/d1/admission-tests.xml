@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="valid SQLite data passes offline D1 admission without exporting its values" time="0.041418" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/d1-admission.test.mjs"/>
+	<testcase name="dynamic-type oversized values block import and retain only schema/size facts" time="0.050624" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/d1-admission.test.mjs"/>
+	<testcase name="wide tables block D1 admission and quoted identifiers remain safe" time="0.038515" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/tests/d1-admission.test.mjs"/>
+	<!-- tests 3 -->
+	<!-- suites 0 -->
+	<!-- pass 3 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 177.945735 -->
+</testsuites>

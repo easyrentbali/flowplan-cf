@@ -22,3 +22,9 @@ Current status: HTTPS and scoped hosted acceptance passed on Worker source 64ce9
 
 
 Hosted evidence: [acceptance](evidence/acceptance.json), [provenance](evidence/provenance.json), and [session handoff](../../docs/session-summaries/2026-12-18-flowplan-cloudflare.md). The CF copy is independent; changes do not sync with plan-test. After trial expiry, the Worker returns 503 and its alarm destroys the disposable container. PostgreSQL and R2 retain their data. To continue, agree a metered budget and deliberately replace the fixed deadline; the deployment helper refuses silently extending an expired receipt.
+
+
+## Superseding native-port status — December 18, 2026
+The user selected Workers+D1+R2 and no containers. Container startup is now disabled and provider readback shows zero active instances; plan-cf displays a migration notice, while plan-test remains available. The independent PostgreSQL/R2 copy is retained for recovery and fresh migration, not silently deleted. All16workflow entry points now require manual dispatch.
+
+The protected native contract Worker is https://flowplan-cf-d1-preview.vonzbern.workers.dev/status. It has no container/deadline and explicitly reports applicationReady:false. Its D1 atomicity/idempotency/rollback/BLOB and oversized-value R2 checks passed. The full app now builds for Workers and passes typechecks/fast guards, but its interactive transactions and filesystem/background duties are not yet converted. Do not deploy the full app or remove data safeguards based solely on those builds. Current plan: docs/plans/2026-12-18-d1-workers/.

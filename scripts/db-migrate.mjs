@@ -75,10 +75,12 @@ const numbered = (sql) => {
   let n = 0;
   return sql.replace(/\?/g, () => `$${++n}`);
 };
-async function postgres(url) {
+async function postgres(url, { createSchema = false } = {}) {
   const client = new pg.Client({ connectionString: url, types, options: `-c search_path=${pgSchemaName}` });
   await client.connect();
-  await client.query(`CREATE SCHEMA IF NOT EXISTS ${quoteIdent(pgSchemaName)}`);
+  // Export/verification opens a source that may be strictly read-only.
+  // Schema creation belongs only to an admitted writable destination.
+  if (createSchema) await client.query(`CREATE SCHEMA IF NOT EXISTS ${quoteIdent(pgSchemaName)}`);
   return {
     client,
     // The small interface ensurePostgresSchema needs.
@@ -206,7 +208,7 @@ async function sqliteToPostgres(file, url) {
   const version = Number(d.prepare("PRAGMA user_version").get().user_version);
   if (version !== schema.sqliteVersion)
     throw new Error(`${file} has schema ${version}, this version writes ${schema.sqliteVersion}: start this Flowplan version on it once (or use the matching version of the tool).`);
-  const p = await postgres(url);
+  const p = await postgres(url, { createSchema: !verifyOnly });
   const readSqlite = (t) => sqliteBatches(d, t);
   const readPg = (t) => pgBatches(p, t);
   if (!verifyOnly) {
