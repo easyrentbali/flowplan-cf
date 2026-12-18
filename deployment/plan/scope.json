@@ -28,9 +28,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
+  "currentSource": "d50cd61fb03449ea2e524f0a7f14522731fd1af4",
   "runtimeSource": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
-  "pushStatus": "3a84435c8 verified on origin/main; checkpointed migration helper/evidence pending next scoped publication",
+  "pushStatus": "d50cd61fb verified on origin/main; current inventory/readback evidence pending publication",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",

@@ -18,3 +18,7 @@ D1 limits: https://developers.cloudflare.com/d1/platform/limits/. The source sna
 
 ## Decision and remaining work
 The user selected Workers+D1+R2 with no containers/PostgreSQL. Implement a native D1 client and atomic command plans; do not wire an incomplete interactive transaction shim into the app. Preserve original frontend/data/auth. The separate test endpoint validates platform primitives only; no full Flowplan acceptance claim follows. Existing plan-test is the available app while plan-cf container admission is retired.
+
+## Follow-up source inventory and preserved operational state
+The syntax inventory at `native-boundaries.json` replaces the earlier249textual matches for this bounded scan:240transaction candidates across1730lib/app files,159static Node runtime imports. It tracks imported aliases, nested callback calls and unresolved receivers without certifying scope/reachability. Components, dynamic imports, helper side effects and other packages remain excluded/pending. TypeScript7no longer exposes the older compiler AST API through its main package; the scanner uses the app's already-installed Babel parser instead. Five inventory regressions pass.
+The oversized4968046byteNotion registry has now been copied from the read-only current snapshot into private R2 with a matching guarded D1 reference and completed operation receipt. Exact independent readback passed and source bytes are unchanged. This preserves the migration input; inline readers and all application tables are still unconverted.

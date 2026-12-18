@@ -1,0 +1,17 @@
+{
+  "source": "d50cd61fb03449ea2e524f0a7f14522731fd1af4",
+  "scannedFiles": 1730,
+  "sourceManifestSHA256": "51ebba8671a91fa5a4c66a4fb02d9845a95f4d7f9ca4b10c3791049af1a47c1d",
+  "transactionCandidates": 240,
+  "runtimeImports": 159,
+  "inventoryComplete": false,
+  "scope": [
+    "lib/**/*.ts(x)",
+    "app/**/*.ts(x)"
+  ],
+  "exclusions": [
+    "components, scripts and integration packages require a later pass",
+    "dynamic imports and process APIs need separate runtime analysis",
+    "callback helper side effects, aliases, shadowing and command reachability require semantic review"
+  ]
+}

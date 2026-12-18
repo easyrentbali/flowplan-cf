@@ -50,3 +50,8 @@
 ## 0.2.5 — 2026-12-18 (native port in progress)
 - Add checkpointed one-value migration tooling with source/target admission, operation readback and no uncertain-write replay.
 - Verify the typed large-state adapter on the native Worker with eight hosted cases and zero surviving owned browser descendants.
+
+## 0.2.6 — 2026-12-18 (native port in progress)
+- Preserve and independently verify the original oversized Notion registry in private R2 with a D1 reference.
+- Add a source-hashed syntax inventory for remaining transaction/runtime ports, retaining explicit semantic-review gaps.
+- Recheck all16manual-only workflow sources and confirm no active Actions runs.

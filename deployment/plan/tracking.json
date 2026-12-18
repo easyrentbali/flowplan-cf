@@ -246,11 +246,13 @@
       "status": "in_progress",
       "evidence": [
         "deployment/evidence/d1/hosted-native-contract.json",
-        "deployment/evidence/d1/client-tests.xml"
+        "deployment/evidence/d1/client-tests.xml",
+        "deployment/evidence/d1/original-large-state.json",
+        "docs/plans/2026-12-18-d1-workers/native-boundaries.json"
       ],
       "blockers": [
-        "Native atomic-plan adapter verified; 249 textual callback-transaction call sites require semantic porting",
-        "Existing Notion sync receipt exceeds D1 row limit; preserve in R2 without truncation"
+        "240syntax transaction candidates require semantic porting; full reachability/helper inventory incomplete",
+        "Original oversized registry preserved; logical state readers and app data import still pending"
       ]
     },
     {
@@ -329,9 +331,10 @@
     "containersActive": 0,
     "frameworkBuild": "passed at 5be83dd00dd422c97d38d6301df514af95725ddf",
     "sourceBackup": "fresh read-only export,363tables verified",
-    "inventoryStatus": "Storage/framework inventoried; full command/runtime inventory pending",
-    "largeStateContract": "verified; original source copy pending",
-    "largeStateEvidence": "deployment/evidence/d1/large-state-hosted.json"
+    "inventoryStatus": "240transaction syntax candidates and159static Node imports across1730files;semantic port/reachability pending",
+    "largeStateContract": "original4968046bytes preserved; exact R2/reference/receipt readback verified",
+    "largeStateEvidence": "deployment/evidence/d1/original-large-state.json",
+    "inventoryEvidence": "docs/plans/2026-12-18-d1-workers/native-boundaries.json"
   },
   "legacyInventoryComplete": true
 }

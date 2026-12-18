@@ -83,3 +83,5 @@ Expanded state/HTTP tests19passed;root typecheck found the DOM Response ArrayBuf
 Root and native typechecks now pass after the precise ArrayBuffer annotation.19state/D1/HTTP tests pass; coverage saved. Captured freshD1bookmark and verified physical isolated target before additive schema. Hosted state acceptance pending.
 
 Native stateWorker3e971478 from3a84435c8 passed8hosted cases with4968046synthetic bytes;cleanup18processes,zero survivors. Migration helper10tests pass,stdlib trace153/162executablelines(94.44%);initial coverage report used a dict as a set and was corrected. Prepared the exact original4968046byte source operation;actual PUT not yet sent.
+
+Original registry4968046bytes copied and independently re-read on isolatedD1/R2;sourceSHAunchanged,operationcomplete. No source data deletion or app routing cutover. Inventory uses existing Babel becauseTS7package exports versionmetadata only;five AST tests pass with100%lines/78of79branches. Scanned1730files,240transactioncandidates,159runtimeimports;semanticportpending. Rechecked16manual workflowblocks and allactiveActionsstatuses:zeroactive.

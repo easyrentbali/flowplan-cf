@@ -10,4 +10,6 @@
 - [ ] D1-T08: Publish current costs, source/provenance and cleanup.
 
 - [x] D1-T03a: Oversized-state preparation, hash verification, version guards and same-batch pointer rollback; local SQL-backed and HTTP regressions.
-- [ ] D1-T04a: Host the typed state adapter, preserve the original oversized registry and verify its exact bytes.
+- [x] D1-T04a: Host the typed state adapter, preserve the original oversized registry and verify its exact bytes.
+
+- [x] D1-T05a: Syntax inventory of240transaction candidates and159runtime imports across1730server/app source files, each pending semantic review. This is not a complete port inventory.
