@@ -55,3 +55,6 @@
 - Preserve and independently verify the original oversized Notion registry in private R2 with a D1 reference.
 - Add a source-hashed syntax inventory for remaining transaction/runtime ports, retaining explicit semantic-review gaps.
 - Recheck all16manual-only workflow sources and confirm no active Actions runs.
+
+## 0.2.7 — 2026-12-19 (native port in progress)
+- Probe current native Durable Object async SQL and nested rollback semantics to resolve full-application transaction compatibility.
