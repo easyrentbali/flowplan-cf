@@ -16,3 +16,4 @@ vendor/
 /dist/
 .vinext/
 .cloudflare/
+/public/native-data/

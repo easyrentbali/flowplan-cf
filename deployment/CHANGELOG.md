@@ -63,3 +63,6 @@
 - Integrate native SQLite transaction workspace with exact guarded D1 row-image commits, operation receipts and immutable R2 recovery journals.
 - Add full-source import preparation/validation, checkpointed D1 import and authenticated native workspace loading.
 - Route original files through private R2 streams and publish uploads before their metadata can be acknowledged.
+
+## 0.3.1 — 2026-12-19 (native application acceptance in progress)
+- Move immutable server language catalogs and syntax grammars to the native assets binding, preserving every catalog/grammar and the client loaders while avoiding duplicate Worker modules.
