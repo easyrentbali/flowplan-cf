@@ -5,6 +5,7 @@ export default defineConfig({
     name: "flowplan-cf-native-app",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-18",
+    compatibilityFlags: ["nodejs_compat", "new_module_registry"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

@@ -7,6 +7,15 @@ export default {
   const headers={'Cache-Control':'no-store'};
   if(url.pathname==='/status')return Response.json({repository:'easyrentbali/flowplan-cf',source:env.SOURCE,runtime:'Workers',database:'D1',files:'R2',containers:false,applicationReady:false,purpose:'Isolated native storage contract verification'}, {headers});
   if(request.headers.get('Authorization')!=='Bearer '+env.CONTROL_TOKEN)return new Response('Unauthorized',{status:401,headers});
+  if(request.method==='GET'&&url.pathname==='/runtime-check'){
+   let sqlite:{supported:boolean;error?:string}={supported:false};
+   try{const {DatabaseSync}=await import('node:sqlite');const d=new DatabaseSync(':memory:');d.close();sqlite={supported:true};}
+   catch(error){sqlite={supported:false,error:error instanceof Error?error.message.slice(0,100):'Unavailable'};}
+   let scrypt:{supported:boolean;error?:string}={supported:false};
+   try{const crypto=await import('node:crypto');await new Promise<void>((resolve,reject)=>crypto.scrypt('synthetic-only','native-probe',16,{N:1024,r:8,p:1},(e)=>e?reject(e):resolve()));scrypt={supported:true};}
+   catch(error){scrypt={supported:false,error:error instanceof Error?error.message.slice(0,100):'Unavailable'};}
+   return Response.json({source:env.SOURCE,compatibilityDate:'2026-12-18',nodejsCompat:true,sqlite,scrypt,containers:false,applicationReady:false},{headers});
+  }
   if(request.method!=='POST'||url.pathname!=='/verify')return new Response('Not found',{status:404,headers});
   if(Number(request.headers.get('Content-Length')||0)>512)return new Response('Too large',{status:413,headers});
   const body=await request.text();if(body.length>512)return new Response('Too large',{status:413,headers});

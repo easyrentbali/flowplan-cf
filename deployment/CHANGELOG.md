@@ -33,3 +33,6 @@
 - Record native hosted D1/R2 verification, source admission limits and zero active container state.
 - Keep PostgreSQL exports and verify-only connections read-only; schema creation is limited to admitted writable destinations.
 - Add a read-only D1 source guard that blocks oversized/dynamic values and overwide tables without exporting row contents.
+
+## 0.2.2 — 2026-12-18 (native port in progress)
+- Enable current Node compatibility/module registry on the native Workers builds and add a protected live capability check for SQLite and scrypt.
