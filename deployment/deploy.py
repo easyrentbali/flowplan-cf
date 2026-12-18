@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,datetime,json,os,subprocess,sys
 sys.path.insert(0,os.environ['FLOWPLAN_EXISTING_OPERATIONS'])
-from ops import STATE,read_catalog,private_json
+from ops import STATE,read_env,private_json
 ACCOUNT='0369cdefda56cab0966bfe7cccb10bdd'
 IMAGE='registry.cloudflare.com/'+ACCOUNT+'/flowplan-cf@sha256:12aafd750219850adac6f11095cc50032463251d43b5642f7ccc17a2026ade87'
 p=argparse.ArgumentParser();p.add_argument('--apply',action='store_true');a=p.parse_args()
@@ -16,7 +16,7 @@ else:
  if a.apply:private_json(receipt,budget)
 if budget['account']!=ACCOUNT or budget['containerImage']!=IMAGE:raise RuntimeError('Budget receipt identity changed')
 if budget['deadline']<=int(datetime.datetime.now(datetime.timezone.utc).timestamp()*1000):raise RuntimeError('Trial expired; do not silently renew its budget')
-v=read_catalog()
+v=read_env(Path.home()/'.env')
 assert v['CLOUDFLARE_ACCOUNT_ID']==ACCOUNT
 secrets=STATE/'cf-worker-secrets.private.json'
 env={**os.environ,'CLOUDFLARE_ACCOUNT_ID':ACCOUNT,'CLOUDFLARE_API_TOKEN':v['CLOUDFLARE_API_TOKEN'],'FLOWPLAN_CF_IMAGE':IMAGE,'FLOWPLAN_CF_SOURCE':source,'FLOWPLAN_CF_DEADLINE':str(budget['deadline'])}

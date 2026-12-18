@@ -2,15 +2,15 @@
 
 ## Phase1: Inventory
 - [x] T001 [US3] Verify running SQLite/local uploads and account WorkersPaid/Containers/R2 using task evidence.
-- [ ] T002 [US3] Inspect database entitlement and measure bounded trial cost in `research.md`.
+- [x] T002 [US3] Inspect database entitlement and measure bounded trial cost in `deployment/README.md`.
 
 ## Phase2: Existing hostname
-- [ ] T003 [US1] Implement guarded DNS/TLS/SSO/canonical transition in `infrastructure/deploy/flowplan-production/hostnames.py`.
-- [ ] T004 [US1] Authenticate plan-test and verify retained source/data/AI/upload controls.
+- [x] T003 [US1] Implement guarded DNS/TLS/SSO/canonical transition in `deployment/hostnames.py`.
+- [x] T004 [US1] Authenticate plan-test and verify retained source/data/AI/upload controls.
 
 ## Phase3: Cloudflare hosting
-- [ ] T005 [US2] Prepare isolated SQL,R2 and owned secrets;verify storage contracts in Cloudflare deployment.
-- [ ] T006 [US2] Implement singleton image router,startup readiness,deadline gate+alarm and persistent keys.
+- [x] T005 [US2] Prepare isolated SQL,R2 and owned secrets;verify storage contracts in Cloudflare deployment.
+- [x] T006 [US2] Implement singleton image router,startup readiness,deadline gate+alarm and persistent keys.
 - [ ] T007 [US2] Deploy bounded plan-cf trial and verify native login,write/upload+container recreation and denied access.
 
 ## Phase4: Delivery

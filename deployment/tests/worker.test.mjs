@@ -1,10 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 const source=readFileSync(new URL('../worker/src/index.ts',import.meta.url),'utf8');
 const js=stripTypeScriptTypes(source).replace("import { DurableObject } from 'cloudflare:workers';",'class DurableObject {constructor(ctx,env){this.ctx=ctx;this.env=env}}');
-const {Flowplan,default:worker}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const generated=new URL('../worker/.cloudflare/test-runtime/',import.meta.url);mkdirSync(generated,{recursive:true});
+const runtime=new URL('runtime.mjs',generated);writeFileSync(runtime,js);
+const {Flowplan,default:worker}=await import(runtime.href);
 function fixture(deadline=Date.now()+60000){
  let stopped=0,started=0,forwarded;
  const container={running:false,images:{base:'image'},start(options){started++;this.running=true;assert.equal(options.instance,'standard-1')},async destroy(){stopped++;this.running=false},async setInactivityTimeout(ms){assert.equal(ms,300000)},monitor(){return new Promise(()=>{})},getTcpPort(port){assert.equal(port,3000);return {fetch:async(req)=>{if(typeof req==='string')return new Response('ready');forwarded=req;return new Response('application')}}}};
@@ -37,4 +39,13 @@ test('requests start one container and forward trusted canonical headers',async(
 test('runtime failures give a bounded retry response without internals',async()=>{
  const f=fixture();f.env.FLOWPLAN={getByName(){return {fetch(){throw Error('private credentials')}}}};
  const r=await worker.fetch(new Request('https://plan-cf.intra.easyrentbali.com/'),f.env);assert.equal(r.status,503);assert.equal(r.headers.get('retry-after'),'10');assert.ok(!(await r.text()).includes('credentials'));
+});
+
+test('unready ports fail without forwarding an application request',async()=>{
+ const fast=js.replace('await new Promise(r=>setTimeout(r,500))','await Promise.resolve()');
+ const fastPath=new URL('fast.mjs',generated);writeFileSync(fastPath,fast);
+ const {Flowplan:Fast}=await import(fastPath.href);
+ const f=fixture();let probes=0;
+ const ctx={container:{...f.container,monitor:()=>Promise.resolve(),getTcpPort(){return{fetch:async()=>{probes++;throw Error('not listening')}}}},storage:{setAlarm:async()=>{}},waitUntil(){}};
+ const obj=new Fast(ctx,f.env);await assert.rejects(()=>obj.fetch(new Request('https://plan-cf.intra.easyrentbali.com/')),/startup did not become ready/);assert.equal(probes,120);
 });

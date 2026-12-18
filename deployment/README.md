@@ -18,4 +18,4 @@ Account already subscribes to WorkersPaid at$5/month;no new subscription. Includ
 ## Acceptance required
 Verifypublicsource,authenticatedOIDC/recovery,knownsourcecounts and permissiondenial;syntheticwrite and2MiBfilehash beforeandaftercontainerdestruction. Record actualexpiry,bindings,image/sourceids and independent sourcebackup. A raw HTTP200 or runningcontainer alone does not qualify. No automatic merge/write sync between ZeaburandCloudflare copies. Generated outputs,privateenv,credentials,browserprofiles anddatabackups stay outsideGit.
 
-Current status:prepared;hostedCloudflareacceptancepending. Source/hostname/account evidence is recorded by task2026-12-17-flowplan-trial in the owningERPworkspace.
+Current status: deployed from 64ce9dd8cd8a85da1368d6aa0f859b05abd2565e; hosted Cloudflare acceptance is pending TLS issuance. The independent PostgreSQL copy passed all-table row/count checksums. R2 contains all 1,206 referenced originals (691,667,714 bytes). The execution ledger and specification live in deployment/plan/. Deployment reads the existing account credentials from the private home .env using the validated data loader; no credentials are committed.
