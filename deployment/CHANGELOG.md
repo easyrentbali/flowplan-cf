@@ -72,3 +72,7 @@
 
 ## 0.3.3 — 2026-12-19 (native application acceptance in progress)
 - Preload and hash-check source parts before the SQLite transaction so remote R2 latency cannot exceed the native transaction input-gate deadline; hold compressed verified input under a fixed memory budget.
+
+## 0.3.4 — 2026-12-19 (native application acceptance in progress)
+- Use the application-owned `_flowplan_cf_track_` trigger namespace; native SQLite reserves `_cf_` for platform internals.
+- Add async hosted import/checksum regression tooling with protected exact-object readback before retries.

@@ -22,7 +22,7 @@ export function installTracking(sql: NativeSql, shapes: TableShape[]) {
   for (const shape of shapes) {
     const table = quote(shape.name), literal = "'" + shape.name.replaceAll("'", "''") + "'";
     for (const [event, row] of [['INSERT', 'NEW'], ['UPDATE', 'NEW'], ['DELETE', 'OLD']] as const)
-      sql.exec(`CREATE TRIGGER IF NOT EXISTS ${quote('_cf_track_' + shape.name + '_' + event)} AFTER ${event} ON ${table} BEGIN ${event === 'UPDATE' ? `INSERT OR IGNORE INTO _flowplan_cf_delta(table_name,row_id) VALUES(${literal},OLD.rowid);` : ''} INSERT OR IGNORE INTO _flowplan_cf_delta(table_name,row_id) VALUES(${literal},${row}.rowid); END`);
+      sql.exec(`CREATE TRIGGER IF NOT EXISTS ${quote('_flowplan_cf_track_' + shape.name + '_' + event)} AFTER ${event} ON ${table} BEGIN ${event === 'UPDATE' ? `INSERT OR IGNORE INTO _flowplan_cf_delta(table_name,row_id) VALUES(${literal},OLD.rowid);` : ''} INSERT OR IGNORE INTO _flowplan_cf_delta(table_name,row_id) VALUES(${literal},${row}.rowid); END`);
   }
 }
 export function changes(sql: NativeSql, shapes: TableShape[]): RowChange[] {

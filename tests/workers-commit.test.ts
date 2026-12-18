@@ -24,6 +24,7 @@ function fixture(t: { after(fn: () => void): void }) {
   }
   const shapes = [{ name: 'records', columns: ['id', 'value', 'version'] }];
   installTracking(sql, shapes);
+  assert.ok(d.prepare("SELECT name FROM sqlite_master WHERE type='trigger'").all().every(row => !String(row.name).toLowerCase().startsWith('_cf_')), 'Native platform reserves the _cf_ prefix');
   const objects = new Map<string, Uint8Array>();
   const bucket = { async put(key: string, data: Uint8Array) { objects.set(key, Uint8Array.from(data)); }, async get(key: string) {
     const data = objects.get(key); return data ? { arrayBuffer: async () => Uint8Array.from(data).buffer } : null;
