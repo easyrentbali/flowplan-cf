@@ -1,0 +1,6 @@
+container/public-source/
+worker/node_modules/
+worker/.cloudflare/
+worker/.wrangler/
+*.private.json
+*.env

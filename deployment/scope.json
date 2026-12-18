@@ -1,0 +1,15 @@
+{
+  "repository": "easyrentbali/flowplan-cf",
+  "branch": "main",
+  "appBase": "1cc5db6c08ff18940bdced5be5de9b732da18d66",
+  "folder": "/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf",
+  "existingWorkspace": "/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus",
+  "worker": "flowplan-cf-trial",
+  "cloudflareAccount": "0369cdefda56cab0966bfe7cccb10bdd",
+  "hostname": "plan-cf.intra.easyrentbali.com",
+  "sourceRuntime": "plan-test.intra.easyrentbali.com",
+  "budgetUSD": 2,
+  "maxTrialHours": 2,
+  "privateState": "/home/it03/.local/state/flowplan-production",
+  "noAuthoritativeLocalDisk": true
+}

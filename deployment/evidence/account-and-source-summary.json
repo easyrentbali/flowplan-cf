@@ -1,0 +1,15 @@
+{
+  "accountName": "Easy Rent Dashboard",
+  "WorkersPaid": {
+    "name": "Workers Paid",
+    "priceUSD": 5,
+    "frequency": "monthly"
+  },
+  "R2Enabled": true,
+  "containersAlreadyEnabled": true,
+  "newSubscription": false,
+  "currentFlowplanDatabase": "SQLite",
+  "currentFlowplanS3Configured": false,
+  "newHostname": "plan-cf.intra.easyrentbali.com",
+  "existingHostname": "plan-test.intra.easyrentbali.com"
+}

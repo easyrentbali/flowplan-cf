@@ -1,0 +1,21 @@
+# Flowplan Cloudflare comparison trial
+
+This repository preserves the maintained Flowplan app history and adds Cloudflare hosting under `deployment/`. The existing app fork remains unchanged. Source base1cc5db6c08ff18940bdced5be5de9b732da18d66,app0.15.0-erb.3.
+
+Cloudflare hostname: https://plan-cf.intra.easyrentbali.com. Existing Zeabur canonical host: https://plan-test.intra.easyrentbali.com. The old plan.intra hostname remains a recovery alias during acceptance.
+
+## Runtime and durability
+A single Cloudflare native Durable Object controls one4GiB standard-1 Linux Container. Its local disk is disposable. PostgreSQL in a dedicated Neon project holds SQL;private R2 holds files. Flowplan cluster mode awaits object upload before confirming file writes. A loopback-only ephemeral Redis process supplies coordination;no authoritative business data depends on Redis. Stable encryption/push keys are supplied by Worker secrets from private custody. The image inherits the exact maintained app digest and adds Redis/startup orchestration only.
+
+## Budget
+Account already subscribes to WorkersPaid at$5/month;no new subscription. Included Container25GiB-hours,375vCPU-minutes and200GB-hours are shared account allowances. They are not unlimited hosting. At standard-1(4GiB,0.5vCPU,8GBdisk),after allowance,continuous730hours costs about$26.28memory+$1.47disk plus activeCPU(up to$26.28),beforeWorkers/DO/SQL/R2. Estimate excludes current sharedallowance consumption. Two-hour trial uses a fixed expiration plusDOalarm;newrequests after expiry cannot start the container. Idle timeout5minutes. Database compute0.25CU,autosuspend5minutes;storage remains after stop. Trialtotal estimated below$2;permanentoperation requires separatecostapproval. R2bills totalaccountusage;10GBstandardfree tier is accountwide.
+
+## Deployment controls
+`worker/cloudflare.config.ts` uses cf1.1.0 and native durable_object scheduling. Never start a local server. Build/deploy use the approved account and exact image;secrets are uploaded from a private JSONfile outsideGit. CFworker permits onlyplan-cf;controlrecreate needs a separatebearertoken. Each inference,resourcecreation or uncertainmutation retains an ownedreceipt before replay.
+
+`hostnames.py` operates only the existing Flowplan ownedDNS/issuer/cert/ingress and provider7,using `FLOWPLAN_EXISTING_OPERATIONS` to load the recorded deploymentguard. It createsplan-testTLS/callback first,thenactivatesAPP_URL afterReady. The SQLite/PVC is unchanged. `login.py` supports an explicit `FLOWPLAN_BASE_URL` for acceptance.
+
+## Acceptance required
+Verifypublicsource,authenticatedOIDC/recovery,knownsourcecounts and permissiondenial;syntheticwrite and2MiBfilehash beforeandaftercontainerdestruction. Record actualexpiry,bindings,image/sourceids and independent sourcebackup. A raw HTTP200 or runningcontainer alone does not qualify. No automatic merge/write sync between ZeaburandCloudflare copies. Generated outputs,privateenv,credentials,browserprofiles anddatabackups stay outsideGit.
+
+Current status:prepared;hostedCloudflareacceptancepending. Source/hostname/account evidence is recorded by task2026-12-17-flowplan-trial in the owningERPworkspace.
