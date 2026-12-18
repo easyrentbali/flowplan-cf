@@ -15,7 +15,7 @@ else:
  budget={'createdAt':now.isoformat(),'deadline':int(now.timestamp()*1000)+7200000,'estimatedIncrementalUSD':1.5,'hardAdmissionHours':2,'containerImage':IMAGE,'account':ACCOUNT}
  if a.apply:private_json(receipt,budget)
 if budget['account']!=ACCOUNT or budget['containerImage']!=IMAGE:raise RuntimeError('Budget receipt identity changed')
-if budget['deadline']<=int(datetime.datetime.now(datetime.timezone.utc).timestamp()*1000):raise RuntimeError('Trial expired; do not silently renew its budget')
+if budget['deadline']<=int(datetime.datetime.now(datetime.timezone.utc).timestamp()*1000) and os.environ.get('FLOWPLAN_CF_CONTAINERS_DISABLED')!='true':raise RuntimeError('Trial expired; do not silently renew its budget')
 v=read_env(Path.home()/'.env')
 assert v['CLOUDFLARE_ACCOUNT_ID']==ACCOUNT
 secrets=STATE/'cf-worker-secrets.private.json'

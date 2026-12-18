@@ -1,0 +1,10 @@
+# Port tasks
+
+- [x] D1-T01: Pin current Payload and Mailflare source; run current vinext compatibility check.
+- [x] D1-T02: Make workflow entry points manual and verify preserved jobs/inputs.
+- [ ] D1-T03: Implement/test native D1 statements, BLOB normalization, batch atomicity, guarded receipt operations and uncertain-result reconciliation.
+- [ ] D1-T04: Verify isolated hosted D1 contract and schema/import feasibility.
+- [ ] D1-T05: Port callback transaction users and synchronous database entry points without changing data/permission behavior.
+- [ ] D1-T06: Build Workers app and replace filesystem/background execution boundaries.
+- [ ] D1-T07: Fresh-data migration, exact-source hosted acceptance and zero-container cutover.
+- [ ] D1-T08: Publish current costs, source/provenance and cleanup.

@@ -18,3 +18,11 @@
 
 ## 0.1.3 — 2026-12-18
 - Require manual dispatch for all repository workflow entry points; preserve manual inputs and reusable helpers invoked by manually started workflows.
+
+## 0.1.4 — 2026-12-18
+- Explicitly retire container startup while the native Workers/D1 port is in progress; permit retirement deployments after expiry without extending its budget.
+
+## 0.2.0 — 2026-12-18 (native port in progress)
+- Add a native D1 client with atomic statement plans, durable operation reservations, receipt reconciliation and guarded change counts.
+- Reject unsupported callback transactions explicitly; the full application is not yet wired to D1.
+- Research current Vinext, Payload and Mailflare implementations and retain the source-pinned port plan.
