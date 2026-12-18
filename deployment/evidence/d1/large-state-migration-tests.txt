@@ -1,0 +1,16 @@
+test_cli_plan_apply_and_readback_preserve_one_operation (test_large_state_migration.MigrationTests.test_cli_plan_apply_and_readback_preserve_one_operation) ... ok
+test_confirmed_apply_checks_receipt_bytes_and_source_then_readback_never_writes (test_large_state_migration.MigrationTests.test_confirmed_apply_checks_receipt_bytes_and_source_then_readback_never_writes) ... ok
+test_existing_destination_and_wrong_worker_never_admit_put (test_large_state_migration.MigrationTests.test_existing_destination_and_wrong_worker_never_admit_put) ... ok
+test_lost_put_response_retains_uncertainty_and_reconciles_without_replay (test_large_state_migration.MigrationTests.test_lost_put_response_retains_uncertainty_and_reconciles_without_replay) ... ok
+test_pending_operation_is_retained_without_a_second_write (test_large_state_migration.MigrationTests.test_pending_operation_is_retained_without_a_second_write) ... ok
+test_plan_preserves_source_and_never_overwrites_existing_operation (test_large_state_migration.MigrationTests.test_plan_preserves_source_and_never_overwrites_existing_operation) ... ok
+test_source_admission_rejects_missing_and_oversized_values (test_large_state_migration.MigrationTests.test_source_admission_rejects_missing_and_oversized_values) ... ok
+test_source_drift_and_bad_confirmation_fail_before_network (test_large_state_migration.MigrationTests.test_source_drift_and_bad_confirmation_fail_before_network) ... ok
+test_target_manifest_and_state_readback_mismatch_fail_closed (test_large_state_migration.MigrationTests.test_target_manifest_and_state_readback_mismatch_fail_closed) ... ok
+test_transport_bounds_responses_and_refuses_bearer_redirects (test_large_state_migration.MigrationTests.test_transport_bounds_responses_and_refuses_bearer_redirects) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.060s
+
+OK
+Coverage {"total": {"lines": {"total": 162, "covered": 153, "skipped": 0, "pct": 94.44}}}

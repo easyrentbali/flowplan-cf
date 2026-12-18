@@ -1,0 +1,11 @@
+{
+  "worker": "flowplan-cf-d1-preview",
+  "source": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
+  "version": "3e971478-3b02-4ada-b49f-00ef5448d2b7",
+  "database": "8c752094-9ce9-49ba-a10b-5b0ebb515115",
+  "bucket": "flowplan-cf-trial",
+  "url": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
+  "fullApplicationReady": false,
+  "hostedStateCases": 8,
+  "activeBrowserDescendants": 0
+}

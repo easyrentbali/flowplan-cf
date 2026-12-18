@@ -81,3 +81,5 @@ Published5b0800d77 and verified origin/main. New large-state adapter17combined D
 Expanded state/HTTP tests19passed;root typecheck found the DOM Response ArrayBufferLike mismatch, corrected the read result type to its actual ArrayBuffer allocation. Retesting root and native declarations; no suppression.
 
 Root and native typechecks now pass after the precise ArrayBuffer annotation.19state/D1/HTTP tests pass; coverage saved. Captured freshD1bookmark and verified physical isolated target before additive schema. Hosted state acceptance pending.
+
+Native stateWorker3e971478 from3a84435c8 passed8hosted cases with4968046synthetic bytes;cleanup18processes,zero survivors. Migration helper10tests pass,stdlib trace153/162executablelines(94.44%);initial coverage report used a dict as a set and was corrected. Prepared the exact original4968046byte source operation;actual PUT not yet sent.

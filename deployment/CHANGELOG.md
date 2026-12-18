@@ -46,3 +46,7 @@
 - Preserve oversized operational state as verified immutable R2 bytes with an atomic, version-guarded D1 reference.
 - Add authenticated maintenance read/write and operation readback; reject oversized request streams and hide storage errors.
 - Reuse the real SQLite D1 fixture for rollback, stale-write, replay, corruption and HTTP regressions. This does not wire the full Flowplan application to D1.
+
+## 0.2.5 — 2026-12-18 (native port in progress)
+- Add checkpointed one-value migration tooling with source/target admission, operation readback and no uncertain-write replay.
+- Verify the typed large-state adapter on the native Worker with eight hosted cases and zero surviving owned browser descendants.

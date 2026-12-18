@@ -28,9 +28,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "5b0800d77e0228c0a93b889b22df9501db5951ff",
-  "runtimeSource": "707653717b8a71c9c54d30dfe86a528bb730e962",
-  "pushStatus": "5b0800d77 implementation/evidence remote-verified on origin/main; next large-state scope in progress",
+  "currentSource": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
+  "runtimeSource": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
+  "pushStatus": "3a84435c8 verified on origin/main; checkpointed migration helper/evidence pending next scoped publication",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",

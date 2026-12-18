@@ -322,14 +322,16 @@
     "databaseId": "8c752094-9ce9-49ba-a10b-5b0ebb515115",
     "worker": "flowplan-cf-d1-preview",
     "url": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
-    "version": "673684e7-9d26-4eb7-9ec2-3887389bffb9",
-    "source": "707653717b8a71c9c54d30dfe86a528bb730e962",
+    "version": "3e971478-3b02-4ada-b49f-00ef5448d2b7",
+    "source": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
     "contract": "verified",
     "fullApplication": "not yet ported",
     "containersActive": 0,
     "frameworkBuild": "passed at 5be83dd00dd422c97d38d6301df514af95725ddf",
     "sourceBackup": "fresh read-only export,363tables verified",
-    "inventoryStatus": "Storage/framework inventoried; full command/runtime inventory pending"
+    "inventoryStatus": "Storage/framework inventoried; full command/runtime inventory pending",
+    "largeStateContract": "verified; original source copy pending",
+    "largeStateEvidence": "deployment/evidence/d1/large-state-hosted.json"
   },
   "legacyInventoryComplete": true
 }

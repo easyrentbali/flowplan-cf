@@ -1,0 +1,17 @@
+{
+  "applicationReady": false,
+  "cases": [
+    "anonymous401",
+    "exact oversized bytes",
+    "receipt replay",
+    "identity conflict409",
+    "guarded version update",
+    "stale version rollback",
+    "durable operation readback",
+    "missing state404"
+  ],
+  "originalBytes": 4968046,
+  "passed": true,
+  "source": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
+  "syntheticOnly": true
+}
