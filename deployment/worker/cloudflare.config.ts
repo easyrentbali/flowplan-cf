@@ -1,4 +1,5 @@
 import { bindings, defineConfig, defineContainer, exports } from 'cf/config';
+import process from 'node:process';
 import * as entrypoint from './src/index.ts' with { type:'cf-worker' };
 const reference=process.env.FLOWPLAN_CF_IMAGE;
 if(!reference?.startsWith('registry.cloudflare.com/0369cdefda56cab0966bfe7cccb10bdd/flowplan-cf'))throw Error('Use the reviewed account-scoped image reference');

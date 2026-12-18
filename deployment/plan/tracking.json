@@ -1,0 +1,251 @@
+{
+  "plan_id": "2026-12-17-flowplan-trial",
+  "inventory_complete": true,
+  "requirements": [
+    {
+      "id": "FP-01",
+      "expected": "Inline creation via existing database slash picker; Title + Status + Table; insert live existing embed at cursor",
+      "status": "verified",
+      "actual": null,
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "blockers": [],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "FP-02",
+      "expected": "Parent ownership validated; nested sidebar; optional inline flag; native move/trash/restore cascade",
+      "status": "verified",
+      "actual": null,
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "blockers": [],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "FP-03",
+      "expected": "Embed deletion/undo keeps source database and rows; failures/retries preserve operation identity",
+      "status": "verified",
+      "actual": null,
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "blockers": [],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "FP-04",
+      "expected": "Authenticated isolated persistent production deployment with Cloudflare Tunnel and saved private login",
+      "status": "verified",
+      "actual": null,
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "blockers": [],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "FP-05",
+      "expected": "All Task Project and EasyRent source pages/databases/rows/retained assets and parent identities imported without duplicate source loss",
+      "status": "verified",
+      "actual": "44 databases, 773 rows, 5478 independently validated native cell values, 119 document bodies outside rows, 1183 retained original source files; 249 native source-created timestamps restored",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "blockers": [],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "FP-06",
+      "expected": "Independent reconciliation, hosted authenticated creation/edit/move/trash/restore/undo and import behavior; recovery backup",
+      "status": "verified",
+      "actual": null,
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "blockers": [],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "LP-10",
+      "expected": "Complete inherited linked view fidelity repair and publish evidence",
+      "status": "verified",
+      "actual": "Inherited owner published d686be36be with native/hosted/recovery evidence; preserve own work",
+      "evidence": [
+        ".planning/2026-12-16-litpage-trial/evidence/export-views-and-desktop-20261217.json"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "LP-11",
+      "expected": "Complete inherited split-pane layout repair and hosted geometry verification",
+      "status": "verified",
+      "actual": "Inherited owner published d686be36be with native/hosted/recovery evidence; preserve own work",
+      "evidence": [
+        ".planning/2026-12-16-litpage-trial/evidence/export-views-and-desktop-20261217.json"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "FP-07",
+      "expected": "Create inline from database record editor in side peek, native record parent ownership and row lifecycle",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "FP-08",
+      "expected": "Side peek edge resizes with pointer/keyboard, remembers width across reopen/reload, modal backdrop has no blur",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "actual": "Pointer/keyboard resizing, reopen/reload and already-mounted nested peek share saved width; no backdrop blur. Exact-source hosted9cases.",
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332"
+    },
+    {
+      "id": "FP-09",
+      "expected": "Create inline opens named setup with shared Add view display picker; cancel creates nothing; chosen display/database/view names persist",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/acceptance.json"
+      ],
+      "source_patch": "4e315b37525ba041bc73097d7d89111f6c6fbb75748c4c0eb6ca56680e3bf332",
+      "actual": "Named database + nine shared Add view cards + view name; Cancel no write, chosen Board/reload and existing Add view verified5cases."
+    },
+    {
+      "id": "FP-10",
+      "expected": "Maintained public org fork and exact-source web/importer images",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+      ],
+      "actual": "Public maintained fork main,exact-source web/importer digests and AGPL corresponding source published;deployment orchestration maintained separately.",
+      "source_commit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
+      "blockers": []
+    },
+    {
+      "id": "FP-11",
+      "expected": "Explicit OpenAI Responses transport; Sub2API gpt-6-luna interactive only",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+      ],
+      "source_commit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
+      "blockers": [],
+      "actual": "Native and hosted synthetic Luna response/cancellation;runtime usage recorded;Responses100%linecoverage;no automatic indexing/embeddings."
+    },
+    {
+      "id": "FP-12",
+      "expected": "Native Authentik OIDC all active internal users; Edit mapping/admin separation",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+      ],
+      "actual": "Native password/OIDC synthetic member/editor and admin separation;external denied;private page403;policy denies service/disabled;recovery admin preserved;fixtures cleaned.",
+      "source_commit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
+      "blockers": []
+    },
+    {
+      "id": "FP-13",
+      "expected": "Named Flowplan OSS project, retained single-pod PVC and plan.intra HTTPS",
+      "status": "blocked",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+      ],
+      "actual": "Namespace/projectdisplayFlowplan/serviceflowplan,20GiRetainPVC,singleRecreatepod,HTTPSand1GiBupload/streaminglimits verified;native project registration confirmed.",
+      "blockers": [
+        "Signed-in Zeabur dashboard visibility requires owner passkey;admin client-certificate kubeconfig cannot create a dashboard Identity session."
+      ]
+    },
+    {
+      "id": "FP-14",
+      "expected": "All attachments, stable Notion identities, edit-safe updates, replay/resume and verification",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+      ],
+      "actual": "1204availablefileentries;21originalsrecovered;773rows5478cells78views;1localbodyconflictkept;replay/resume/renamedgroup/page-ownedfilefixturepassed;121EasyRentoriginals unavailable.",
+      "source_commit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
+      "blockers": []
+    },
+    {
+      "id": "FP-15",
+      "expected": "Current-data migration, native source freeze, hosted acceptance and independent restored backup",
+      "status": "verified",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+      ],
+      "actual": "Native final move froze source and copied current data/keys;1184then1205filebackuprestorespassed;podrecreationpreservesrows,hashes,nativesession;26hostedinline/peekcasespassed.",
+      "source_commit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
+      "blockers": []
+    },
+    {
+      "id": "FP-16",
+      "expected": "Ask AI follows explicit language requests, else the current question language, else the interface language; sources and earlier German answers never choose the response language",
+      "status": "verified",
+      "reference": "User screenshot: English UI with German answer, 2026-12-18",
+      "actual": "0.15.0-erb.3/source1cc5db6:English and neutral UI fallback,explicitIndonesian,German plus visible Anna? English passed;synthetic pageonly;localeheaderen confirmed.",
+      "evidence": [
+        ".planning/2026-12-17-flowplan-trial/evidence/ask-language/acceptance.json",
+        ".planning/2026-12-17-flowplan-trial/evidence/ask-language/hosted-languages.json",
+        ".planning/2026-12-17-flowplan-trial/evidence/ask-language/visible-panel.json",
+        ".planning/2026-12-17-flowplan-trial/evidence/ask-language/panel-english.png"
+      ],
+      "blockers": [],
+      "source": "1cc5db6c08ff18940bdced5be5de9b732da18d66"
+    },
+    {
+      "id": "FP-17",
+      "expected": "Existing Zeabur instance available at plan-test.intra.easyrentbali.com with data and native SSO preserved",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "FP-18",
+      "expected": "Cloudflare trial at plan-cf.intra.easyrentbali.com with durable data, S3-compatible R2 and authenticated acceptance",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "FP-19",
+      "expected": "Confirm current account subscriptions,Container eligibility,included usage and bounded incremental cost before paid activation",
+      "status": "in_progress",
+      "evidence": [],
+      "blockers": []
+    }
+  ],
+  "limitations": [
+    "121 EasyRent attachment originals unavailable from locally filtered ZIP;21 Task originals recovered",
+    "Zeabur signed-in dashboard visibility requires owner passkey;native project resources verified"
+  ],
+  "publication": {
+    "implementation_commit": "f412f293307da00c643baac004efb52131ddeb76",
+    "target": "origin/admiring-walrus",
+    "remote_verified": true,
+    "production": {
+      "at": "2026-12-18T14:23:23.581885+08:00",
+      "infrastructureCommit": "f9fbc263c5f0a89f970105ff7921e6509e792683",
+      "target": "origin/admiring-walrus",
+      "remoteVerified": true,
+      "applicationCommit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
+      "applicationTarget": "easyrentbali/flowplan:main",
+      "applicationRemoteVerified": true,
+      "runtimeStatusEvidence": "/tmp/opencode/flowplan/production-publication-status.json",
+      "providerSessionId": "unavailable in this runtime",
+      "jjChangeId": "not applicable;Git linked worktree"
+    }
+  },
+  "production": {
+    "url": "https://plan.intra.easyrentbali.com",
+    "fork_commit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
+    "status": "live;all hosted app/data/recovery checks passed;Zeabur dashboard login gate open",
+    "evidence": ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+  }
+}
