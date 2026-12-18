@@ -62,7 +62,7 @@
     "@radix-ui/react-dropdown-menu": "^2.2.1",
     "@sapphi-red/web-noise-suppressor": "0.4.2",
     "@simplewebauthn/browser": "^14.0.0",
-    "@simplewebauthn/server": "^14.1.0",
+    "@simplewebauthn/server": "^14.2.0",
     "@tesseract.js-data/chi_sim": "^1.0.0",
     "@tesseract.js-data/deu": "^1.0.0",
     "@tesseract.js-data/eng": "^1.0.0",
