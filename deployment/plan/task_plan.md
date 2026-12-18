@@ -4,7 +4,7 @@
 Deploy authenticated Flowplan via Cloudflare Tunnel with true inline database creation and all supplied Task Project/EasyRent page and database content, preserving prior source and edits.
 
 ## Next Step
-Application and infrastructure publication verified. Complete the signed-in Zeabur dashboard visibility check when the owner passkey session is available; native project resources and hosted application acceptance passed.
+Publish verified native safeguards, then preserve the oversized Notion receipt in R2 and continue the actual D1 transaction/runtime port. Full application cutover remains pending.
 
 ## Current Phase
 Phase 13 — Workers, D1 and R2 port; no containers
@@ -89,7 +89,7 @@ Remaining acceptance gate: signed-in Zeabur dashboard visibility requires the ow
 - **Status:** complete
 
 ### Phase 13: Port Flowplan to Workers, D1 and R2
-- [ ] Research current Cloudflare/Vinext and Payload/Mailflare adapters against pinned source
+- [x] Research current Cloudflare/Vinext and Payload/Mailflare adapters against pinned source
 - [ ] Implement D1 migration, atomic write and Workers runtime boundaries
 - [ ] Verify exact-source no-container build and hosted application parity
 - [ ] Publish source, costs and ongoing operation evidence

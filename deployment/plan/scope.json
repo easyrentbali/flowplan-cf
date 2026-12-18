@@ -26,9 +26,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "7bcd4e6bb35dce8477f2268a2350a97366543ec3",
-  "runtimeSource": "64ce9dd8cd8a85da1368d6aa0f859b05abd2565e",
-  "pushStatus": "verified on origin/main for current implementation; final evidence commit published at handoff",
+  "currentSource": "5be83dd00dd422c97d38d6301df514af95725ddf",
+  "runtimeSource": "707653717b8a71c9c54d30dfe86a528bb730e962",
+  "pushStatus": "5be83dd00 implementation and current safeguard evidence pending publication; origin/main verified at 707653717",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",
@@ -36,5 +36,7 @@
     "containers": false,
     "postgres": false,
     "zeroExtraCost": "Requested constraint; must verify actual included usage and runtime suitability"
-  }
+  },
+  "runtimeURL": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
+  "runtimeApplicationReady": false
 }

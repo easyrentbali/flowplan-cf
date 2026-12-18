@@ -1,0 +1,17 @@
+{
+  "result": {
+    "applicationReady": false,
+    "compatibilityDate": "2026-12-18",
+    "containers": false,
+    "nodejsCompat": true,
+    "scrypt": {
+      "supported": true
+    },
+    "source": "707653717b8a71c9c54d30dfe86a528bb730e962",
+    "sqlite": {
+      "error": "Illegal constructor",
+      "supported": false
+    }
+  },
+  "status": 200
+}

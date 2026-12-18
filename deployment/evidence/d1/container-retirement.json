@@ -6,5 +6,7 @@
     "failed"
   ],
   "activeInstances": 0,
-  "appAvailableAt": "https://plan-test.intra.easyrentbali.com"
+  "appAvailableAt": "https://plan-test.intra.easyrentbali.com",
+  "application": "flowplan-cf-trial",
+  "scope": "Flowplan Cloudflare only; other applications unchanged"
 }

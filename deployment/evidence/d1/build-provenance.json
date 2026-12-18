@@ -1,0 +1,11 @@
+{
+  "source": "5be83dd00dd422c97d38d6301df514af95725ddf",
+  "result": "passed",
+  "target": "Workers bundle",
+  "hostedFullApplication": false,
+  "nativeContractSource": "707653717b8a71c9c54d30dfe86a528bb730e962",
+  "nativeContractVersion": "673684e7-9d26-4eb7-9ec2-3887389bffb9",
+  "nativeContractURL": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
+  "nodeVersion": "26.13.1",
+  "localServersStarted": false
+}

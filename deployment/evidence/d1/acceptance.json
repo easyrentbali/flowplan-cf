@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Manual-only Actions entry points",
+    "status": "passed",
+    "evidence": "manual-workflows.json"
+  },
+  {
+    "name": "No active containers and retired deployment admission",
+    "status": "passed",
+    "evidence": "container-admission-guard.json"
+  },
+  {
+    "name": "Native D1 atomicity/receipt/BLOB contract",
+    "status": "passed",
+    "evidence": "hosted-native-contract-current.json"
+  },
+  {
+    "name": "Large private R2 value and D1 reference",
+    "status": "passed",
+    "evidence": "hosted-native-contract-current.json"
+  },
+  {
+    "name": "Existing password primitive (scrypt) supported on live Workers",
+    "status": "passed",
+    "evidence": "runtime-capabilities.json"
+  },
+  {
+    "name": "Fresh source export preserved and independently verified",
+    "status": "passed",
+    "evidence": "fresh-export.json"
+  },
+  {
+    "name": "Full Workers app bundle compiles",
+    "status": "passed",
+    "evidence": "build-provenance.json"
+  },
+  {
+    "name": "Full Flowplan application on D1",
+    "status": "blocked",
+    "note": "App DB transaction callers and filesystem/background processing still need porting. The storage prototype is not the app."
+  }
+]

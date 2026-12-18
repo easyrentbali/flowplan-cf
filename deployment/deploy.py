@@ -6,6 +6,8 @@ from ops import STATE,read_env,private_json
 ACCOUNT='0369cdefda56cab0966bfe7cccb10bdd'
 IMAGE='registry.cloudflare.com/'+ACCOUNT+'/flowplan-cf@sha256:12aafd750219850adac6f11095cc50032463251d43b5642f7ccc17a2026ade87'
 p=argparse.ArgumentParser();p.add_argument('--apply',action='store_true');a=p.parse_args()
+if os.environ.get('FLOWPLAN_CF_CONTAINERS_DISABLED')!='true':
+ raise RuntimeError('Container hosting is retired. This legacy helper permits retirement deployments only; use the native Workers workflow.')
 root=Path(__file__).resolve().parent.parent
 source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
 receipt=STATE/'cf-trial-budget.private.json'

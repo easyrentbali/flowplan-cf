@@ -36,3 +36,8 @@
 
 ## 0.2.2 — 2026-12-18 (native port in progress)
 - Enable current Node compatibility/module registry on the native Workers builds and add a protected live capability check for SQLite and scrypt.
+
+## 0.2.3 — 2026-12-18 (native port in progress)
+- Scope the archive parser patch to satori so unrelated consumers retain their compatible version.
+- Permanently reject container-enabled deployments through the retired helper, including after deletion of old trial receipts.
+- Record live Workers runtime capabilities, fresh source backup, exact-source native build and the remaining app-integration gate.

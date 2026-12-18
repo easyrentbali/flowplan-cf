@@ -1,6 +1,6 @@
 {
   "plan_id": "2026-12-17-flowplan-trial",
-  "inventory_complete": true,
+  "inventory_complete": false,
   "requirements": [
     {
       "id": "FP-01",
@@ -262,6 +262,17 @@
         "deployment/evidence/d1/vinext-check.txt"
       ],
       "blockers": []
+    },
+    {
+      "id": "FP-23",
+      "expected": "GitHub Actions entry points require manual dispatch; reusable helpers may be called by manually initiated workflows",
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/d1/manual-workflows.json",
+        "deployment/evidence/d1/actions-inventory-final.json"
+      ],
+      "source": "f8d324903afd2f5e4771fd55ea2d692a12aa13fd",
+      "blockers": []
     }
   ],
   "limitations": [
@@ -311,10 +322,14 @@
     "databaseId": "8c752094-9ce9-49ba-a10b-5b0ebb515115",
     "worker": "flowplan-cf-d1-preview",
     "url": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
-    "version": "448c3e26-ecee-44ad-8118-ee4a919ab3dd",
-    "source": "7bcd4e6bb35dce8477f2268a2350a97366543ec3",
+    "version": "673684e7-9d26-4eb7-9ec2-3887389bffb9",
+    "source": "707653717b8a71c9c54d30dfe86a528bb730e962",
     "contract": "verified",
-    "fullApplication": "pending",
-    "containersActive": 0
-  }
+    "fullApplication": "not yet ported",
+    "containersActive": 0,
+    "frameworkBuild": "passed at 5be83dd00dd422c97d38d6301df514af95725ddf",
+    "sourceBackup": "fresh read-only export,363tables verified",
+    "inventoryStatus": "Storage/framework inventoried; full command/runtime inventory pending"
+  },
+  "legacyInventoryComplete": true
 }
