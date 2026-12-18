@@ -66,3 +66,6 @@
 
 ## 0.3.1 — 2026-12-19 (native application acceptance in progress)
 - Move immutable server language catalogs and syntax grammars to the native assets binding, preserving every catalog/grammar and the client loaders while avoiding duplicate Worker modules.
+
+## 0.3.2 — 2026-12-19 (native application acceptance in progress)
+- Retain protected native import failure checkpoints and expose private maintenance diagnostics after an import rolls back.

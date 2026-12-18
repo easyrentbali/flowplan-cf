@@ -59,11 +59,14 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       return Response.json({ imported: true, replayed: true, source: this.env.SOURCE });
     }
     const manifest = await this.loadManifest(manifestKey);
+    let importStage = 'schema';
+    try {
     await this.ctx.storage.transaction(async () => {
       const sql = this.ctx.storage.sql;
       sql.exec('PRAGMA defer_foreign_keys=ON');
       for (const ddl of manifest.schema) sql.exec(ddl);
       for (const part of manifest.parts) {
+        importStage = part.key;
         const object = await this.env.UPLOADS.get(part.key);
         if (!object) throw Error('Native source part missing');
         const bytes = new Uint8Array(await object.arrayBuffer());
@@ -73,15 +76,21 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
           sql.exec(`INSERT INTO ${quote(row.table)}(rowid,${row.columns.map(quote).join(',')}) VALUES(${Array(row.values.length + 1).fill('?').join(',')})`, row.rowid, ...row.values.map(v => { const x = decode(v); return x instanceof Uint8Array ? Uint8Array.from(x).buffer : x; }));
         }
       }
+      importStage = 'indexes';
       for (const ddl of manifest.indexes) sql.exec(ddl);
+      importStage = 'triggers';
       for (const ddl of manifest.triggers) sql.exec(ddl);
       const violations = sql.exec('PRAGMA foreign_key_check').toArray();
       if (violations.length) throw Error('Native source foreign-key mismatch');
       sql.exec(APP_META_SCHEMA);sql.exec(APP_JOURNAL_SCHEMA);
       sql.exec('INSERT INTO _flowplan_cf_app_head VALUES(1,0,NULL,NULL)');
-      installTracking(sql, manifest.tables);
+      importStage = 'tracking';installTracking(sql, manifest.tables);
       await this.ctx.storage.put('manifestKey', manifestKey);
     });
+    } catch (error) {
+      await this.ctx.storage.put('lastImportFailure', { stage: importStage, message: error instanceof Error ? error.message : 'unknown', at: new Date().toISOString() });
+      throw error;
+    }
     return Response.json({ imported: true, tables: manifest.tables.length, source: this.env.SOURCE });
   }
   async fetch(request: Request): Promise<Response> {
@@ -94,6 +103,10 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     this.configure();
     mkdirSync('/tmp/flowplan/uploads', { recursive: true });
     const path = new URL(request.url).pathname;
+    if (path === '/__native/diagnostics') {
+      if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
+      return Response.json({ source: this.env.SOURCE, imported: !!await this.ctx.storage.get('manifestKey'), failure: await this.ctx.storage.get('lastImportFailure'), tables: this.ctx.storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table'").toArray().map(t => t.name) });
+    }
     if (path === '/__native/import' && request.method === 'POST') return this.importSource(request);
     const key = await this.ctx.storage.get<string>('manifestKey');
     if (!key) return new Response('Native data migration in progress', { status: 503, headers: { 'Cache-Control': 'no-store' } });
@@ -142,6 +155,8 @@ export default {
     try { return await env.APPLICATION.getByName('flowplan-cf-native-instance-v1').fetch(request); }
     catch (error) {
       console.error('Native request failed', error instanceof Error ? error.stack : 'unknown');
+      if (env.CONTROL_TOKEN && request.headers.get('Authorization') === 'Bearer ' + env.CONTROL_TOKEN)
+        return Response.json({ error: error instanceof Error ? error.message : 'unknown', source: env.SOURCE }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
       return new Response('Flowplan is temporarily unavailable. Please retry.', { status: 503, headers: { 'Cache-Control': 'no-store' } });
     }
   },
