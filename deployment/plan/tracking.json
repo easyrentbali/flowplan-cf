@@ -202,22 +202,31 @@
     {
       "id": "FP-17",
       "expected": "Existing Zeabur instance available at plan-test.intra.easyrentbali.com with data and native SSO preserved",
-      "status": "pending",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/provenance.json",
+        "deployment/evidence/acceptance.json"
+      ],
       "blockers": []
     },
     {
       "id": "FP-18",
       "expected": "Cloudflare trial at plan-cf.intra.easyrentbali.com with durable data, S3-compatible R2 and authenticated acceptance",
-      "status": "pending",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/provenance.json",
+        "deployment/evidence/acceptance.json"
+      ],
       "blockers": []
     },
     {
       "id": "FP-19",
       "expected": "Confirm current account subscriptions,Container eligibility,included usage and bounded incremental cost before paid activation",
-      "status": "in_progress",
-      "evidence": [],
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/provenance.json",
+        "deployment/evidence/acceptance.json"
+      ],
       "blockers": []
     }
   ],
@@ -247,5 +256,21 @@
     "fork_commit": "d6ffe6c47ae24f6a3cb1be8dd6451c127f80f69a",
     "status": "live;all hosted app/data/recovery checks passed;Zeabur dashboard login gate open",
     "evidence": ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
+  },
+  "cloudflare": {
+    "runtimeSource": "64ce9dd8cd8a85da1368d6aa0f859b05abd2565e",
+    "workerVersion": "87bac04d-09c3-495d-ab3b-b871d4a22b67",
+    "hostedAcceptance": "verified for scoped trial",
+    "ongoingOperation": "requires cost decision",
+    "trialExpiry": "2026-12-18T22:18:08.909+08:00",
+    "sourceOriginals": 1206,
+    "independentSnapshot": true,
+    "sync": false,
+    "publication": {
+      "repository": "https://github.com/easyrentbali/flowplan-cf",
+      "target": "main",
+      "implementationSource": "2f50eaf0581dc8468f6ef2b4d62b007c67462110",
+      "pushStatus": "verified"
+    }
   }
 }

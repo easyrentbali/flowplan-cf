@@ -10,3 +10,8 @@
 - Publish Cloudflare source to its separate flowplan-cf repository.
 - Add an owned Authentik application with exact plan-cf callback and preserve the existing Flowplan client.
 - Carry the execution ledger/specification into this repository and typecheck build configuration.
+
+## 0.1.2 — 2026-12-18
+- Publish hosted HTTPS, native OIDC/recovery, role boundaries, R2 hash and container recreation evidence.
+- Add checkpointed browser control regression and record the fixed hosting expiry.
+- Remove synthetic identity fixtures, revoke their app sessions, and verify browser cleanup.

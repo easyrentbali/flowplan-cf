@@ -1,0 +1,30 @@
+{
+  "reason": "User requested separate flowplan-cf repository; owned ERP planning deltas retained here before restoring ERP checkout",
+  "files": [
+    {
+      "from": "docs/plans/2026-12-18-flowplan-cloudflare/plan.md",
+      "to": "deployment/plan/plan.md",
+      "sha256": "a03d3ca994bfbd7a5b9542fdd518d2aa205dd8ed58c76d75f7c326dbbf9a48f1",
+      "retainedAt": "6d3aab4d64818cfb29ad42bf68cbb4fd99259481"
+    },
+    {
+      "from": "docs/plans/2026-12-18-flowplan-cloudflare/spec.md",
+      "to": "deployment/plan/spec.md",
+      "sha256": "a5ccdf067d415902492aaacb3d5b5cbea1cb467575cd1afeb4f7c28150df8434",
+      "retainedAt": "6d3aab4d64818cfb29ad42bf68cbb4fd99259481"
+    },
+    {
+      "from": "docs/plans/2026-12-18-flowplan-cloudflare/tasks.md",
+      "to": "deployment/plan/tasks.md",
+      "sha256": "f6d25cd48170101e48a950980bf307debbd87790c0816a08556360c5d1d36a86",
+      "retainedAt": "6d3aab4d64818cfb29ad42bf68cbb4fd99259481"
+    },
+    {
+      "from": "docs/plans/2026-12-18-flowplan-cloudflare/analysis.md",
+      "to": "deployment/plan/analysis.md",
+      "sha256": "438f6c301c3a767cabc305360e6d5393ae6bc8538354e5269df5d524d9ca4bd2",
+      "retainedAt": "6d3aab4d64818cfb29ad42bf68cbb4fd99259481"
+    }
+  ],
+  "ledgerPatch": "erp-ledger-relocation-patch.json"
+}

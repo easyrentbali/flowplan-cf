@@ -1,0 +1,1 @@
+[{"role": "member", "expected": true, "passing": true}, {"role": "admin", "expected": true, "passing": true}, {"role": "external", "expected": false, "passing": false}, {"role": "service", "expected": false, "passing": false}, {"role": "disabled", "expected": false, "passing": false}]

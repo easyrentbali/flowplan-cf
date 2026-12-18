@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "memberRole": "editor",
+  "memberAdmin": false,
+  "adminRole": "editor",
+  "instanceAdmin": true,
+  "memberAdminEndpoint": 403,
+  "restrictedPageDenied": 403,
+  "syntheticCleanup": "page and private space soft-trashed",
+  "nativeOIDC": true
+}

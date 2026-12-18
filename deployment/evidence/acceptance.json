@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Cloudflare HTTPS and native SQL/Redis/R2 readiness",
+    "status": "passed",
+    "evidence": "provenance.json"
+  },
+  {
+    "name": "Recovery login and native internal SSO",
+    "status": "passed",
+    "evidence": "sso-boundaries.json"
+  },
+  {
+    "name": "Editor/admin and private-page boundaries",
+    "status": "passed",
+    "evidence": "sso-boundaries.json"
+  },
+  {
+    "name": "Anonymous workspace and file denial",
+    "status": "passed",
+    "evidence": "anonymous-boundaries.json"
+  },
+  {
+    "name": "2 MiB upload hash preserved",
+    "status": "passed",
+    "evidence": "hosted-write.json"
+  },
+  {
+    "name": "Page, file and session survive container recreation",
+    "status": "passed",
+    "evidence": "hosted-read.json"
+  },
+  {
+    "name": "Synthetic English AI response",
+    "status": "passed",
+    "evidence": "ai-smoke.json"
+  },
+  {
+    "name": "Owned browser cleanup",
+    "status": "passed",
+    "evidence": "browser-cleanup.json"
+  }
+]

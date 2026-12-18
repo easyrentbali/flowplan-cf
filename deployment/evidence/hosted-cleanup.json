@@ -1,0 +1,11 @@
+{
+  "phase": "cleanup",
+  "passed": true,
+  "host": "https://plan-cf.intra.easyrentbali.com",
+  "source": "64ce9dd8cd8a85da1368d6aa0f859b05abd2565e",
+  "syntheticOnly": true,
+  "pagePersisted": true,
+  "uploadBytes": 2097153,
+  "fileHashVerified": false,
+  "sessionSurvived": false
+}

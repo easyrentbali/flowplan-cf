@@ -65,3 +65,5 @@ Finalerb.3/source1cc5db6passed4languagecases+visiblepanelAnna?English. TesterArm
 2026-12-18: User requested separate repository. Published cb61a86 to flowplan-cf/main. Existing source unchanged. R2 1206 objects complete; identity provider 8 configured, original provider 7 preserved. PostgreSQL checksum verification in progress.
 
 2026-12-18: PostgreSQL native migration exit 0; all copied tables match. Worker 87bac04d-09c3-495d-ab3b-b871d4a22b67 deployed from 64ce9dd8c. Certificate pending_validation. Existing home .env matches reviewed Cloudflare account; credentials not printed. Synthetic identity policy matrix passed (5 roles).
+
+2026-12-18: Scoped hosted acceptance passed: HTTPS/recovery/native SSO/editor-admin/private-page boundaries; anonymous data/file 401; 2MiB upload SHA256; page/file/session after native destroy/start. AI English smoke passed. Five synthetic Authentik identities removed; two corresponding app users disabled and sessions revoked. Owned browser descendants zero. Ongoing hosting has not been approved; fixed two-hour trial remains.

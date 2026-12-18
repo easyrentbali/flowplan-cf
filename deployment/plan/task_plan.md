@@ -7,7 +7,7 @@ Deploy authenticated Flowplan via Cloudflare Tunnel with true inline database cr
 Application and infrastructure publication verified. Complete the signed-in Zeabur dashboard visibility check when the owner passkey session is available; native project resources and hosted application acceptance passed.
 
 ## Current Phase
-Phase 12
+Phase 12 — scoped Cloudflare comparison verified; ongoing hosting awaits budget decision
 
 ## Phases
 
@@ -82,8 +82,8 @@ Remaining acceptance gate: signed-in Zeabur dashboard visibility requires the ow
 - **Status:** complete
 
 ### Phase 12: Cloudflare comparison hosting and explicit hostnames
-- [ ] Verify current SQLite/storage,Cloudflare entitlement and real cost bounds
-- [ ] Prepare scoped architecture/spec,backup and hostname/auth transition for plan-test and plan-cf
-- [ ] Apply and verify authorized routing and hosted runtimes within the cost budget
-- [ ] Publish exact-source evidence,costs,recovery and any gates
-- **Status:** in_progress
+- [x] Verify current SQLite/storage,Cloudflare entitlement and real cost bounds
+- [x] Prepare scoped architecture/spec,backup and hostname/auth transition for plan-test and plan-cf
+- [x] Apply and verify authorized routing and hosted runtimes within the cost budget
+- [x] Publish exact-source evidence,costs,recovery and any gates
+- **Status:** complete

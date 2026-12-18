@@ -1,0 +1,1 @@
+{"oldHost": "plan.intra.easyrentbali.com", "testHost": "plan-test.intra.easyrentbali.com", "preserveOldAlias": true, "target": "185.99.135.57", "changes": ["DNS A record", "owned exact-host issuer selector", "dedicated TLS certificate", "owned ingress host", "Flowplan-only exact OIDC callback"], "prepared": true}

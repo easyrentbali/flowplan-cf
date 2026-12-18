@@ -5,7 +5,7 @@ sys.path.insert(0,os.environ['FLOWPLAN_EXISTING_OPERATIONS'])
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from ops import STATE,private_json
 from login import evaluate
-p=argparse.ArgumentParser();p.add_argument('phase',choices=['write','read','cleanup']);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('phase',choices=['write','read','recreate','cleanup']);a=p.parse_args()
 session=os.environ['FLOWPLAN_BROWSER_SESSION']
 fixture=STATE/'cf-hosted-fixture.private.json'
 f=json.loads(fixture.read_text())if fixture.exists()else {'page':str(uuid.uuid4()),'file':str(uuid.uuid4())}
@@ -21,6 +21,18 @@ if a.phase=='write':
  if not known:assert api('/api/command',{'action':'page.create','pageId':f['page'],'workspaceId':selection['workspaceId'],'spaceId':selection['spaceId'],'kind':'document','title':'[QA] Cloudflare durable storage'})['status']==200
  upload=evaluate(session,"""(async()=>{const data=new Uint8Array(2097153);for(let i=0;i<data.length;i++)data[i]=i%251;const form=new FormData();form.set('pageId',PAGE);form.set('fileId',FILE);form.set('file',new File([data],'synthetic-cloudflare-original.bin',{type:'application/octet-stream'}));const r=await fetch('/api/upload',{method:'POST',body:form});const text=await r.text();let result;try{result=JSON.parse(text)}catch{return{status:r.status,error:text.slice(0,120)}}if(!r.ok)return{status:r.status,error:result.error};const original=await fetch(result.url);const bytes=await original.arrayBuffer();return{status:r.status,id:result.id,url:result.url,bytes:bytes.byteLength,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('')}})()""".replace('PAGE',json.dumps(f['page'])).replace('FILE',json.dumps(f['file'])))
  f['upload']=upload;private_json(fixture,f);assert upload['status']==200 and upload['bytes']==2097153 and upload['hash']=='72bcf8fa6c73c0a650f5c83f47e54290ba2fe60ac6cb0d8fe5b0a41dd57a0844',upload
+elif a.phase=='recreate':
+ record=STATE/'cf-recreate.private.json'
+ prior=json.loads(record.read_text())if record.exists()else None
+ if prior:
+  assert prior.get('status')==200 and prior.get('data',{}).get('stopped'), 'Uncertain recreation: inspect checkpoint'
+ else:
+  admission=STATE/'cf-recreate-admission.private.json'
+  assert not admission.exists(),'Prior control operation requires reconciliation'
+  private_json(admission,{'operation':'cf-recreate-1','state':'admitted'})
+  token=json.loads((STATE/'cf-control-token.private.json').read_text())['token']
+  result=evaluate(session,"(async()=>{const r=await fetch('/__trial/recreate',{method:'POST',headers:{Authorization:'Bearer '+"+json.dumps(token)+"}});return{status:r.status,data:await r.json()}})()")
+  private_json(record,result);assert result['status']==200
 elif a.phase=='read':
  assert any(p['id']==f['page'] and not p.get('deleted_at')for p in boot['data']['pages'])
  read=evaluate(session,"""(async()=>{const r=await fetch(URL,{cache:'no-store'});const b=await r.arrayBuffer();return{status:r.status,bytes:b.byteLength,hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(x=>x.toString(16).padStart(2,'0')).join('')}})()""".replace('URL',json.dumps(f['upload']['url'])))

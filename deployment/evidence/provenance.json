@@ -1,0 +1,22 @@
+{
+  "host": "https://plan-cf.intra.easyrentbali.com",
+  "workerSource": "64ce9dd8cd8a85da1368d6aa0f859b05abd2565e",
+  "workerVersion": "87bac04d-09c3-495d-ab3b-b871d4a22b67",
+  "correspondingSource": "cb61a86dae98511b71e2b83ff1d88d8293e8d2af",
+  "appBase": "1cc5db6c08ff18940bdced5be5de9b732da18d66",
+  "appVersion": "0.15.0-erb.3",
+  "image": "registry.cloudflare.com/0369cdefda56cab0966bfe7cccb10bdd/flowplan-cf@sha256:12aafd750219850adac6f11095cc50032463251d43b5642f7ccc17a2026ade87",
+  "instanceRegion": "sin15 / APAC",
+  "databaseProject": "broad-cherry-14376147",
+  "filesBucket": "flowplan-cf-trial",
+  "snapshotOriginals": 1206,
+  "snapshotOriginalBytes": 691667714,
+  "sourceMigration": "all copied tables row counts/checksums match",
+  "restartBefore": "2026-12-18T12:21:44.281Z",
+  "restartAfter": "2026-12-18T12:26:38.151Z",
+  "expiresMakassar": "2026-12-18T22:18:08.909000+08:00",
+  "trialEstimatedIncrementalUSD": 1.5,
+  "existingMonthlyWorkersPaidUSD": 5,
+  "existingHost": "https://plan-test.intra.easyrentbali.com",
+  "continuousHostingApproved": false
+}
