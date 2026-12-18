@@ -162,6 +162,8 @@
   "type": "module",
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
-    "fflate": "0.7.5"
+    "satori": {
+      "fflate": "0.7.5"
+    }
   }
 }
