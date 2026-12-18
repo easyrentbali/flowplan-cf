@@ -19,7 +19,7 @@ if budget['deadline']<=int(datetime.datetime.now(datetime.timezone.utc).timestam
 v=read_env(Path.home()/'.env')
 assert v['CLOUDFLARE_ACCOUNT_ID']==ACCOUNT
 secrets=STATE/'cf-worker-secrets.private.json'
-env={**os.environ,'CLOUDFLARE_ACCOUNT_ID':ACCOUNT,'CLOUDFLARE_API_TOKEN':v['CLOUDFLARE_API_TOKEN'],'FLOWPLAN_CF_IMAGE':IMAGE,'FLOWPLAN_CF_SOURCE':source,'FLOWPLAN_CF_DEADLINE':str(budget['deadline'])}
+env={**os.environ,'CLOUDFLARE_ACCOUNT_ID':ACCOUNT,'CLOUDFLARE_API_TOKEN':v['CLOUDFLARE_API_TOKEN'],'FLOWPLAN_CF_IMAGE':IMAGE,'FLOWPLAN_CF_SOURCE':source,'FLOWPLAN_CF_DEADLINE':str(budget['deadline']),'FLOWPLAN_CF_CONTAINERS_DISABLED':os.environ.get('FLOWPLAN_CF_CONTAINERS_DISABLED','false')}
 worker=root/'deployment/worker'
 for command in [['node_modules/.bin/cf','build'],['node_modules/.bin/cf','deploy','--prebuilt','--secrets-file',str(secrets)]+([] if a.apply else ['--dry-run'])]:
  result=subprocess.run(command,cwd=worker,env=env)

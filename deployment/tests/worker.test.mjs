@@ -49,3 +49,10 @@ test('unready ports fail without forwarding an application request',async()=>{
  const ctx={container:{...f.container,monitor:()=>Promise.resolve(),getTcpPort(){return{fetch:async()=>{probes++;throw Error('not listening')}}}},storage:{setAlarm:async()=>{}},waitUntil(){}};
  const obj=new Fast(ctx,f.env);await assert.rejects(()=>obj.fetch(new Request('https://plan-cf.intra.easyrentbali.com/')),/startup did not become ready/);assert.equal(probes,120);
 });
+
+test('retired container mode stops the instance and rejects startup',async()=>{
+ const f=fixture();f.env.CONTAINERS_DISABLED='true';f.container.running=true;
+ const r=await f.obj.fetch(new Request('https://plan-cf.intra.easyrentbali.com/'));
+ assert.equal(r.status,503);assert.equal(f.stopped,1);assert.equal(f.started,0);assert.equal(r.headers.get('Cache-Control'),'no-store');
+ const status=await worker.fetch(new Request('https://plan-cf.intra.easyrentbali.com/__trial/status'),f.env);assert.equal((await status.json()).containersDisabled,true);
+});
