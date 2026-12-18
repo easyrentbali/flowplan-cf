@@ -17,6 +17,8 @@ import { notificationDefaults, notificationOn } from "./notification-kinds";
 import { noteStatement, noteTransaction as noteTransactionMetric, runtimeMetricsOn } from "./runtime-metrics";
 import { currentTx, dbContext, postgresUrl, readerThread } from "./db-driver/context";
 import { closeDatabase, database } from "./db-driver";
+import { workerContext, registerWorkerInvalidator } from "./workers/context";
+registerWorkerInvalidator(noteUnknownWrite);
 // SQL that differs between SQLite and PostgreSQL (lib/db-driver/dialect.ts):
 // `sql` is the dialect of this process, `nowText()` the CURRENT_TIMESTAMP text.
 export { sql, nowText, daysAgoText } from "./db-driver/dialect";
@@ -4243,6 +4245,8 @@ function scheduleOptimize() {
 }
 
 export function db() {
+  const native = workerContext();
+  if (native) return native.connection;
   if (globalDb.flowplanDb) {
     if (!readerThread()) migrate(globalDb.flowplanDb);
     return globalDb.flowplanDb;

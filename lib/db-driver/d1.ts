@@ -101,7 +101,9 @@ const operationId = (id: string) => {
 type ReceiptRow = { request_hash: string; state: 'pending' | 'complete'; result_json: string };
 export type D1Receipt<T> = { state: 'missing' | 'pending' } | { state: 'complete'; value: T };
 
-export function createD1Client(binding: D1Binding) {
+export function createD1Client(binding: D1Binding, options: { maxStatements?: number } = {}) {
+  const maxStatements = options.maxStatements ?? 64;
+  if (!Number.isSafeInteger(maxStatements) || maxStatements < 1 || maxStatements > 400) throw new RangeError('Invalid atomic statement admission limit.');
   // Match Payload/Mailflare's sequential-consistency pattern, without making
   // a session global across unrelated requests. Construct one client per request.
   const session = binding.withSession?.('first-primary') ?? binding;
@@ -125,7 +127,7 @@ export function createD1Client(binding: D1Binding) {
   }
   async function atomic<T>(id: string, plans: readonly D1Statement[], value: T): Promise<{ value: T; replayed: boolean }> {
     operationId(id);
-    if (!plans.length || plans.length > 64) throw new RangeError('Atomic plans require 1–64 statements.');
+    if (!plans.length || plans.length > maxStatements) throw new RangeError(`Atomic plans require 1–${maxStatements} statements.`);
     const validated = plans.map(statement);
     const resultJson = JSON.stringify(value);
     if (resultJson === undefined || bytes(resultJson) > 64_000) throw new RangeError('Operation receipt is not bounded JSON.');

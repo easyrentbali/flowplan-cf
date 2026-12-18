@@ -13,6 +13,7 @@ import { db as connection, noteRollback, noteTransaction, noteUnknownWrite, sqli
 import { currentTx, dbContext, endScope, readerThread, type TxScope } from "./context";
 import { sqliteDialect } from "./dialect";
 import type { Db, Param, TxOptions } from "./types";
+import { workerContext } from "../workers/context";
 
 // Whether another asynchronous transaction holds the connection. Callers
 // wait in a loop *right before* their synchronous statement – a helper
@@ -56,6 +57,32 @@ export function createSqliteDb(): Db {
       }
     },
     async tx<T>(fn: () => Promise<T>, options: TxOptions = {}): Promise<T> {
+      const native = workerContext();
+      if (native) {
+        const outer = currentTx();
+        const scope = outer ? { ...outer, depth: outer.depth + 1 } : { depth: 0, backend: 'sqlite', savepoints: 0 } as TxScope;
+        if (!outer) scope.root = scope;
+        const start = performance.now();
+        let committed = false;
+        try {
+          const result = await native.transaction(() => dbContext.als.run(scope, async () => {
+            const value = await fn();
+            if (!outer) await dbContext.hooks.beforeCommit?.(options.actor);
+            return value;
+          }));
+          committed = true;
+          return result;
+        } catch (error) {
+          noteRollback(outer ? undefined : scope);
+          throw error;
+        } finally {
+          noteTransaction(start);
+          if (!outer) {
+            endScope(scope);
+            if (committed) native.after.push(() => afterCommit());
+          }
+        }
+      }
       const scope = currentTx();
       if (scope?.backend === "sqlite") return nested(scope, fn);
       while (held()) await dbContext.sqliteDone;

@@ -4,6 +4,7 @@ import { isPlainView, viewFromParams } from "./image-view";
 import { drawImageView, viewableMime } from "./image-view-render";
 import { Readable } from "node:stream";
 import { HttpError } from "./auth";
+import { nativeFileResponse } from './workers/files';
 
 export async function fileResponse(
   req: Request,
@@ -12,6 +13,10 @@ export async function fileResponse(
   // A picture cropped or turned (#804, "?crop=…&rotate=90&flip=h"): drawn
   // as shown, for the exports and print views; nothing of it is stored.
   const view = viewFromParams(new URL(req.url, "http://localhost").searchParams);
+  if (isPlainView(view)) {
+    const native = await nativeFileResponse(req, file);
+    if (native) return native;
+  }
   if (!isPlainView(view) && viewableMime(file.mime)) {
     let bytes: Buffer;
     try {

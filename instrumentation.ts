@@ -1,4 +1,5 @@
 export async function register() {
+  if (process.env.FLOWPLAN_RUNTIME === 'workers') return;
   if (process.env.NEXT_RUNTIME === "nodejs") {
     // Sign-in through a reverse proxy (AUTH_PROXY_USER_HEADER): the address
     // of each request's connection, which Next.js does not pass on, is

@@ -1,0 +1,148 @@
+/// <reference path="./native-worker/.cloudflare/types/index.d.ts" />
+import { DurableObject } from 'cloudflare:workers';
+import app from 'vinext/server/fetch-handler';
+import { mkdirSync } from 'node:fs';
+import { workerContexts, invalidateWorkerCaches, type WorkerSqlContext } from '../lib/workers/context';
+import { nativeConnection } from '../lib/workers/sqlite';
+import { APP_META_SCHEMA, APP_JOURNAL_SCHEMA, quote, decode, installTracking, commitChanges, reconcileWorkspace, digest, type TableShape } from '../lib/workers/commit';
+import type { D1Binding } from '../lib/db-driver/d1';
+import { rowChecksum } from '../lib/workers/checksum';
+
+interface AppEnv {
+  APPLICATION: DurableObjectNamespace<NativeFlowplan>;
+  DB: D1Binding;
+  UPLOADS: R2Bucket;
+  ASSETS: Fetcher;
+  APP_ENV_JSON: string;
+  CONTROL_TOKEN: string;
+  SOURCE: string;
+}
+type Manifest = { format: number; sourceSHA256: string; schemaVersion: number; tables: TableShape[]; schema: string[]; indexes: string[]; triggers: string[]; parts: { key: string; sha256: string }[]; };
+
+export class NativeFlowplan extends DurableObject<AppEnv> {
+  private tail: Promise<unknown> = Promise.resolve();
+  private manifest?: Manifest;
+  private configured = false;
+  private configure() {
+    if (this.configured) return;
+    const values = JSON.parse(this.env.APP_ENV_JSON) as Record<string, string>;
+    for (const [key, value] of Object.entries(values)) {
+      if (typeof value !== 'string' || key === 'NODE_OPTIONS') throw Error('Invalid native environment');
+      process.env[key] = value;
+    }
+    delete process.env.DATABASE_URL;
+    delete process.env.DATABASE_SESSION_URL;
+    delete process.env.REDIS_URL;
+    process.env.FLOWPLAN_RUNTIME = 'workers';
+    process.env.FLOWPLAN_CLUSTER = '0';
+    process.env.FLOWPLAN_WORKERS = '0';
+    process.env.FLOWPLAN_DATA_DIR = '/tmp/flowplan';
+    process.env.FLOWPLAN_COMMIT = this.env.SOURCE;
+    mkdirSync('/tmp/flowplan/uploads', { recursive: true });
+    this.configured = true;
+  }
+  private async loadManifest(key: string) {
+    if (!/^flowplan-cf\/native-imports\/[a-f0-9]{64}\/manifest.json$/.test(key)) throw Error('Invalid native manifest key');
+    const object = await this.env.UPLOADS.get(key);
+    if (!object) throw Error('Native import manifest missing');
+    const manifest = await object.json<Manifest>();
+    if (manifest.format !== 1 || manifest.schemaVersion !== 212 || manifest.parts.length > 400 || manifest.tables.length > 400) throw Error('Native import manifest rejected');
+    this.manifest = manifest;
+    return manifest;
+  }
+  private async importSource(request: Request) {
+    if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
+    const { manifestKey } = await request.json() as { manifestKey: string };
+    const old = await this.ctx.storage.get<string>('manifestKey');
+    if (old) {
+      if (old !== manifestKey) throw Error('Native import identity already occupied');
+      return Response.json({ imported: true, replayed: true, source: this.env.SOURCE });
+    }
+    const manifest = await this.loadManifest(manifestKey);
+    await this.ctx.storage.transaction(async () => {
+      const sql = this.ctx.storage.sql;
+      sql.exec('PRAGMA defer_foreign_keys=ON');
+      for (const ddl of manifest.schema) sql.exec(ddl);
+      for (const part of manifest.parts) {
+        const object = await this.env.UPLOADS.get(part.key);
+        if (!object) throw Error('Native source part missing');
+        const bytes = new Uint8Array(await object.arrayBuffer());
+        if (await digest(bytes) !== part.sha256) throw Error('Native source part hash mismatch');
+        const records = JSON.parse(new TextDecoder().decode(bytes)) as { table: string; columns: string[]; rowid: number; values: any[] }[];
+        for (const row of records) {
+          sql.exec(`INSERT INTO ${quote(row.table)}(rowid,${row.columns.map(quote).join(',')}) VALUES(${Array(row.values.length + 1).fill('?').join(',')})`, row.rowid, ...row.values.map(v => { const x = decode(v); return x instanceof Uint8Array ? Uint8Array.from(x).buffer : x; }));
+        }
+      }
+      for (const ddl of manifest.indexes) sql.exec(ddl);
+      for (const ddl of manifest.triggers) sql.exec(ddl);
+      const violations = sql.exec('PRAGMA foreign_key_check').toArray();
+      if (violations.length) throw Error('Native source foreign-key mismatch');
+      sql.exec(APP_META_SCHEMA);sql.exec(APP_JOURNAL_SCHEMA);
+      sql.exec('INSERT INTO _flowplan_cf_app_head VALUES(1,0,NULL,NULL)');
+      installTracking(sql, manifest.tables);
+      await this.ctx.storage.put('manifestKey', manifestKey);
+    });
+    return Response.json({ imported: true, tables: manifest.tables.length, source: this.env.SOURCE });
+  }
+  async fetch(request: Request): Promise<Response> {
+    const execute = () => this.handle(request);
+    const result = this.tail.then(execute, execute);
+    this.tail = result.catch(() => undefined);
+    return result;
+  }
+  private async handle(request: Request): Promise<Response> {
+    this.configure();
+    mkdirSync('/tmp/flowplan/uploads', { recursive: true });
+    const path = new URL(request.url).pathname;
+    if (path === '/__native/import' && request.method === 'POST') return this.importSource(request);
+    const key = await this.ctx.storage.get<string>('manifestKey');
+    if (!key) return new Response('Native data migration in progress', { status: 503, headers: { 'Cache-Control': 'no-store' } });
+    const manifest = this.manifest ?? await this.loadManifest(key);
+    if (path === '/__native/verify') {
+      if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
+      const result = [];
+      for (const shape of manifest.tables) {
+        const hash = rowChecksum();
+        const rows = this.ctx.storage.sql.exec(`SELECT rowid AS _fp_rowid,${shape.columns.map(quote).join(',')} FROM ${quote(shape.name)} ORDER BY rowid`).toArray();
+        for (const row of rows) hash.add([row._fp_rowid, ...shape.columns.map(c => row[c])]);
+        result.push({ table: shape.name, rows: rows.length, sha256: hash.finish() });
+      }
+      return Response.json({ source: this.env.SOURCE, sourceSnapshotSHA256: manifest.sourceSHA256, tables: result });
+    }
+    if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, runtime: 'Workers', database: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length });
+    return this.ctx.storage.transaction(async () => {
+      if (await reconcileWorkspace(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables)) invalidateWorkerCaches();
+      const scope: WorkerSqlContext = { connection: nativeConnection(this.ctx.storage.sql), transaction: callback => this.ctx.storage.transaction(callback), uploads: this.env.UPLOADS, after: [], ended: false };
+      return workerContexts.run(scope, async () => {
+        try {
+          let response = await app.fetch(request, this.env, this.ctx as unknown as ExecutionContext);
+          // Server rendering may finish while its response stream is read.
+          // Keep all render-time SQL inside the admitted request transaction.
+          const type = response.headers.get('Content-Type') ?? '';
+          if (type.includes('text/html') || type.includes('text/x-component')) {
+            const body = await response.arrayBuffer();
+            if (body.byteLength > 16 * 1024 * 1024) throw Error('Native render response exceeds admission budget');
+            response = new Response(body, response);
+          } else response = new Response(response.body, response);
+          await commitChanges(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, 'app:' + crypto.randomUUID());
+          // Object deletion is deferred until a separate durable cleanup pass;
+          // preserve originals and recovery references on failed requests.
+          response.headers.set('X-Flowplan-Source', this.env.SOURCE);
+          return response;
+        } finally { scope.ended = true; }
+      });
+    });
+  }
+}
+
+export default {
+  async fetch(request: Request, env: AppEnv): Promise<Response> {
+    const path = new URL(request.url).pathname;
+    if (path.startsWith('/_next/static/') || path.startsWith('/assets/')) return env.ASSETS.fetch(request);
+    try { return await env.APPLICATION.getByName('flowplan-cf-native-instance-v1').fetch(request); }
+    catch (error) {
+      console.error('Native request failed', error instanceof Error ? error.stack : 'unknown');
+      return new Response('Flowplan is temporarily unavailable. Please retry.', { status: 503, headers: { 'Cache-Control': 'no-store' } });
+    }
+  },
+};

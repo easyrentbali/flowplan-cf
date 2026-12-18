@@ -44,6 +44,7 @@
     "integrations",
     "deploy",
     "deployment/worker",
-    "deployment/native-worker"
+    "deployment/native-worker",
+    "deployment/app-worker.ts"
   ]
 }

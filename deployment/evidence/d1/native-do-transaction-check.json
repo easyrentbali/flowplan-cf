@@ -1,0 +1,4 @@
+{
+  "body": "{\"asyncSqlTransaction\":true,\"nestedRollback\":true,\"afterNested\":1,\"afterOuter\":1,\"containers\":false,\"applicationReady\":false}",
+  "status": 200
+}

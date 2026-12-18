@@ -23,7 +23,16 @@
     "scripts/db-migrate.mjs",
     "tests/db-d1.test.ts",
     "tests/db-d1-large-state.test.ts",
-    "tests/helpers/d1.ts"
+    "tests/helpers/d1.ts",
+    "lib/workers/",
+    "lib/db.ts",
+    "lib/storage.ts",
+    "lib/file-response.ts",
+    "lib/db-driver/sqlite.ts",
+    "instrumentation.ts",
+    "ERB_CHANGELOG.md",
+    "tests/workers-commit.test.ts",
+    "tests/workers-context.test.ts"
   ],
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,

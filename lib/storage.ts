@@ -30,6 +30,7 @@
 // cache (withUploadFile, openUploadStream). The SQLite database is never
 // part of this.
 import { AwsClient } from "aws4fetch";
+import { workerContext } from './workers/context';
 import { createReadStream, createWriteStream, existsSync, fstatSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { copyFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
@@ -396,6 +397,15 @@ export async function ensureLocal(key: string) {
   const path = localPath(key);
   noteUse(key);
   if (existsSync(path)) return true;
+  const native = workerContext();
+  if (native) {
+    const object = await native.uploads.get('flowplan-cf/uploads/' + key);
+    if (!object) return false;
+    if (object.size > 32 * 1024 * 1024) throw new Error('Use the authenticated original file stream for large native objects.');
+    mkdirSync(uploadsDir(), { recursive: true });
+    writeFileSync(path, Buffer.from(await object.arrayBuffer()));
+    return true;
+  }
   const config = storageConfig();
   if (!config) return false;
   // One download per file at a time: the others wait for it.
@@ -614,6 +624,19 @@ export const uploadsInFlightCount = () => uploadsInFlight().size;
 // answering with a file the other instances cannot read. Outside cluster
 // mode nothing happens here: the queue uploads in the background as before.
 export async function publishUpload(key: string): Promise<void> {
+  const native = workerContext();
+  if (native) {
+    const path = uploadPath(key), data = readFileSync(path);
+    const objectKey = 'flowplan-cf/uploads/' + key;
+    const prior = await native.uploads.head(objectKey);
+    if (prior) throw new Error('Native original identity is already occupied; reconcile the existing file.');
+    const hash = (await import('node:crypto')).createHash('sha256').update(data).digest('hex');
+    await native.uploads.put(objectKey, data, { onlyIf: { etagDoesNotMatch: '*' }, sha256: Uint8Array.from(Buffer.from(hash, 'hex')).buffer, customMetadata: { sha256: hash } });
+    const saved = await native.uploads.head(objectKey);
+    if (!saved || saved.size !== data.byteLength || saved.customMetadata?.sha256 !== hash) throw new Error('Native original publication not confirmed');
+    await run("INSERT INTO storage_sealed(key,key_id) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET key_id=excluded.key_id", key, '');
+    return;
+  }
   const config = storageConfig();
   if (!clusterMode() || !config) return;
   const path = uploadPath(key);
@@ -648,6 +671,7 @@ export async function publishUpload(key: string): Promise<void> {
 // refused after it went up (lib/page-upload.ts storeUploadFile). Outside
 // cluster mode nothing went up early: nothing to do.
 export async function unpublishUpload(key: string): Promise<void> {
+  if (workerContext()) return; // Preserve an orphan for exact-operation recovery; no eager R2 deletion.
   const config = storageConfig();
   if (!clusterMode() || !config || !validKey(key)) return;
   if (await one("SELECT 1 FROM files WHERE id=?", key)) return;

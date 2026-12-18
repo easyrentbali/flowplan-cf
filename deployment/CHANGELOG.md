@@ -58,3 +58,8 @@
 
 ## 0.2.7 — 2026-12-19 (native port in progress)
 - Probe current native Durable Object async SQL and nested rollback semantics to resolve full-application transaction compatibility.
+
+## 0.3.0 — 2026-12-19 (native application acceptance in progress)
+- Integrate native SQLite transaction workspace with exact guarded D1 row-image commits, operation receipts and immutable R2 recovery journals.
+- Add full-source import preparation/validation, checkpointed D1 import and authenticated native workspace loading.
+- Route original files through private R2 streams and publish uploads before their metadata can be acknowledged.

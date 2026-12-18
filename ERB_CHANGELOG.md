@@ -1,5 +1,11 @@
 # EasyRent Flowplan changes
 
+## 0.15.0-cf.1 — 2026-12-19
+
+- Native Workers runtime with a SQLite transaction workspace, atomic D1 row-image commits and receipt-based recovery.
+- Private R2 original-file streaming and conditional durable uploads; preserve existing authentication and page ownership checks.
+- Explicit full-data native migration and replacement of process startup duties with platform events. Hosted application acceptance remains in progress.
+
 ## 0.15.0-erb.3 — 2026-12-18
 
 - Pass Ask AI's parsed request locale explicitly through lazy server handlers and reinforce the UI language for names, IDs and other neutral fragments.

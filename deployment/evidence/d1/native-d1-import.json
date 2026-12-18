@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "tables": 364,
+  "rows": 13696,
+  "database": "8c752094-9ce9-49ba-a10b-5b0ebb515115",
+  "sourceSHA256": "71a107ea6b64e48d7032892888025affb25f2fe24e6438dab0a07a523b391639",
+  "fullApplicationReady": false
+}

@@ -11,6 +11,7 @@ import { currentTx, dbContext, postgresSchema, postgresUrl, readerThread } from 
 import { createPostgresDb, postgresConnectionOptions, postgresPrepare, postgresTimeouts } from "./postgres";
 import { createSqliteDb } from "./sqlite";
 import type { Db, Param, Row } from "./types";
+import { workerContext } from "../workers/context";
 
 export type { Db, Param, Row, RunResult, TxOptions, Backend } from "./types";
 export type { Dialect } from "./dialect";
@@ -18,6 +19,7 @@ export { foreignKeyViolation, uniqueViolation } from "./dialect";
 
 const holder = globalThis as unknown as { flowplanAsyncDb?: Db; flowplanDbEpoch?: number };
 export function database(): Db {
+  if (workerContext()) return createSqliteDb();
   if (holder.flowplanAsyncDb) return holder.flowplanAsyncDb;
   const url = postgresUrl();
   return (holder.flowplanAsyncDb = opened(
@@ -52,7 +54,7 @@ const applicationName = () => `flowplan${process.env.FLOWPLAN_INSTANCE_ID ? `:${
 // unready with the error (requests are still answered, as before).
 export type OpeningState = { state: "pending" | "running" | "done" | "failed"; error?: string; since?: number };
 const opening = globalThis as unknown as { flowplanOpening?: OpeningState };
-export const openingState = (): OpeningState => opening.flowplanOpening ?? { state: "pending" };
+export const openingState = (): OpeningState => workerContext() ? { state: 'done' } : opening.flowplanOpening ?? { state: "pending" };
 // Starts the opening steps if nothing did yet (the readiness probe of a new
 // instance) and returns their promise.
 export function startOpening(): Promise<void> {
