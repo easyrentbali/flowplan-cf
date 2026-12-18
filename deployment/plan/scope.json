@@ -21,14 +21,16 @@
     "cloudflare.config.ts",
     ".gitignore",
     "scripts/db-migrate.mjs",
-    "tests/db-d1.test.ts"
+    "tests/db-d1.test.ts",
+    "tests/db-d1-large-state.test.ts",
+    "tests/helpers/d1.ts"
   ],
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "5be83dd00dd422c97d38d6301df514af95725ddf",
+  "currentSource": "5b0800d77e0228c0a93b889b22df9501db5951ff",
   "runtimeSource": "707653717b8a71c9c54d30dfe86a528bb730e962",
-  "pushStatus": "5be83dd00 implementation and current safeguard evidence pending publication; origin/main verified at 707653717",
+  "pushStatus": "5b0800d77 implementation/evidence remote-verified on origin/main; next large-state scope in progress",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",

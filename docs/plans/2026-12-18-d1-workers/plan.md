@@ -9,3 +9,7 @@ Before live data import, inventory D1 limits (100 columns/parameters, 2MB row, S
 A single D1 batch holds guarded preconditions, business writes and a durable operation receipt. If a result is uncertain, query that receipt before another admission. Never rerun transaction callbacks or weaken rollback to get a build green.
 
 Cost: reuse existing Workers Paid. D1 and R2 include shared allowances and metered overages; removing Containers eliminates those compute charges, not all possible charges. No paid subscription or new containers are admitted.
+
+## Oversized operational-state boundary
+The new `lib/db-driver/d1-large-state.ts` prepares a private immutable R2 object, verifies its actual SHA256 and byte count, then returns a version-guarded statement for `_flowplan_cf_large_state`. Include that statement in the same atomic plan as related business mutations. SQL references never precede a verified object; failed transactions retain unreferenced objects for recovery. No object deletion is admitted by this helper. Existing `instance_state` values are not silently replaced by marker strings; sync readers still need an explicit logical-state port before full data cutover. Operational values are bounded to8MiB; this helper must not buffer large user attachments.
+The control-token-only native maintenance endpoint supports readback and explicit operation/version writes. It is not a user permission boundary and is not exposed through the working Flowplan application. The source snapshot remains authoritative for the unfinished port.

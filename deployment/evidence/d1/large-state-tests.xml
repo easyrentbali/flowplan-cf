@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="oversized state keeps every byte in R2 and commits only a verified reference in D1" time="0.093157" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="a later SQL failure rolls back both pointer and business writes, retaining verified R2 bytes" time="0.002192" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="concurrent stale versions cannot replace a newer reference or commit accompanying writes" time="0.004902" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="first publication refuses an existing identity and changed content cannot reuse a receipt" time="0.002440" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="unavailable R2 prevents a reference plan; a lost successful PUT reconciles without upload replay" time="0.001355" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="missing, truncated and corrupt objects fail readback even when SQL metadata exists" time="0.002136" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="size, key and version budgets fail before object admission; empty values and subarrays stay exact" time="0.004583" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="tampered reference metadata never fetches an arbitrary R2 key" time="0.001344" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="maintenance state HTTP requires explicit version, content type and operation identity" time="0.027998" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="maintenance HTTP caps streaming bodies independently of Content-Length and hides storage errors" time="0.005832" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1-large-state.test.ts"/>
+	<testcase name="D1 atomic command commits writes and receipt together, and duplicate identity replays only the receipt" time="0.010320" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="a later failure rolls back earlier business writes and leaves the operation pending for reconciliation" time="0.001833" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="optimistic precondition failure rolls back the entire batch" time="0.001167" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="a lost committed response is resolved by its receipt without sending the writes again" time="0.000983" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="an uncertain reservation never admits business writes, including on a later request" time="0.001008" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="identical concurrent operation identities execute the mutation once; conflicting content is refused" time="0.001564" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="binary values preserve byte offsets and BLOB responses normalize to Uint8Array" time="0.000577" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="unsupported transaction callbacks fail before executing any application code" time="0.000337" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<testcase name="D1 input budgets and explicit transaction control fail before remote admission" time="0.003074" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/db-d1.test.ts"/>
+	<!-- tests 19 -->
+	<!-- suites 0 -->
+	<!-- pass 19 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 329.875787 -->
+</testsuites>

@@ -41,3 +41,8 @@
 - Scope the archive parser patch to satori so unrelated consumers retain their compatible version.
 - Permanently reject container-enabled deployments through the retired helper, including after deletion of old trial receipts.
 - Record live Workers runtime capabilities, fresh source backup, exact-source native build and the remaining app-integration gate.
+
+## 0.2.4 — 2026-12-18 (native port in progress)
+- Preserve oversized operational state as verified immutable R2 bytes with an atomic, version-guarded D1 reference.
+- Add authenticated maintenance read/write and operation readback; reject oversized request streams and hide storage errors.
+- Reuse the real SQLite D1 fixture for rollback, stale-write, replay, corruption and HTTP regressions. This does not wire the full Flowplan application to D1.

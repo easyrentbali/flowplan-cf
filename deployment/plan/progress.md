@@ -75,3 +75,9 @@ Finalerb.3/source1cc5db6passed4languagecases+visiblepanelAnna?English. TesterArm
 2026-12-18 current checkpoint: native Worker673684e7 from707653717 passed fresh hosted D1/R2 cases with Node compatibility/new module registry enabled. Live scrypt works; DatabaseSync throwsIllegal constructor. Final scoped framework source5be83dd00 builds successfully. All active GitHub Actions statuses were queried: no active automatic or manual runs. Container startup is disabled, active instances0; recovery PostgreSQL computeidle, data retained. Full Flowplan D1 integration/import, native files/background jobs and authenticated app acceptance remain unfinished; source inventory is reopened for that work.
 
 Continuation: restored main at5be83dd00 and remote707653717; retirement regression passed. Rechecked all16manual workflow trigger blocks directly. Optional YAML parsers are unavailable in this reused dependency layout; no install was required. Scope publication field corrected to reflect pending push.
+
+Published5b0800d77 and verified origin/main. New large-state adapter17combined D1 tests pass;100%lines/37of38branches on new adapter;root typecheck passes. First native typecheck caught an incorrect relative import; corrected source path. No server or new provider subscription.
+
+Expanded state/HTTP tests19passed;root typecheck found the DOM Response ArrayBufferLike mismatch, corrected the read result type to its actual ArrayBuffer allocation. Retesting root and native declarations; no suppression.
+
+Root and native typechecks now pass after the precise ArrayBuffer annotation.19state/D1/HTTP tests pass; coverage saved. Captured freshD1bookmark and verified physical isolated target before additive schema. Hosted state acceptance pending.

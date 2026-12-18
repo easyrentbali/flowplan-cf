@@ -1,4 +1,5 @@
 import {createD1Client, D1UnknownOutcome, D1OperationConflict, type D1Binding} from '../../../lib/db-driver/d1';
+import {largeState} from './large-state';
 interface Env { DB:D1Binding; UPLOADS:R2Bucket; CONTROL_TOKEN:string; SOURCE:string; }
 const sha = async (data: Uint8Array<ArrayBuffer>) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).map(n=>n.toString(16).padStart(2,'0')).join('');
 export default {
@@ -6,7 +7,12 @@ export default {
   const url=new URL(request.url);
   const headers={'Cache-Control':'no-store'};
   if(url.pathname==='/status')return Response.json({repository:'easyrentbali/flowplan-cf',source:env.SOURCE,runtime:'Workers',database:'D1',files:'R2',containers:false,applicationReady:false,purpose:'Isolated native storage contract verification'}, {headers});
-  if(request.headers.get('Authorization')!=='Bearer '+env.CONTROL_TOKEN)return new Response('Unauthorized',{status:401,headers});
+  if(!env.CONTROL_TOKEN||request.headers.get('Authorization')!=='Bearer '+env.CONTROL_TOKEN)return new Response('Unauthorized',{status:401,headers});
+  if(url.pathname==='/large-state')return largeState(request,createD1Client(env.DB),env.UPLOADS);
+  if(request.method==='GET'&&url.pathname==='/operation'){
+   try{return Response.json(await createD1Client(env.DB).reconcile(url.searchParams.get('id')??''),{headers});}
+   catch{return Response.json({error:'OPERATION_UNAVAILABLE'},{status:503,headers});}
+  }
   if(request.method==='GET'&&url.pathname==='/runtime-check'){
    let sqlite:{supported:boolean;error?:string}={supported:false};
    try{const {DatabaseSync}=await import('node:sqlite');const d=new DatabaseSync(':memory:');d.close();sqlite={supported:true};}

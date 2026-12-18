@@ -8,3 +8,6 @@
 - [ ] D1-T06: Build Workers app and replace filesystem/background execution boundaries.
 - [ ] D1-T07: Fresh-data migration, exact-source hosted acceptance and zero-container cutover.
 - [ ] D1-T08: Publish current costs, source/provenance and cleanup.
+
+- [x] D1-T03a: Oversized-state preparation, hash verification, version guards and same-batch pointer rollback; local SQL-backed and HTTP regressions.
+- [ ] D1-T04a: Host the typed state adapter, preserve the original oversized registry and verify its exact bytes.
