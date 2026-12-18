@@ -69,3 +69,6 @@
 
 ## 0.3.2 — 2026-12-19 (native application acceptance in progress)
 - Retain protected native import failure checkpoints and expose private maintenance diagnostics after an import rolls back.
+
+## 0.3.3 — 2026-12-19 (native application acceptance in progress)
+- Preload and hash-check source parts before the SQLite transaction so remote R2 latency cannot exceed the native transaction input-gate deadline; hold compressed verified input under a fixed memory budget.

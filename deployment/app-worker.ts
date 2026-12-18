@@ -59,18 +59,32 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       return Response.json({ imported: true, replayed: true, source: this.env.SOURCE });
     }
     const manifest = await this.loadManifest(manifestKey);
+    // The native transaction closes an input gate with a 30-second wall
+    // limit. Do all remote I/O and source verification BEFORE opening it.
+    // Keep compressed verified parts to bound isolate memory during preload.
+    const prepared: Uint8Array<ArrayBuffer>[] = [];
+    let compressedBytes = 0;
+    for (const part of manifest.parts) {
+      const object = await this.env.UPLOADS.get(part.key);
+      if (!object) throw Error('Native source part missing');
+      const bytes = new Uint8Array(await object.arrayBuffer());
+      if (await digest(bytes) !== part.sha256) throw Error('Native source part hash mismatch');
+      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+      compressedBytes += compressed.byteLength;
+      if (compressedBytes > 24 * 1024 * 1024) throw Error('Native import preload exceeds memory budget');
+      prepared.push(compressed);
+    }
     let importStage = 'schema';
     try {
     await this.ctx.storage.transaction(async () => {
       const sql = this.ctx.storage.sql;
       sql.exec('PRAGMA defer_foreign_keys=ON');
       for (const ddl of manifest.schema) sql.exec(ddl);
-      for (const part of manifest.parts) {
+      for (const [index, part] of manifest.parts.entries()) {
         importStage = part.key;
-        const object = await this.env.UPLOADS.get(part.key);
-        if (!object) throw Error('Native source part missing');
-        const bytes = new Uint8Array(await object.arrayBuffer());
-        if (await digest(bytes) !== part.sha256) throw Error('Native source part hash mismatch');
+        const stream = new Blob([prepared[index]]).stream().pipeThrough(new DecompressionStream('gzip'));
+        const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
         const records = JSON.parse(new TextDecoder().decode(bytes)) as { table: string; columns: string[]; rowid: number; values: any[] }[];
         for (const row of records) {
           sql.exec(`INSERT INTO ${quote(row.table)}(rowid,${row.columns.map(quote).join(',')}) VALUES(${Array(row.values.length + 1).fill('?').join(',')})`, row.rowid, ...row.values.map(v => { const x = decode(v); return x instanceof Uint8Array ? Uint8Array.from(x).buffer : x; }));
