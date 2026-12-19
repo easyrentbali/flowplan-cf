@@ -4476,8 +4476,11 @@ const NO_ACTION = new Set(["NO ACTION", "RESTRICT"]);
 function schemaShape(d: DatabaseSync): SchemaShape {
   let shape = schemaShapes.get(d);
   if (shape) return shape;
+  // Native storage also exposes platform-owned metadata names. They are not
+  // application tables and SQLite's regulator forbids inspecting their keys.
+  const platform = workerContext() ? " AND name NOT GLOB '_cf_*' AND name!='__cf_kv' AND name NOT GLOB '_flowplan_cf_*'" : "";
   const tables = new Set(
-    (d.prepare("SELECT lower(name) name FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%'").all() as { name: string }[]).map((t) => t.name),
+    (d.prepare("SELECT lower(name) name FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%'" + platform).all() as { name: string }[]).map((t) => t.name),
   );
   const edges = new Map<string, Set<string>>();
   const add = (from: string, to: string) => (edges.get(from) ?? edges.set(from, new Set()).get(from)!).add(to);

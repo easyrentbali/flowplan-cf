@@ -94,3 +94,22 @@ test('standalone native Db writes commit separately while business callbacks rem
     const row=await db.one<{value:number}>('UPDATE sample SET value=5 RETURNING value');assert.equal(row?.value,5);assert.equal(commits,3);
   });
 });
+
+test('application write introspection leaves reserved native SQLite metadata untouched', async t => {
+  const d=new DatabaseSync(':memory:');t.after(()=>d.close());
+  d.exec('CREATE TABLE sample(id TEXT PRIMARY KEY);CREATE TABLE _cf_KV(k TEXT);CREATE TABLE __cf_kv(k TEXT);CREATE TABLE _flowplan_cf_delta(k TEXT)');
+  const {nativeConnection}=await import('../lib/workers/sqlite');
+  const seen:string[]=[];
+  const native=nativeConnection({exec<T extends Record<string,any>>(statement:string,...params:any[]){
+    seen.push(statement);
+    if(/^PRAGMA foreign_key_list\("_(cf_|_cf_|flowplan_cf_)/i.test(statement))throw Error('not authorized: SQLITE_AUTH');
+    const stmt=d.prepare(statement);const rows=stmt.all(...params);return{toArray:()=>rows as unknown as T[],columnNames:[],rowsRead:rows.length,rowsWritten:0};
+  }});
+  const {sqliteRun}=await import('../lib/db');
+  await workerContexts.run({connection:native,ended:false,after:[],transaction:async callback=>callback(),uploads:{get:async()=>null,head:async()=>null,put:async()=>null}}as WorkerSqlContext,async()=>{
+    sqliteRun('INSERT INTO sample VALUES(?)','synthetic');
+  });
+  assert.deepEqual(d.prepare('SELECT * FROM sample').all().map(r=>r.id),['synthetic']);
+  assert.ok(seen.includes('PRAGMA foreign_key_list("sample")'));
+  assert.ok(!seen.some(s=>/^PRAGMA foreign_key_list\("_/i.test(s)));
+});
