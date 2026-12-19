@@ -2,6 +2,9 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Remove whole-request serialization and stream HTML/RSC with context-safe cleanup.
+- Commit saves to durable native SQLite with an atomic bounded outbox; asynchronously replicate to D1/R2 using ordered operation receipts and restart alarms. D1 is now an eventually consistent replica.
+
 - Apply immediate Durable Object code updates and enable record windows above 100 rows to keep page assets aligned and bound database payloads.
 - Coalesce linked-view refreshes so slow answers can render; recover the single-writer D1 journal once per activation/error and reuse native SQL metadata caches.
 - Deduplicate row tracking independently of an outer SQL UPSERT conflict policy; upgrade only owned infrastructure triggers transactionally.

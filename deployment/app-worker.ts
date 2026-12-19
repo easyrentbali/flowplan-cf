@@ -4,12 +4,12 @@ import app from 'vinext/server/fetch-handler';
 import { mkdirSync } from 'node:fs';
 import { workerContexts, invalidateWorkerCaches, type WorkerSqlContext } from '../lib/workers/context';
 import { nativeConnection } from '../lib/workers/sqlite';
-import { APP_META_SCHEMA, APP_JOURNAL_SCHEMA, TRACKING_VERSION, quote, decode, installTracking, commitChanges, reconcileWorkspace, digest, type TableShape } from '../lib/workers/commit';
+import { APP_META_SCHEMA, APP_JOURNAL_SCHEMA, TRACKING_VERSION, quote, decode, installTracking, reconcileWorkspace, digest, type TableShape } from '../lib/workers/commit';
 import type { D1Binding } from '../lib/db-driver/d1';
 import { rowChecksum } from '../lib/workers/checksum';
 import { NativeTransactions } from '../lib/workers/transactions';
-import { NativeRecovery } from '../lib/workers/recovery';
 import { scopedResponseBody } from '../lib/workers/response';
+import { installOutbox, outboxActive, stageOutbox, replicateOne, replicationStatus } from '../lib/workers/outbox';
 
 interface AppEnv {
   APPLICATION: DurableObjectNamespace<NativeFlowplan>;
@@ -23,12 +23,65 @@ interface AppEnv {
 type Manifest = { format: number; sourceSHA256: string; schemaVersion: number; tables: TableShape[]; schema: string[]; indexes: string[]; triggers: string[]; parts: { key: string; sha256: string }[]; };
 
 export class NativeFlowplan extends DurableObject<AppEnv> {
-  private tail: Promise<unknown> = Promise.resolve();
+  private ready?: Promise<Manifest>;
+  private flushing?: Promise<void>;
   private manifest?: Manifest;
   private configured = false;
   private transactions?: NativeTransactions;
-  private recovery = new NativeRecovery();
   private connection?: WorkerSqlContext["connection"];
+  private async schedule(delay = 2000) {
+    const due = Date.now() + delay, old = await this.ctx.storage.getAlarm();
+    if (old === null || old > due) await this.ctx.storage.setAlarm(due);
+  }
+  private prepare() {
+    return this.ready ??= this.initialize().catch(error => { this.ready = undefined;throw error; });
+  }
+  private async initialize() {
+    this.configure();
+    const key = await this.ctx.storage.get<string>('manifestKey');
+    if (!key) throw Error('Native data migration in progress');
+    const manifest = this.manifest ?? await this.loadManifest(key);
+    if (await this.ctx.storage.get('trackingVersion') !== TRACKING_VERSION) {
+      await this.ctx.storage.transaction(async () => {
+        installTracking(this.ctx.storage.sql, manifest.tables);
+        await this.ctx.storage.put('trackingVersion', TRACKING_VERSION);
+      });
+    }
+    if (!outboxActive(this.ctx.storage.sql)) {
+      // Transition from the old synchronous mirror only once. Thereafter a
+      // lagging D1 replica must NEVER overwrite acknowledged native data.
+      await this.ctx.storage.transaction(async () => {
+        if (await reconcileWorkspace(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables)) invalidateWorkerCaches();
+        installOutbox(this.ctx.storage.sql);
+      });
+    }
+    this.transactions = new NativeTransactions(this.ctx.storage, () => stageOutbox(this.ctx.storage.sql, manifest.tables, () => this.schedule()));
+    this.connection = nativeConnection(this.ctx.storage.sql);
+    return manifest;
+  }
+  private drain() {
+    if (this.flushing) return this.flushing;
+    const run = async () => {
+      const manifest = await this.prepare(), transactions = this.transactions!;
+      const deadline = Date.now() + 10000;
+      for (let count = 0; count < 16 && Date.now() < deadline; count++) {
+        if (!await replicateOne(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, transactions)) break;
+      }
+      await transactions.transaction(async () => {
+        if (replicationStatus(this.ctx.storage.sql).pendingJournals) await this.ctx.storage.setAlarm(Date.now() + 1000);
+        else await this.ctx.storage.deleteAlarm();
+      });
+    };
+    this.flushing = run().finally(() => { this.flushing = undefined; });
+    return this.flushing;
+  }
+  async alarm() {
+    try { await this.drain(); }
+    catch (error) {
+      await this.ctx.storage.put('lastReplicaFailure', { message: error instanceof Error ? error.message : 'unknown', at: new Date().toISOString() });
+      await this.ctx.storage.setAlarm(Date.now() + 30000);
+    }
+  }
   private configure() {
     if (this.configured) return;
     const values = JSON.parse(this.env.APP_ENV_JSON) as Record<string, string>;
@@ -115,17 +168,11 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     return Response.json({ imported: true, tables: manifest.tables.length, source: this.env.SOURCE });
   }
   async fetch(request: Request): Promise<Response> {
-    const execute = async () => {
       try { return await this.handle(request); }
       catch (error) {
-        this.recovery.invalidate();
         await this.ctx.storage.put('lastRequestFailure', { message: error instanceof Error ? error.message : 'unknown', stack: error instanceof Error ? error.stack : undefined, at: new Date().toISOString() });
         throw error;
       }
-    };
-    const result = this.tail.then(execute, execute);
-    this.tail = result.catch(() => undefined);
-    return result;
   }
   private async handle(request: Request): Promise<Response> {
     this.configure();
@@ -136,14 +183,12 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       return Response.json({ source: this.env.SOURCE, imported: !!await this.ctx.storage.get('manifestKey'), failure: await this.ctx.storage.get('lastImportFailure'), requestFailure: await this.ctx.storage.get('lastRequestFailure'), handledFailure: await this.ctx.storage.get('lastHandledFailure'), tables: this.ctx.storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table'").toArray().map(t => t.name) });
     }
     if (path === '/__native/import' && request.method === 'POST') return this.importSource(request);
-    const key = await this.ctx.storage.get<string>('manifestKey');
-    if (!key) return new Response('Native data migration in progress', { status: 503, headers: { 'Cache-Control': 'no-store' } });
-    const manifest = this.manifest ?? await this.loadManifest(key);
-    if (await this.ctx.storage.get('trackingVersion') !== TRACKING_VERSION) {
-      await this.ctx.storage.transaction(async () => {
-        installTracking(this.ctx.storage.sql, manifest.tables);
-        await this.ctx.storage.put('trackingVersion', TRACKING_VERSION);
-      });
+    const manifest = await this.prepare();
+    const transactions = this.transactions!;
+    if (path === '/__native/flush') {
+      if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
+      await this.drain();
+      return Response.json(await transactions.read(() => replicationStatus(this.ctx.storage.sql)));
     }
     if (path === '/__native/verify') {
       if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
@@ -156,28 +201,17 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       }
       return Response.json({ source: this.env.SOURCE, sourceSnapshotSHA256: manifest.sourceSHA256, tables: result });
     }
-    if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, repository: 'easyrentbali/flowplan-cf', applicationReady: true, runtime: 'Workers', database: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length });
-    const transactions = this.transactions ??= new NativeTransactions(this.ctx.storage, async () => {
-      try { return await commitChanges(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, 'app:' + crypto.randomUUID()); }
-      catch (error) { this.recovery.invalidate();throw error; }
-    });
-    await this.recovery.ensure(() => transactions.transaction(async () => {
-      if (await reconcileWorkspace(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables)) invalidateWorkerCaches();
-    }));
+    if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, repository: 'easyrentbali/flowplan-cf', applicationReady: true, runtime: 'Workers', database: 'durable SQLite', replica: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length, replication: await transactions.read(() => replicationStatus(this.ctx.storage.sql)) });
     // The native connection contains no request data. Reusing it preserves
     // prepared/schema caches across reads of this same Durable Object.
     const connection = this.connection ??= nativeConnection(this.ctx.storage.sql);
-    const scope: WorkerSqlContext = { connection, transaction: async callback => {
-      try { return await transactions.transaction(callback); }
-      catch (error) { this.recovery.invalidate();throw error; }
-    }, read: callback => transactions.read(callback), uploads: this.env.UPLOADS, after: [], ended: false };
+    const scope: WorkerSqlContext = { connection, transaction: callback => transactions.transaction(callback), read: callback => transactions.read(callback), uploads: this.env.UPLOADS, after: [], ended: false };
     return workerContexts.run(scope, async () => {
         let streaming = false;
         const finish = async () => {
           try { for (const callback of scope.after.splice(0)) await workerContexts.run(scope, callback); }
           finally {
             if (scope.error !== undefined) {
-              this.recovery.invalidate();
               const error = scope.error;
               await this.ctx.storage.put('lastHandledFailure', { message: error instanceof Error ? error.message : 'unknown', stack: error instanceof Error ? error.stack : undefined, at: new Date().toISOString() });
             }
@@ -186,16 +220,10 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
         };
         try {
           let response = await app.fetch(request, this.env, this.ctx as unknown as ExecutionContext);
-          // Server rendering may finish while its response stream is read.
-          // Keep all render-time SQL inside the admitted request transaction.
-          const type = response.headers.get('Content-Type') ?? '';
-          if (type.includes('text/html') || type.includes('text/x-component')) {
-            const body = await response.arrayBuffer();
-            if (body.byteLength > 16 * 1024 * 1024) throw Error('Native render response exceeds admission budget');
-            response = new Response(body, response);
-          } else response = new Response(response.body, response);
-          if (response.body && (type.includes('text/event-stream') || type.includes('application/x-ndjson') || path.startsWith('/api/ai/'))) {
-            const guarded = scopedResponseBody(response.body, finish);
+          response = new Response(response.body, response);
+          if (response.body) {
+            const type = response.headers.get('Content-Type') ?? '';
+            const guarded = scopedResponseBody(response.body, finish, callback => workerContexts.run(scope, callback), type.includes('text/html') || type.includes('text/x-component') ? 16 * 1024 * 1024 : Infinity);
             streaming = true;this.ctx.waitUntil(guarded.done);
             response = new Response(guarded.stream, response);
           }

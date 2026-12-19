@@ -1,3 +1,6 @@
 # Consistency check
 
 D1-01 maps to T05–T07; D1-02 to T03/T05/T07; D1-03/04 to T04/T06/T07; D1-05 to T07/T08; D1-06 to T02. No user scope conflict. Key unresolved blockers: transactional command port, oversized values, native SQLite/threads/filesystem replacements. Vinext scanner is framework-only evidence. Adapter and hosted primitive success cannot close application acceptance. All changes remain in flowplan-cf/main.
+
+## Phase14 analysis
+PERF01 maps to native_loading_benchmark.py; PERF02/03 to request initialization/SQL coordinator and scopedResponseBody; PERF04/05/06 to outbox.ts and its12failure/atomicity/recovery cases, D1 pending-receipt batch claim, and native alarm. PERF07 maps to existing hosted wrappers and new replica catch-up readback. Critical distinction: D1 lags acknowledged SQLite; restore from D1 must first drain and prove equal epochs. No direct asynchronous D1 command rewrite or full optional integration parity is claimed. No new bindings, customer data import or service subscriptions. Initial transition must reconcile the previous synchronous head before establishing the replica marker, and previous runtime versions are unsafe after SQLite advances ahead of D1. Remaining gates: actual platform alarm/catch-up, live concurrent HTTP, matched timing and exact-source full hosted regression.

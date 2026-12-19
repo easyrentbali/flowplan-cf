@@ -7,7 +7,7 @@ Deliver permanent native Cloudflare Flowplan with preserved imported content, in
 Core native Cloudflare deployment and exact-source acceptance are complete; preserve the recorded optional-integration exclusions and historical Zeabur dashboard passkey gate.
 
 ## Current Phase
-Phase 13 — Workers, D1 and R2 port; no containers
+Phase 14 — Document opening and durable write root fixes
 
 ## Phases
 
@@ -96,3 +96,11 @@ Remaining acceptance gate: signed-in Zeabur dashboard visibility requires the ow
 - **Status:** complete
 
 Core native acceptance is complete; optional upstream integrations are not claimed as full parity. Phase10 retains the unrelated historical owner-passkey dashboard gate.
+
+### Phase 14: Document opening and durable write root fixes
+- [ ] Measure full document navigation and API timings on CF and retained Zeabur using matching read-only source content
+- [ ] Remove coarse request serialization; stream HTML/RSC under a retained request context
+- [ ] Make native persistent SQLite the immediate authority with a transactional durable outbox to D1/R2; preserve restart/retry/rollback semantics
+- [ ] Deploy exact source; compare read/render/write behavior, verify replication after restart and all core hosted workflows
+- [ ] Publish measured results, recovery boundaries and immutable source receipts
+- **Status:** in_progress

@@ -37,7 +37,7 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "baa159332880f3a91b1a942785be8da954a231b3",
+  "currentSource": "daeb6e6a454d7cb1d518ef1239bac8ce0e9773bb",
   "runtimeSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
   "pushStatus": "Evidence baa159332880f3a91b1a942785be8da954a231b3 remote verified on origin/main; containing receipt commit records this readback",
   "requestedTarget": {
@@ -57,5 +57,17 @@
   "graph": "retired; not invoked",
   "agentIdentity": "root",
   "parentSource": "af306ad5c4384963c17472320d9582b7368dcb1f",
-  "evidenceSource": "baa159332880f3a91b1a942785be8da954a231b3"
+  "evidenceSource": "baa159332880f3a91b1a942785be8da954a231b3",
+  "phase14Authorization": "User: do all of them, fix all root issue please",
+  "phase14Decision": "Durable SQLite immediate authority; D1 asynchronous replica via transactional local outbox; original D1 snapshot and R2 journals retained",
+  "phase14OwnedPaths": [
+    "deployment/",
+    "lib/workers/",
+    "tests/workers-*.test.ts",
+    "docs/plans/2026-12-18-d1-workers/",
+    "components/",
+    "docs/session-summaries/2026-12-18-flowplan-cloudflare.md",
+    "tasks/learnings.md",
+    "ERB_CHANGELOG.md"
+  ]
 }

@@ -125,7 +125,7 @@ export function createD1Client(binding: D1Binding, options: { maxStatements?: nu
     if (requestHash && found.request_hash !== requestHash) throw new D1OperationConflict();
     return found.state === 'complete' ? { state: 'complete', value: JSON.parse(found.result_json) as T } : { state: 'pending' };
   }
-  async function atomic<T>(id: string, plans: readonly D1Statement[], value: T): Promise<{ value: T; replayed: boolean }> {
+  async function atomic<T>(id: string, plans: readonly D1Statement[], value: T, admission: { resumePending?: boolean } = {}): Promise<{ value: T; replayed: boolean }> {
     operationId(id);
     if (!plans.length || plans.length > maxStatements) throw new RangeError(`Atomic plans require 1–${maxStatements} statements.`);
     const validated = plans.map(statement);
@@ -143,9 +143,14 @@ export function createD1Client(binding: D1Binding, options: { maxStatements?: nu
     if (!reserved.results.length) {
       const existing = await reconcile<T>(id, hash);
       if (existing.state === 'complete') return { value: existing.value, replayed: true };
-      throw new D1PendingOperation(id);
+      if (existing.state !== 'pending' || !admission.resumePending) throw new D1PendingOperation(id);
     }
     const queries: D1Prepared[] = [];
+    // An explicitly admitted durable outbox may resume the identical SQL plan
+    // after reconciling a pending receipt. Claim it INSIDE the same batch so
+    // concurrent/late executions cannot apply business statements twice.
+    queries.push(session.prepare("UPDATE _flowplan_cf_operations SET state='pending' WHERE id=? AND request_hash=? AND state='pending'").bind(id, hash));
+    queries.push(session.prepare('INSERT INTO _flowplan_cf_assertions(operation_id,position,ok) VALUES(?,?,changes()=1)').bind(id, -2));
     for (const [index, plan] of validated.entries()) {
       queries.push(prepare(session, plan));
       if (plan.expectChanges !== undefined)

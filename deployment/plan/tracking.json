@@ -297,6 +297,55 @@
       "limitations": [
         "Single API sample; no full-page p95 guarantee"
       ]
+    },
+    {
+      "id": "PERF-01",
+      "expected": "Matched CF/Zeabur full navigation baseline",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "PERF-02",
+      "expected": "No global HTTP queue; SQL isolation retained",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "PERF-03",
+      "expected": "Context-safe HTML/RSC streaming",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "PERF-04",
+      "expected": "Atomic persistent SQLite outbox before acknowledgement",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "PERF-05",
+      "expected": "Ordered durable replication and alarm/restart recovery",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "PERF-06",
+      "expected": "Safe authority transition and stale-replica/downgrade guards",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "PERF-07",
+      "expected": "Exact-source complete hosted acceptance and final measurements",
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
     }
   ],
   "limitations": [
