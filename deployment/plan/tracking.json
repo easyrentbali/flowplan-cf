@@ -323,8 +323,11 @@
       "runtimeSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
       "lastVerifiedHelperCommit": "de4f905792097a44f5119d191064a2c3a5da2086",
       "target": "easyrentbali/flowplan-cf:main",
-      "pushStatus": "Source and helper remote verified; final evidence publication in progress",
-      "evidence": "deployment/evidence/d1/native-publication.json"
+      "pushStatus": "Evidence remote verified on refs/heads/main",
+      "evidence": "deployment/evidence/d1/native-publication.json",
+      "evidenceCommit": "baa159332880f3a91b1a942785be8da954a231b3",
+      "remoteVerified": true,
+      "verifiedAt": "2026-12-19T01:48:45.594245+00:00"
     }
   },
   "production": {

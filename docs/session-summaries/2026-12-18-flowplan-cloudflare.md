@@ -18,6 +18,8 @@ The two synthetic app users are disabled with sessions revoked; five synthetic A
 
 Evidence: [acceptance](../../deployment/evidence/d1/native-application-acceptance.json), [TesterArmy](../../deployment/evidence/d1/native-testerarmy-final.json), [provider readback](../../deployment/evidence/d1/native-provider-readback.json), [publication](../../deployment/evidence/d1/native-publication.json), [cleanup](../../deployment/evidence/d1/native-final-browser-cleanup.json). full_path: `/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/evidence/d1/`. Runtime and helper sources above are immutable and pushed. Identify the containing final evidence commit using `git log -1 -- deployment/evidence/d1/native-application-acceptance.json`; final publication output verifies `origin/main` after a non-force push. The parent checkout remains unchanged.
 
+Evidence publication: `baa159332880f3a91b1a942785be8da954a231b3` is verified on `easyrentbali/flowplan-cf:main` after a non-force push. The containing receipt commit records that immutable readback; it changes no runtime source. [Receipt](../../deployment/evidence/d1/native-publication.json).
+
 ## Preserved history — superseded container trial and intermediate checkpoints
 
 

@@ -37,9 +37,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "de4f905792097a44f5119d191064a2c3a5da2086",
+  "currentSource": "baa159332880f3a91b1a942785be8da954a231b3",
   "runtimeSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
-  "pushStatus": "de4f905792 remote verified; final evidence scope in progress",
+  "pushStatus": "Evidence baa159332880f3a91b1a942785be8da954a231b3 remote verified on origin/main; containing receipt commit records this readback",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",
@@ -56,5 +56,6 @@
   "planPath": "deployment/plan/task_plan.md",
   "graph": "retired; not invoked",
   "agentIdentity": "root",
-  "parentSource": "af306ad5c4384963c17472320d9582b7368dcb1f"
+  "parentSource": "af306ad5c4384963c17472320d9582b7368dcb1f",
+  "evidenceSource": "baa159332880f3a91b1a942785be8da954a231b3"
 }

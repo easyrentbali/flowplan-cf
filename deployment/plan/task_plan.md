@@ -1,7 +1,7 @@
 # Task Plan: Flowplan inline databases, deployment and full imports
 
 ## Goal
-Deploy authenticated Flowplan via Cloudflare Tunnel with true inline database creation and all supplied Task Project/EasyRent page and database content, preserving prior source and edits.
+Deliver permanent native Cloudflare Flowplan with preserved imported content, inline database creation, SSO, AI and durable D1/R2 storage; retain the existing comparison instance and record optional-integration limits.
 
 ## Next Step
 Core native Cloudflare deployment and exact-source acceptance are complete; preserve the recorded optional-integration exclusions and historical Zeabur dashboard passkey gate.
@@ -91,7 +91,7 @@ Remaining acceptance gate: signed-in Zeabur dashboard visibility requires the ow
 ### Phase 13: Port Flowplan to Workers, D1 and R2
 - [x] Research current Cloudflare/Vinext and Payload/Mailflare adapters against pinned source
 - [x] Implement D1 migration, atomic write and Workers runtime boundaries
-- [x] Verify exact-source no-container build and hosted application parity
+- [x] Verify exact-source no-container build, hosted core workflows and recorded integration exclusions
 - [x] Publish source, costs and ongoing operation evidence
 - **Status:** complete
 
