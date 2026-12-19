@@ -2,6 +2,7 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Stream instance AI requests through native fetch with cancellation and deadlines; keep personal providers disabled until DNS pinning is available.
 - Keep Node-only process CPU instrumentation out of native AI/request spans; use Cloudflare telemetry for CPU usage.
 - Parse and serialize server documents with the existing DOM implementation and script execution disabled, without requiring a Node VM on Workers.
 - Copy framework request streams by URL and explicit metadata across the native Workers boundary; preserve body limits and idempotency hashing.

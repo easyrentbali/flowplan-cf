@@ -68,6 +68,7 @@ export function checkAiUrl(raw: string, trusted: boolean): URL {
 
 export function aiFetch(raw: string, options: Options): Promise<AiResponse> {
   const url = checkAiUrl(raw, options.trusted);
+  if (process.env.FLOWPLAN_RUNTIME === "workers") return nativeAiFetch(url, options);
   const { signal } = options;
   return new Promise<AiResponse>((resolve, reject) => {
     if (signal?.aborted) return reject(new AiError(499, AI_MESSAGES.aborted));
@@ -147,6 +148,49 @@ export function aiFetch(raw: string, options: Options): Promise<AiResponse> {
     });
     req.end(body || undefined);
   });
+}
+
+// Native fetch supports the instance provider without Node's custom DNS
+// lookup hook. Personal providers stay closed until an equivalent pinned
+// transport exists; the existing SSRF boundary must not be weakened.
+async function nativeAiFetch(url: URL, options: Options): Promise<AiResponse> {
+  if (!options.trusted) throw new AiError(503, "Personal AI providers are not supported on this deployment.");
+  const controller = new AbortController();
+  let timedOut = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const arm = (ms: number) => { clearTimeout(timer);timer = setTimeout(() => { timedOut = true;controller.abort(); }, ms); };
+  const abort = () => controller.abort();
+  const cleanup = () => { clearTimeout(timer);options.signal?.removeEventListener('abort', abort); };
+  const error = () => options.signal?.aborted ? new AiError(499, AI_MESSAGES.aborted) : timedOut ? new AiError(504, AI_MESSAGES.timeout, url) : new AiError(502, AI_MESSAGES.unreachable, url);
+  if (options.signal?.aborted) throw error();
+  options.signal?.addEventListener('abort', abort, {once:true});
+  let response: Response;
+  try {
+    arm(options.headersTimeout ?? 120_000);
+    response = await fetch(url, {method:options.method || 'POST',headers:{'user-agent':'Flowplan-AI/1.0',...(options.method === 'GET' ? {} : {'content-type':'application/json'}),...options.headers},body:options.method === 'GET' ? undefined : options.body,signal:controller.signal,redirect:'manual'});
+    clearTimeout(timer);
+    if (response.status >= 300 && response.status < 400) {
+      await response.body?.cancel();throw new AiError(502, AI_MESSAGES.redirect, url);
+    }
+  } catch (cause) {cleanup();if (cause instanceof AiError) throw cause;throw error();}
+  const iterate = async function* () {
+    const reader = response.body?.getReader();
+    try {
+      if (!reader) return;
+      while (true) {
+        arm(options.idleTimeout ?? 120_000);
+        const next = await reader.read();clearTimeout(timer);
+        if (next.done) return;
+        yield Buffer.from(next.value);
+      }
+    } catch {throw error();}
+    finally {cleanup();await reader?.cancel().catch(() => undefined);}
+  };
+  return {status:response.status,headers:Object.fromEntries(response.headers.entries()),body:iterate(),text:async (maxBytes=1_000_000) => {
+    const chunks:Buffer[]=[];let bytes=0;
+    for await (const chunk of iterate()) {bytes += chunk.length;if (bytes > maxBytes) throw new AiError(502, AI_MESSAGES.tooLarge, url);chunks.push(chunk);}
+    return Buffer.concat(chunks).toString('utf8');
+  }};
 }
 
 // Lines of a streamed body (NDJSON, server-sent events), with a cap on the
