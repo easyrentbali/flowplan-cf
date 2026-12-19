@@ -20,8 +20,8 @@ try:
     fixture=json.loads((STATE/'cf-native-application-fixture.private.json').read_text())
     anon=a.session+'-anonymous';browser(anon,'open','https://plan-cf.intra.easyrentbali.com/__native/status');browser(anon,'snapshot','-i','-c')
     try:
-        result=evaluate(anon,"(async()=>{const paths=['/api/bootstrap',"+json.dumps(fixture['upload']['url'])+",'/__native/diagnostics'];const statuses=[];for(const path of paths){const r=await fetch(path);await r.body?.cancel();statuses.push(r.status)}return statuses})()")
-        assert result==[401,401,401],result
+        result=evaluate(anon,"(async()=>{const paths=['/api/bootstrap',"+json.dumps(fixture['upload']['url'])+",'/__native/diagnostics','/__native/flush','/__native/restart'];const statuses=[];for(const path of paths){const r=await fetch(path);await r.body?.cancel();statuses.push(r.status)}return statuses})()")
+        assert result==[401,401,401,401,401],result
     finally:private_json(STATE/'cf-native-anonymous-browser-cleanup.json',close_owned(anon))
     summary={'passed':True,'source':a.source,'url':'https://plan-cf.intra.easyrentbali.com','recoveryLogin':True,'pageAndFilePersisted':True,'englishLunaResponse':True,'ai':admin,'anonymousWorkspace':401,'anonymousAttachment':401,'anonymousDiagnostics':401,'trialExpiry':None}
     private_json(STATE/'cf-native-release-core-acceptance.json',summary);print(json.dumps(summary))

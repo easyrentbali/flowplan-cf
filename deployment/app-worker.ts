@@ -29,6 +29,7 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
   private configured = false;
   private transactions?: NativeTransactions;
   private connection?: WorkerSqlContext["connection"];
+  private activation?: string;
   private async schedule(delay = 2000) {
     const due = Date.now() + delay, old = await this.ctx.storage.getAlarm();
     if (old === null || old > due) await this.ctx.storage.setAlarm(due);
@@ -38,6 +39,7 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
   }
   private async initialize() {
     this.configure();
+    this.activation = crypto.randomUUID();
     const key = await this.ctx.storage.get<string>('manifestKey');
     if (!key) throw Error('Native data migration in progress');
     const manifest = this.manifest ?? await this.loadManifest(key);
@@ -180,11 +182,20 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     const path = new URL(request.url).pathname;
     if (path === '/__native/diagnostics') {
       if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
-      return Response.json({ source: this.env.SOURCE, imported: !!await this.ctx.storage.get('manifestKey'), failure: await this.ctx.storage.get('lastImportFailure'), requestFailure: await this.ctx.storage.get('lastRequestFailure'), handledFailure: await this.ctx.storage.get('lastHandledFailure'), tables: this.ctx.storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table'").toArray().map(t => t.name) });
+      return Response.json({ source: this.env.SOURCE, imported: !!await this.ctx.storage.get('manifestKey'), bookmark: await this.ctx.storage.getCurrentBookmark(), failure: await this.ctx.storage.get('lastImportFailure'), requestFailure: await this.ctx.storage.get('lastRequestFailure'), handledFailure: await this.ctx.storage.get('lastHandledFailure'), replicaFailure: await this.ctx.storage.get('lastReplicaFailure'), tables: this.ctx.storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table'").toArray().map(t => t.name) });
     }
     if (path === '/__native/import' && request.method === 'POST') return this.importSource(request);
     const manifest = await this.prepare();
     const transactions = this.transactions!;
+    if (path === '/__native/restart') {
+      if (request.method !== 'POST' || !this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
+      // Restart only the in-memory object after acknowledged storage commits.
+      // Native SQLite and its alarm/outbox are deliberately retained.
+      await transactions.transaction(async () => {});
+      await this.ctx.storage.sync();
+      this.ctx.abort('Owned native persistence qualification');
+      return new Response('Restarting', { status: 503 });
+    }
     if (path === '/__native/flush') {
       if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
       await this.drain();
@@ -192,16 +203,15 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     }
     if (path === '/__native/verify') {
       if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
-      const result = [];
-      for (const shape of manifest.tables) {
+      const result = await transactions.read(() => manifest.tables.map(shape => {
         const hash = rowChecksum();
         const rows = this.ctx.storage.sql.exec(`SELECT rowid AS _fp_rowid,${shape.columns.map(quote).join(',')} FROM ${quote(shape.name)} ORDER BY rowid`).toArray();
         for (const row of rows) hash.add([row._fp_rowid, ...shape.columns.map(c => row[c])]);
-        result.push({ table: shape.name, rows: rows.length, sha256: hash.finish() });
-      }
+        return { table: shape.name, rows: rows.length, sha256: hash.finish() };
+      }));
       return Response.json({ source: this.env.SOURCE, sourceSnapshotSHA256: manifest.sourceSHA256, tables: result });
     }
-    if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, repository: 'easyrentbali/flowplan-cf', applicationReady: true, runtime: 'Workers', database: 'durable SQLite', replica: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length, replication: await transactions.read(() => replicationStatus(this.ctx.storage.sql)) });
+    if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, activation: this.activation, repository: 'easyrentbali/flowplan-cf', applicationReady: true, runtime: 'Workers', database: 'durable SQLite', replica: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length, replication: await transactions.read(() => replicationStatus(this.ctx.storage.sql)) });
     // The native connection contains no request data. Reusing it preserves
     // prepared/schema caches across reads of this same Durable Object.
     const connection = this.connection ??= nativeConnection(this.ctx.storage.sql);
