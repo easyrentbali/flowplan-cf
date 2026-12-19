@@ -68,3 +68,16 @@ test('bounded backlog rejects the next save atomically without dropping already 
 test('overwide application transactions roll back rather than exceeding replica admission',async t=>{
  const f=fixture(t);await assert.rejects(()=>f.tx.transaction(async()=>{const s=f.db.prepare('INSERT INTO records VALUES(?,?)');for(let i=0;i<191;i++)s.run('bulk'+i,'value')}),/row-image admission/);assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM records').get()!.n,1);assert.equal(f.status().pendingJournals,0);
 });
+
+test('checksum corruption with an unchanged byte count cannot reach the replica',async t=>{
+ const f=fixture(t);await f.write('saved');const chunk=f.db.prepare('SELECT body FROM _flowplan_cf_outbox_parts WHERE part=0').get()!.body as Uint8Array;chunk[0]^=1;f.db.prepare('UPDATE _flowplan_cf_outbox_parts SET body=? WHERE part=0').run(chunk);await assert.rejects(f.flush,/checksum mismatch/);assert.equal(f.remote.batches,0);assert.equal(f.status().pendingJournals,1);
+});
+test('a conflicting existing remote object is not accepted as a durable journal',async t=>{
+ const f=fixture(t);await f.write('saved');const h=f.db.prepare('SELECT journal_key FROM _flowplan_cf_app_head').get()!.journal_key as string;f.objects.set(h,new Uint8Array([1]));await assert.rejects(f.flush,/Existing replica journal checksum/);assert.equal(f.remote.batches,0);assert.equal(f.status().pendingJournals,1);
+});
+test('replica epoch gaps and missing journal chunks remain pending for explicit recovery',async t=>{
+ const f=fixture(t);await f.write('saved');f.db.exec('UPDATE _flowplan_cf_replica SET epoch=4');await assert.rejects(f.flush,/epoch discontinuity/);f.db.exec('UPDATE _flowplan_cf_replica SET epoch=0');f.db.exec('DELETE FROM _flowplan_cf_outbox_parts');await assert.rejects(f.flush,/Incomplete durable outbox/);assert.equal(f.status().pendingJournals,1);
+});
+test('the total journal-byte admission bound rolls back oversized single writes',async t=>{
+ const f=fixture(t);await assert.rejects(()=>f.write('x'.repeat(8*1024*1024)),/journal exceeds admission/);assert.equal(f.value(),'original');assert.equal(f.status().pendingJournals,0);
+});
