@@ -95,3 +95,12 @@ test('journal corruption prevents recovered state from being accepted', async t 
   d.exec('ROLLBACK');
   assert.equal((d.prepare('SELECT epoch FROM _flowplan_cf_app_head').get() as any).epoch, 0);
 });
+
+test('outer UPSERT conflict policies do not override transaction-delta deduplication',async t=>{
+  const {d,binding,sql,shapes,bucket}=fixture(t);
+  const upsert=d.prepare('INSERT INTO records(id,value) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET value=excluded.value');
+  upsert.run('record','first');upsert.run('record','last');
+  assert.equal(changes(sql,shapes).length,1);
+  await commitChanges(binding,bucket,sql,shapes,'request:upsert');
+  assert.deepEqual(binding.db.prepare('SELECT * FROM records').get(),d.prepare('SELECT * FROM records').get());
+});

@@ -4,7 +4,7 @@ import app from 'vinext/server/fetch-handler';
 import { mkdirSync } from 'node:fs';
 import { workerContexts, invalidateWorkerCaches, type WorkerSqlContext } from '../lib/workers/context';
 import { nativeConnection } from '../lib/workers/sqlite';
-import { APP_META_SCHEMA, APP_JOURNAL_SCHEMA, quote, decode, installTracking, commitChanges, reconcileWorkspace, digest, type TableShape } from '../lib/workers/commit';
+import { APP_META_SCHEMA, APP_JOURNAL_SCHEMA, TRACKING_VERSION, quote, decode, installTracking, commitChanges, reconcileWorkspace, digest, type TableShape } from '../lib/workers/commit';
 import type { D1Binding } from '../lib/db-driver/d1';
 import { rowChecksum } from '../lib/workers/checksum';
 import { NativeTransactions } from '../lib/workers/transactions';
@@ -102,6 +102,7 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       sql.exec(APP_META_SCHEMA);sql.exec(APP_JOURNAL_SCHEMA);
       sql.exec('INSERT INTO _flowplan_cf_app_head VALUES(1,0,NULL,NULL)');
       importStage = 'tracking';installTracking(sql, manifest.tables);
+      await this.ctx.storage.put('trackingVersion', TRACKING_VERSION);
       await this.ctx.storage.put('manifestKey', manifestKey);
     });
     } catch (error) {
@@ -134,6 +135,12 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     const key = await this.ctx.storage.get<string>('manifestKey');
     if (!key) return new Response('Native data migration in progress', { status: 503, headers: { 'Cache-Control': 'no-store' } });
     const manifest = this.manifest ?? await this.loadManifest(key);
+    if (await this.ctx.storage.get('trackingVersion') !== TRACKING_VERSION) {
+      await this.ctx.storage.transaction(async () => {
+        installTracking(this.ctx.storage.sql, manifest.tables);
+        await this.ctx.storage.put('trackingVersion', TRACKING_VERSION);
+      });
+    }
     if (path === '/__native/verify') {
       if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
       const result = [];

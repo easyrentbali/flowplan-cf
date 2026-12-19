@@ -17,12 +17,19 @@ export const APP_META_SCHEMA = `CREATE TABLE IF NOT EXISTS _flowplan_cf_app_head
 export const APP_JOURNAL_SCHEMA = `CREATE TABLE IF NOT EXISTS _flowplan_cf_app_journals(epoch INTEGER PRIMARY KEY,object_key TEXT NOT NULL,sha256 TEXT NOT NULL)`;
 export const DELTA_SCHEMA = `CREATE TABLE IF NOT EXISTS _flowplan_cf_delta(table_name TEXT NOT NULL,row_id INTEGER NOT NULL,PRIMARY KEY(table_name,row_id))`;
 
+export const TRACKING_VERSION = 2;
 export function installTracking(sql: NativeSql, shapes: TableShape[]) {
   sql.exec(DELTA_SCHEMA);
   for (const shape of shapes) {
     const table = quote(shape.name), literal = "'" + shape.name.replaceAll("'", "''") + "'";
-    for (const [event, row] of [['INSERT', 'NEW'], ['UPDATE', 'NEW'], ['DELETE', 'OLD']] as const)
-      sql.exec(`CREATE TRIGGER IF NOT EXISTS ${quote('_flowplan_cf_track_' + shape.name + '_' + event)} AFTER ${event} ON ${table} BEGIN ${event === 'UPDATE' ? `INSERT OR IGNORE INTO _flowplan_cf_delta(table_name,row_id) VALUES(${literal},OLD.rowid);` : ''} INSERT OR IGNORE INTO _flowplan_cf_delta(table_name,row_id) VALUES(${literal},${row}.rowid); END`);
+    const record = (row: 'OLD' | 'NEW') => `INSERT INTO _flowplan_cf_delta(table_name,row_id) SELECT ${literal},${row}.rowid WHERE NOT EXISTS(SELECT 1 FROM _flowplan_cf_delta WHERE table_name=${literal} AND row_id=${row}.rowid);`;
+    for (const [event, row] of [['INSERT', 'NEW'], ['UPDATE', 'NEW'], ['DELETE', 'OLD']] as const) {
+      const name = quote('_flowplan_cf_track_' + shape.name + '_' + event);
+      sql.exec('DROP TRIGGER IF EXISTS ' + name);
+      // An outer UPSERT can override a trigger's OR IGNORE conflict policy.
+      // Avoid inserting a duplicate at all, under the same SQL transaction.
+      sql.exec(`CREATE TRIGGER ${name} AFTER ${event} ON ${table} BEGIN ${event === 'UPDATE' ? record('OLD') : ''} ${record(row)} END`);
+    }
   }
 }
 export function changes(sql: NativeSql, shapes: TableShape[]): RowChange[] {

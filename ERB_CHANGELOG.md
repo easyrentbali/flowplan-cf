@@ -2,6 +2,7 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Deduplicate row tracking independently of an outer SQL UPSERT conflict policy; upgrade only owned infrastructure triggers transactionally.
 - Stream instance AI requests through native fetch with cancellation and deadlines; keep personal providers disabled until DNS pinning is available.
 - Keep Node-only process CPU instrumentation out of native AI/request spans; use Cloudflare telemetry for CPU usage.
 - Parse and serialize server documents with the existing DOM implementation and script execution disabled, without requiring a Node VM on Workers.
