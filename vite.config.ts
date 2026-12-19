@@ -11,7 +11,7 @@ export default defineConfig({
   resolve: {dedupe:["react","react-dom","react-server-dom-webpack"],alias:[{find:/^cpu-features$/,replacement:fileURLToPath(new URL("./deployment/framework/shims/cpu-features.cjs",import.meta.url))}]},
   // Preserve initialization across server/client shared chunks. Otherwise a
   // schema can evaluate before its imported enum in the generated chunk cycle.
-  build: { rolldownOptions: { output: { strictExecutionOrder: true } } },
+  build: { rolldownOptions: { output: { strictExecutionOrder: true, sourcemapExcludeSources: true } } },
   plugins: [
     nativeAssets(fileURLToPath(new URL('.', import.meta.url))),
     vinext(),

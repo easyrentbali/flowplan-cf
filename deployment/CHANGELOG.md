@@ -91,4 +91,5 @@
 - Move the owned permanent custom domain to the native Worker and retain plan-test independently; add clean-source manual deployment and guarded domain reconciliation.
 - Correct split-module schema initialization, reserved SQLite introspection, outer UPSERT trigger conflicts, framework Request streams, DOM-only rich rendering and native AI streaming.
 - Verify 364 imported table hashes, canonical page/file durability, English Luna output, 26 hosted core workflows and native SSO editor/admin/private-file boundaries. Optional upstream process/native integrations remain outside this acceptance.
+- Exclude embedded source text from debug maps to stay within the provider upload limit while retaining mappings and the public corresponding source.
 - Preserve sixteen manual-only Actions entry points, retained recovery data, private credentials and missing-original exclusions.
