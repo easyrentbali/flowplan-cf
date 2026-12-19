@@ -7,7 +7,7 @@ from ops import STATE,private_json
 sys.path.insert(0,str(Path(os.environ['FLOWPLAN_EXISTING_OPERATIONS']).parent/'accounting-trial/tests'))
 from owned_browser_cleanup import close_owned
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',required=True);p.add_argument('--session',required=True);a=p.parse_args();os.environ['FLOWPLAN_BASE_URL']='https://plan-cf.intra.easyrentbali.com'
-fixture=json.loads((STATE/'cf-native-application-fixture.private.json').read_text());path=STATE/'phase14-restart-operation.private.json'
+fixture=json.loads((STATE/'cf-native-application-fixture.private.json').read_text());path=STATE/('phase14-restart-'+a.source+'.private.json')
 operation=json.loads(path.read_text())if path.exists()else{'id':str(uuid.uuid4()),'page':fixture['page']}
 assert operation['page']==fixture['page'];private_json(path,operation)
 secret=json.loads((STATE/'cf-native-app-secrets.private.json').read_text())['CONTROL_TOKEN']
