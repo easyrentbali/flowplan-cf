@@ -13,6 +13,14 @@ def evaluate(session,code):
  d=json.loads(browser(session,'eval','--stdin','--json',input=code))
  if not d.get('success'):raise GuardError('Owned browser evaluation failed')
  return d['data']['result']
+def finish_login(session):
+ browser(session,'wait','--fn',"!!document.querySelector('.sidebar') || !!document.querySelector('.onboarding')")
+ if evaluate(session,"!!document.querySelector('.onboarding')"):
+  browser(session,'snapshot','-i','-c','-s','.onboarding')
+  browser(session,'find','role','button','click','--name','Skip','--exact')
+  browser(session,'wait','--fn',"!document.querySelector('.onboarding')")
+ browser(session,'wait','.sidebar')
+
 def login(session,role='recovery'):
  base=os.environ.get('FLOWPLAN_BASE_URL','https://plan.intra.easyrentbali.com');browser(session,'open',base);browser(session,'snapshot','-i','-c')
  if role=='recovery':
@@ -24,7 +32,7 @@ def login(session,role='recovery'):
   browser(session,'find','role','link','click','--name','Sign in with SSO','--exact')
   browser(session,'wait','input[name=uidField]');browser(session,'snapshot','-i','-c');browser(session,'fill','input[name=uidField]',fixture['username']);browser(session,'find','role','button','click','--name','Log in','--exact')
   browser(session,'wait','input[type=password]');browser(session,'snapshot','-i','-c');browser(session,'fill','input[type=password]',fixture['password']);browser(session,'find','role','button','click','--name','Continue','--exact')
- browser(session,'wait','.sidebar')
+ finish_login(session)
  return {'authenticated':True,'role':role,'session':session}
 
 if __name__=='__main__':print(json.dumps(login(os.environ['FLOWPLAN_BROWSER_SESSION'],os.environ.get('FLOWPLAN_LOGIN_ROLE','recovery'))))

@@ -6,6 +6,8 @@ export default defineConfig({
     name: "flowplan-cf-native-app",
     entrypoint: './deployment/app-worker.ts',
     workersDev: true,
+    domains: ["plan-cf.intra.easyrentbali.com"],
+    observability: {enabled:true,redactQueryString:true,logs:{enabled:true,headSamplingRate:0.01,invocationLogs:true},traces:{enabled:true,headSamplingRate:0.01}},
     compatibilityDate: "2026-12-18",
     compatibilityFlags: ["nodejs_compat", "new_module_registry"],
     assets: {

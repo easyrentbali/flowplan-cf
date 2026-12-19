@@ -28,9 +28,16 @@ def main():
     if not accepted.get('passed')or accepted.get('source')!=a.source or not accepted.get('nativeUIRendered'):raise GuardError('Exact-source authenticated preview acceptance missing')
     if before['service']==WORKER:
         print(json.dumps({**summary,'alreadyAssigned':True}));return
-    if receipt.exists():raise GuardError('Existing promotion must be reconciled before another mutation')
-    private_json(receipt,{'state':'admitted','before':before,'source':a.source})
-    request(v,prefix,'PUT',{'hostname':HOST,'service':WORKER,'environment':'production','zone_id':ZONE})
+    previous=json.loads(receipt.read_text()) if receipt.exists() else None
+    if previous and (previous.get('source')!=a.source or previous.get('before',{}).get('id')!=before['id'] or previous.get('state')!='admitted'):
+        raise GuardError('Existing promotion identity changed; reconcile before another mutation')
+    target='/accounts/'+ACCOUNT+'/workers/scripts/'+WORKER+'/domains/records'
+    owned=request(v,target)
+    if any(d['hostname']!=HOST for d in owned):raise GuardError('Native Worker has unexpected custom domains')
+    private_json(receipt,{'state':'admitted','before':before,'source':a.source,'previousConflictReadback':'old binding unchanged' if previous else None,'targetDomainsBefore':owned})
+    # The script-scoped endpoint supports an explicit origin reassignment;
+    # the generic account endpoint refuses an already assigned hostname.
+    request(v,target,'PUT',{'override_scope':True,'override_existing_origin':True,'override_existing_dns_record':False,'origins':[{'hostname':HOST,'zone_id':ZONE}]})
     after=request(v,prefix);assigned=next(d for d in after if d['hostname']==HOST)
     assert assigned['service']==WORKER and assigned['zone_id']==ZONE
     other=lambda rows:{d['hostname']:d for d in rows if d['hostname']!=HOST}

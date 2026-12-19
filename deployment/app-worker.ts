@@ -152,7 +152,7 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       }
       return Response.json({ source: this.env.SOURCE, sourceSnapshotSHA256: manifest.sourceSHA256, tables: result });
     }
-    if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, runtime: 'Workers', database: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length });
+    if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, repository: 'easyrentbali/flowplan-cf', applicationReady: true, runtime: 'Workers', database: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length });
     const transactions = this.transactions ??= new NativeTransactions(this.ctx.storage, () => commitChanges(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, 'app:' + crypto.randomUUID()));
     await transactions.transaction(async () => {
       if (await reconcileWorkspace(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables)) invalidateWorkerCaches();

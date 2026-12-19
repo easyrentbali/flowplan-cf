@@ -17,3 +17,5 @@ vendor/
 .vinext/
 .cloudflare/
 /public/native-data/
+
+/deployment/tests/.e2e/

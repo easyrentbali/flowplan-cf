@@ -20,8 +20,15 @@ def main():
  if not f.get('created'):
   r=api(admin,'/api/command',{'action':'page.create','pageId':f['page'],'workspaceId':wid,'spaceId':f['space'],'kind':'document','title':'[QA] Restricted synthetic page'});assert r['status']==200;f['created']=True;private_json(fixture,f)
  read=api(member,'/api/pages/'+f['page']);assert read['status']in[403,404];assert api(admin,'/api/pages/'+f['page'])['status']==200
+ if not f.get('privateUpload'):
+  if f.get('privateUploadSent'):raise RuntimeError('Reconcile the exact private-file upload before another admission')
+  f['privateUploadSent']=True;private_json(fixture,f)
+  r=evaluate(admin,"""(async()=>{const form=new FormData();form.set('pageId',PAGE);form.set('file',new File(['Synthetic private attachment'],'private-fixture.txt',{type:'text/plain'}));const r=await fetch('/api/upload',{method:'POST',body:form});return{status:r.status,data:await r.json()}})()""".replace('PAGE',json.dumps(f['page'])))
+  f['privateUpload']=r;private_json(fixture,f);assert r['status']==200,r
+ file_status=evaluate(member,"(async()=>{const r=await fetch("+json.dumps(f['privateUpload']['data']['url'])+");return r.status})()")
+ assert file_status in [403,404],file_status
  assert api(admin,'/api/command',{'action':'page.delete','pageId':f['page']})['status']==200
  space=next(s for s in api(admin,'/api/bootstrap')['data']['spaces']if s['id']==f['space']);assert api(admin,'/api/command',{'action':'space.delete','spaceId':f['space'],'version':space['version'],'confirmName':f['spaceName']})['status']==200
- f['complete']=True;private_json(fixture,f);result={'passed':True,'memberRole':'editor','memberAdmin':False,'adminRole':'editor','instanceAdmin':True,'memberAdminEndpoint':403,'restrictedPageDenied':read['status'],'syntheticCleanup':'page and private space soft-trashed','nativeOIDC':True};private_json(STATE/'cf-sso-native-boundaries.json',result);print(json.dumps(result))
+ f['complete']=True;private_json(fixture,f);result={'passed':True,'memberRole':'editor','memberAdmin':False,'adminRole':'editor','instanceAdmin':True,'memberAdminEndpoint':403,'restrictedPageDenied':read['status'],'restrictedFileDenied':file_status,'syntheticCleanup':'page and private space soft-trashed','nativeOIDC':True};private_json(STATE/'cf-sso-native-boundaries.json',result);print(json.dumps(result))
 
 if __name__=='__main__':main()

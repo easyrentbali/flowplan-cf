@@ -32,3 +32,17 @@ test('native AI transport handles pre-abort, headers/idle timeout and private ne
   f.mock.mockImplementation(async()=>{throw Error(key);});await assert.rejects(()=>aiFetch(url,{trusted:true}),(e:any)=>e.status===502&&!e.message.includes(key));
   f.mock.mockImplementation(async()=>new Response(null,{status:204}));assert.equal(await(await aiFetch(url,{trusted:true})).text(),'');
 });
+
+test('ordinary Node personal providers retain the DNS-pinned HTTP transport',async t=>{
+  const previous=process.env.FLOWPLAN_RUNTIME;delete process.env.FLOWPLAN_RUNTIME;
+  const {default:https}=await import('node:https');const {EventEmitter}=await import('node:events');const {Readable}=await import('node:stream');const {syncBuiltinESMExports}=await import('node:module');
+  let checked=false;
+  const call=mock.method(https,'request',((address:any,options:any,callback:any)=>{
+    assert.equal(address.href,url);assert.equal(typeof options.lookup,'function');assert.equal(options.agent,false);checked=true;
+    const req=new EventEmitter()as any;
+    req.end=()=>queueMicrotask(()=>{const res=Readable.from([Buffer.from('Node transport intact')])as any;res.statusCode=200;res.headers={};res.setTimeout=()=>res;res.on('end',()=>req.emit('close'));callback(res);});
+    req.destroy=(error:any)=>{if(error)req.emit('error',error);req.emit('close');};return req;
+  })as any);syncBuiltinESMExports();
+  try{assert.equal(await(await aiFetch(url,{trusted:false})).text(),'Node transport intact');assert.equal(checked,true);}
+  finally{call.mock.restore();syncBuiltinESMExports();if(previous===undefined)delete process.env.FLOWPLAN_RUNTIME;else process.env.FLOWPLAN_RUNTIME=previous;}
+});

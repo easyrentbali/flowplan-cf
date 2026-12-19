@@ -322,19 +322,24 @@
   },
   "nativeD1": {
     "databaseId": "8c752094-9ce9-49ba-a10b-5b0ebb515115",
-    "worker": "flowplan-cf-d1-preview",
-    "url": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
-    "version": "3e971478-3b02-4ada-b49f-00ef5448d2b7",
-    "source": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
+    "worker": "flowplan-cf-native-app",
+    "url": "https://plan-cf.intra.easyrentbali.com",
+    "version": "6daf4a09-acc2-4dcd-8b95-d9e1846a94e8",
+    "source": "6a8ee78f1c9491b92c44a8187cf5ea91be95cc57",
     "contract": "verified",
-    "fullApplication": "not yet ported",
+    "fullApplication": "core application hosted; final exact-source publication verification pending",
     "containersActive": 0,
     "frameworkBuild": "passed at 5be83dd00dd422c97d38d6301df514af95725ddf",
     "sourceBackup": "fresh read-only export,363tables verified",
     "inventoryStatus": "240transaction syntax candidates and159static Node imports across1730files;semantic port/reachability pending",
     "largeStateContract": "original4968046bytes preserved; exact R2/reference/receipt readback verified",
     "largeStateEvidence": "deployment/evidence/d1/original-large-state.json",
-    "inventoryEvidence": "docs/plans/2026-12-18-d1-workers/native-boundaries.json"
+    "inventoryEvidence": "docs/plans/2026-12-18-d1-workers/native-boundaries.json",
+    "transactionWorkspace": "SQLite Durable Object",
+    "sourceImport": "364tables/13696rows canonical hashes matched",
+    "trialExpiry": null,
+    "hostedCases": 26,
+    "limitations": "Optional Node/process integrations not accepted; max190 changed rows/8MiB journal;121missing originals retained exclusion"
   },
   "legacyInventoryComplete": true
 }

@@ -9,7 +9,7 @@ sys.path.insert(0,os.environ['FLOWPLAN_EXISTING_OPERATIONS'])
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from ops import Kube,STATE,GuardError,private_json
 from identity import Authentik,ORIGIN
-from login import browser,evaluate
+from login import browser,evaluate,finish_login
 
 def ref(session,role,name):
  end=time.monotonic()+40
@@ -30,7 +30,7 @@ def start(session,role):
  browser(session,'open','https://plan-cf.intra.easyrentbali.com/api/auth/login')
  browser(session,'fill',ref(session,'textbox','Email or Username'),u['username']);browser(session,'click',ref(session,'button','Log in'))
  browser(session,'fill',ref(session,'textbox','Password'),u['password']);browser(session,'click',ref(session,'button','Continue'))
- if role in ['member','admin']:browser(session,'wait','.sidebar')
+ if role in ['member','admin']:finish_login(session)
  else:browser(session,'wait','--text','Permission denied')
  private_json(STATE/('cf-sso-'+role+'-acceptance-session.json'),{'session':session,'role':role,'userId':u['pk'],'method':'native synthetic password sign-in;OIDC authorization code PKCE','staffPasswordTested':False})
  return {'started':True,'role':role,'session':session,'syntheticOnly':True}

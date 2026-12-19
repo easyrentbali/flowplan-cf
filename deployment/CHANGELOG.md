@@ -84,3 +84,11 @@
 
 ## 0.3.6 — 2026-12-19 (native application acceptance in progress)
 - Retain original private request failure stacks inside the native object before RPC exception serialization removes their frames.
+
+## 0.3.0 — 2026-12-19
+
+- Run the full core application on native Workers with a SQLite Durable Object transaction workspace, canonical D1 row commits and private R2 originals; no Container/PostgreSQL dependency or trial deadline.
+- Move the owned permanent custom domain to the native Worker and retain plan-test independently; add clean-source manual deployment and guarded domain reconciliation.
+- Correct split-module schema initialization, reserved SQLite introspection, outer UPSERT trigger conflicts, framework Request streams, DOM-only rich rendering and native AI streaming.
+- Verify 364 imported table hashes, canonical page/file durability, English Luna output, 26 hosted core workflows and native SSO editor/admin/private-file boundaries. Optional upstream process/native integrations remain outside this acceptance.
+- Preserve sixteen manual-only Actions entry points, retained recovery data, private credentials and missing-original exclusions.
