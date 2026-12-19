@@ -16,7 +16,7 @@
 - Preserve source module initialization across generated chunks so shared schemas load before the login render.
 - Native Workers runtime with a SQLite transaction workspace, atomic D1 row-image commits and receipt-based recovery.
 - Private R2 original-file streaming and conditional durable uploads; preserve existing authentication and page ownership checks.
-- Explicit full-data native migration and replacement of process startup duties with platform events. Hosted application acceptance remains in progress.
+- Explicit full-data native migration and replacement of process startup duties with platform events. Hosted core application acceptance passed; optional Node integrations remain unqualified.
 
 ## 0.15.0-erb.3 — 2026-12-18
 

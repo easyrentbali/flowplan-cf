@@ -1,0 +1,19 @@
+{
+  "run": "01a28bf0-d773-74fb-b591-ef7072ed4f94",
+  "status": "passed",
+  "exitCode": 0,
+  "startedAt": "2026-12-19T01:35:46.830Z",
+  "finishedAt": "2026-12-19T01:40:07.075Z",
+  "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "testerArmyTests": 1,
+  "assertedWorkflowCases": 26,
+  "localServer": false,
+  "runner": "owned CDP browser",
+  "privateArtifactsExcluded": true,
+  "previousFailedRuns": [
+    "01a28bdd-7cc6-7628-a669-bfcc98217786",
+    "01a28be0-9ea1-7094-a2e9-1679736fde6c"
+  ],
+  "failureResolution": "coalesced pending reads, native metadata/recovery reuse, row windows and immediate inner code adoption"
+}

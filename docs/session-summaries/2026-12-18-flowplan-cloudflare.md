@@ -1,4 +1,25 @@
-# Flowplan Cloudflare trial — December 18, 2026 (Asia/Makassar)
+# Flowplan native Cloudflare handoff — December 19, 2026 (Asia/Makassar)
+
+Current permanent application: **https://plan-cf.intra.easyrentbali.com**. Source: **https://github.com/easyrentbali/flowplan-cf**, branch `main`. The native application has no trial deadline, no Container execution and no PostgreSQL binding. The earlier container-trial deadline below is historical and does not govern this app. The independent existing instance remains https://plan-test.intra.easyrentbali.com; copies do not synchronize.
+
+Runtime source: `41d88f330cef2be0d947cd14438a63b79933a0c9`. Cloudflare Worker `flowplan-cf-native-app`, version `2ae5b628-d488-4678-be69-2bd9bbbc6dce`, allocated 100%. Account `0369cdefda56cab0966bfe7cccb10bdd`; D1 `8c752094-9ce9-49ba-a10b-5b0ebb515115`; R2 `flowplan-cf-trial`; SQLite Durable Object `NativeFlowplan` namespace `de56593f751e4f7cb34392481913adbe`. Immediate code adoption and row-window threshold `100` are applied; native inner source must match Worker assets. Publication helper/docs commit `de4f905792097a44f5119d191064a2c3a5da2086` is remote verified on `origin/main` and does not change the live runtime source.
+
+Session/agent ID: unavailable in this runtime. JJ: not applicable, separate Git repository explicitly requested by the user. Actual folder: `/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf`. Parent checkout `admiring-walrus` remains unchanged. Execution ledger: `deployment/plan/`; final evidence and cleanup readback are recorded below when complete. No local application server is used.
+
+Performance: a same-database authenticated API sample changed from 12,390 ms / 3,602,886 bytes to 403 ms / 30,955 bytes. The fixes coalesce linked polling, reuse native SQL metadata, reconcile the single-writer journal on activation/error, and activate existing row windows at 100. This is one request comparison, not full-page p95 acceptance. [Sanitized measurements](../../deployment/evidence/d1/native-performance.json). full_path: `/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/evidence/d1/native-performance.json`.
+
+Existing Workers Paid is $5/month; no new subscription or Flowplan container compute is introduced. Workers/DO/D1/R2 and AI use shared metered allowances, so zero overages are not guaranteed. Retained historical PostgreSQL recovery data is preserved. All 16 Actions entry points are manual; latest active-runs readback is 0. Optional Node startup/process/native integrations and personal AI provider DNS-pinning remain unqualified. Row-image admission is 190 changed rows / 8 MiB per transaction. The original 121 missing EasyRent attachments still require the original export; no full upstream/Notion parity is claimed.
+
+## Final exact-source acceptance and cleanup
+
+All 26 document/inline/record/nested-peek/named-creation workflow cases passed in TesterArmy run `01a28bf0-d773-74fb-b591-ef7072ed4f94` against runtime source `41d88f330cef2be0d947cd14438a63b79933a0c9`. The previously failing linked SUPPORT database renders. Current recovery login, saved page/original file hash, English Luna Responses output and anonymous workspace/file/diagnostic 401 passed. Real synthetic native OIDC sign-ins verified internal Edit, separate instance administration, external denial and private page/file 403. The prior 364-table / 13,696-row import hashes remain the source-copy evidence; this is not a full optional-integration parity claim.
+
+The two synthetic app users are disabled with sessions revoked; five synthetic Authentik identities are removed; core/UI/restriction fixtures are soft-trashed. All nine named continuation browser sessions have zero owned survivors after final cleanup. Retained plan-test's login is reachable and its anonymous workspace returns 401; its full authenticated suite was not rerun because this continuation made no change there. No local server or test mail was used.
+
+Evidence: [acceptance](../../deployment/evidence/d1/native-application-acceptance.json), [TesterArmy](../../deployment/evidence/d1/native-testerarmy-final.json), [provider readback](../../deployment/evidence/d1/native-provider-readback.json), [publication](../../deployment/evidence/d1/native-publication.json), [cleanup](../../deployment/evidence/d1/native-final-browser-cleanup.json). full_path: `/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/deployment/evidence/d1/`. Runtime and helper sources above are immutable and pushed. Identify the containing final evidence commit using `git log -1 -- deployment/evidence/d1/native-application-acceptance.json`; final publication output verifies `origin/main` after a non-force push. The parent checkout remains unchanged.
+
+## Preserved history — superseded container trial and intermediate checkpoints
+
 
 Session/agent ID: unavailable in this runtime. The selected task is 2026-12-17-flowplan-trial, Cloudflare Phase 12. The explicit user correction selects this separate repository, branch main, target origin/main. JJ is not used. Working folder: `/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf`. Original app fork and ERP source are unchanged.
 

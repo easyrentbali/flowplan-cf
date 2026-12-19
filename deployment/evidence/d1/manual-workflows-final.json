@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-19T01:38:19.806462+00:00",
+  "repository": "easyrentbali/flowplan-cf",
+  "workflows": [
+    {
+      "file": "beta.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "browser.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "ci.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "docker.yml",
+      "workflow_dispatch": true,
+      "workflow_call": true
+    },
+    {
+      "file": "docs-deploy.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "gallery.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "helm.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "infra-retry.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "pr-screenshots.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "regen.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "release.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "reusable-infra-retry.yml",
+      "workflow_dispatch": true,
+      "workflow_call": true
+    },
+    {
+      "file": "reusable-spam-guard.yml",
+      "workflow_dispatch": true,
+      "workflow_call": true
+    },
+    {
+      "file": "site-media.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "spam-guard.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    },
+    {
+      "file": "visual.yml",
+      "workflow_dispatch": true,
+      "workflow_call": false
+    }
+  ],
+  "workflowCount": 16,
+  "activeRuns": 0,
+  "allEntryPointsManual": true
+}

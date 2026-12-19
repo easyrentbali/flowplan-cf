@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="slow polling reads coalesce without discarding their completed answer" time="0.001447" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/single-flight.test.ts"/>
+	<testcase name="resource switches and failed reads release only their own pending request" time="0.000681" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/single-flight.test.ts"/>
+	<testcase name="native SQLite connection preserves BLOBs, SQL changes, row IDs and read-after-write" time="0.003013" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="native trigger/default results commit as exact row images with D1 epoch and receipt" time="0.010419" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="stale D1 epoch aborts all remote mutations without replaying an application callback" time="0.003298" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="lost D1 commit response reconciles through its exact receipt" time="0.001952" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="D1-committed/local-rolled-back state recovers exact rows from immutable journals" time="0.002618" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="journal corruption prevents recovered state from being accepted" time="0.002291" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="outer UPSERT conflict policies do not override transaction-delta deduplication" time="0.001803" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="native SQL contexts are isolated across awaits and ended scopes reject background access" time="0.001065" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="existing Db callbacks use native nested rollback and preserve outer read-after-write" time="0.171360" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="private R2 originals support ranges, HEAD and denial without buffering a large file" time="0.004823" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="standalone native Db writes commit separately while business callbacks remain one atomic unit" time="0.002171" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="application write introspection leaves reserved native SQLite metadata untouched" time="0.001418" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="handled request errors remain in their native private context, with first error preserved" time="0.000327" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="single-writer activation recovers once while guarded writes do not force read round trips" time="0.000891" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-recovery.test.ts"/>
+	<testcase name="failed or concurrently invalidated recovery must complete again before reads are admitted" time="0.000519" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-recovery.test.ts"/>
+	<testcase name="nested callbacks keep native rollback and acknowledge only one canonical commit" time="0.001926" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-transactions.test.ts"/>
+	<testcase name="concurrent root writes serialize and an unrelated read cannot see uncommitted state" time="0.000597" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-transactions.test.ts"/>
+	<testcase name="canonical failure rolls back local SQL and never replays the callback" time="0.000524" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-transactions.test.ts"/>
+	<!-- tests 20 -->
+	<!-- suites 0 -->
+	<!-- pass 20 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 289.014211 -->
+</testsuites>

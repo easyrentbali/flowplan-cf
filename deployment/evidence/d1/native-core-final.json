@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "recoveryLogin": true,
+  "pageAndFilePersisted": true,
+  "englishLunaResponse": true,
+  "ai": {
+    "apiMode": "responses",
+    "model": "gpt-6-luna",
+    "semanticSearch": false
+  },
+  "anonymousWorkspace": 401,
+  "anonymousAttachment": 401,
+  "anonymousDiagnostics": 401,
+  "trialExpiry": null
+}

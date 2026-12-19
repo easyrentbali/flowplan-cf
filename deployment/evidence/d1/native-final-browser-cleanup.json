@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "sessions": [
+    {
+      "session": "flowplan-native-testerarmy-20261219",
+      "tracked": 15,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-ui-release-20261219",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-final41-20261219-member",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-final41-20261219-admin",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-final41-20261219-external",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-core-final41-20261219",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-core-final41-20261219-anonymous",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-cleanup-final41-20261219",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-plan-test-preserved-20261219",
+      "tracked": 18,
+      "survivors": []
+    }
+  ],
+  "ownedSurvivors": 0
+}

@@ -37,9 +37,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "6a8ee78f1c9491b92c44a8187cf5ea91be95cc57",
-  "runtimeSource": "6a8ee78f1c9491b92c44a8187cf5ea91be95cc57",
-  "pushStatus": "6a8ee78f1 remote verified; final controls/evidence scope in progress",
+  "currentSource": "de4f905792097a44f5119d191064a2c3a5da2086",
+  "runtimeSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "pushStatus": "de4f905792 remote verified; final evidence scope in progress",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",
@@ -51,5 +51,10 @@
   "runtimeURL": "https://plan-cf.intra.easyrentbali.com",
   "runtimeApplicationReady": true,
   "actualFolder": "/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf",
-  "nativeWorkspaceType": "separate nested Git repository explicitly requested by user"
+  "nativeWorkspaceType": "separate nested Git repository explicitly requested by user",
+  "workerVersion": "2ae5b628-d488-4678-be69-2bd9bbbc6dce",
+  "planPath": "deployment/plan/task_plan.md",
+  "graph": "retired; not invoked",
+  "agentIdentity": "root",
+  "parentSource": "af306ad5c4384963c17472320d9582b7368dcb1f"
 }

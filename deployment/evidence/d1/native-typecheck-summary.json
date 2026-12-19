@@ -1,0 +1,10 @@
+{
+  "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "root": "passed",
+  "nativeWorker": "passed",
+  "reports": [
+    "native-latency-fix-types.log",
+    "native-latency-fix-worker-types.log"
+  ],
+  "at": "2026-12-19T01:40:55.338941+00:00"
+}

@@ -4,7 +4,7 @@
 Deploy authenticated Flowplan via Cloudflare Tunnel with true inline database creation and all supplied Task Project/EasyRent page and database content, preserving prior source and edits.
 
 ## Next Step
-Complete final exact-source deployment, TesterArmy acceptance and publication receipts for the working permanent native Cloudflare application.
+Core native Cloudflare deployment and exact-source acceptance are complete; preserve the recorded optional-integration exclusions and historical Zeabur dashboard passkey gate.
 
 ## Current Phase
 Phase 13 — Workers, D1 and R2 port; no containers
@@ -90,7 +90,9 @@ Remaining acceptance gate: signed-in Zeabur dashboard visibility requires the ow
 
 ### Phase 13: Port Flowplan to Workers, D1 and R2
 - [x] Research current Cloudflare/Vinext and Payload/Mailflare adapters against pinned source
-- [ ] Implement D1 migration, atomic write and Workers runtime boundaries
-- [ ] Verify exact-source no-container build and hosted application parity
-- [ ] Publish source, costs and ongoing operation evidence
-- **Status:** in_progress
+- [x] Implement D1 migration, atomic write and Workers runtime boundaries
+- [x] Verify exact-source no-container build and hosted application parity
+- [x] Publish source, costs and ongoing operation evidence
+- **Status:** complete
+
+Core native acceptance is complete; optional upstream integrations are not claimed as full parity. Phase10 retains the unrelated historical owner-passkey dashboard gate.

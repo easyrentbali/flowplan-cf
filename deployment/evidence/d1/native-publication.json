@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/easyrentbali/flowplan-cf",
+  "target": "origin/main",
+  "runtimeSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "workerVersion": "2ae5b628-d488-4678-be69-2bd9bbbc6dce",
+  "lastVerifiedSourceAndHelperCommit": "de4f905792097a44f5119d191064a2c3a5da2086",
+  "lastVerifiedPush": true,
+  "evidenceCommit": "Use git log -1 -- deployment/evidence/d1/native-application-acceptance.json; final remote readback recorded in publication output",
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "sessionId": "unavailable in this runtime",
+  "jjChangeId": "not applicable; separate Git repository",
+  "parentSourceUnchanged": "af306ad5c4384963c17472320d9582b7368dcb1f"
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="slim records put back together are the API's records" time="0.033161" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-delta.test.ts"/>
+	<testcase name="add, edit, delete, restore and move arrive as a delta" time="0.051711" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-delta.test.ts"/>
+	<testcase name="hidden records and properties never come through a delta" time="0.085813" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-delta.test.ts"/>
+	<testcase name="what decides visibility changes: all records again" time="0.048784" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-delta.test.ts"/>
+	<testcase name="merging keeps unchanged records and the server's order" time="0.000296" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-delta.test.ts"/>
+	<testcase name="above the threshold the app's answer has no records" time="0.006261" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-delta.test.ts"/>
+	<testcase name="the windows of a view are what queryRows() gives over every record" time="0.776739" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-window.test.ts"/>
+	<testcase name="nothing hidden is in a window, the ids or the CSV" time="0.126635" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-window.test.ts"/>
+	<testcase name="every record: all=1 is the page's records, slim" time="0.035535" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-window.test.ts"/>
+	<testcase name="the footer, select all and the CSV cover every record of the view" time="0.208781" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-window.test.ts"/>
+	<testcase name="a window or page is the view's only for the same search, column and page" time="0.000560" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/row-window.test.ts"/>
+	<!-- tests 11 -->
+	<!-- suites 0 -->
+	<!-- pass 11 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 3950.796121 -->
+</testsuites>

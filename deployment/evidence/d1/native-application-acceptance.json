@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-19T01:45:33.184234+00:00",
+  "passed": true,
+  "scope": "Hosted core application workflows; not full optional upstream integration parity",
+  "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "version": "2ae5b628-d488-4678-be69-2bd9bbbc6dce",
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "hostedWorkflowCases": 26,
+  "recoveryLogin": true,
+  "pageAndFilePersistenceHash": true,
+  "englishLunaResponses": true,
+  "nativeOIDC": true,
+  "memberEditorAndSeparateInstanceAdmin": true,
+  "externalDenied": true,
+  "privatePageAndFileDenied": 403,
+  "anonymousWorkspaceFileDiagnostics": 401,
+  "containersActive": 0,
+  "postgresBinding": false,
+  "trialExpiry": null,
+  "manualActionsOnly": true,
+  "limits": [
+    "Single SQLite DO writer;190changed rows/8MiB journal per transaction",
+    "Optional Node startup/process/native integrations remain unqualified",
+    "Personal AI providers fail closed pending DNS pinning; configured instance Luna works",
+    "121 EasyRent attachment originals require the original export",
+    "No synchronization with the retained plan-test copy",
+    "Shared metered Workers/DO/D1/R2/AI allowances can incur overages"
+  ]
+}

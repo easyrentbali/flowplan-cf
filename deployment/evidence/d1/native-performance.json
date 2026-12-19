@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-19T01:38:03.264908+00:00",
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "beforeSource": "2b39ade43237c2c283b929d319fb296bef3a3435",
+  "afterSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "scope": "Authenticated API samples, same windowed database request; not full-page timing or p95",
+  "samples": [
+    {
+      "name": "Imported database window",
+      "before": 12390,
+      "after": 403,
+      "unit": "ms",
+      "beforeBytes": 3602886,
+      "afterBytes": 30955,
+      "statusBefore": 200,
+      "statusAfter": 200
+    },
+    {
+      "name": "Synthetic document",
+      "before": 1450,
+      "after": 384,
+      "unit": "ms",
+      "beforeBytes": 2795,
+      "afterBytes": 2795,
+      "statusBefore": 200,
+      "statusAfter": 200
+    }
+  ],
+  "changes": [
+    "Coalesce pending linked-view reads and skip hidden polling",
+    "Reconcile D1 once per activation/error under the single-writer constraint",
+    "Reuse native connection and SQL metadata caches",
+    "FLOWPLAN_ROWS_PAGE_THRESHOLD=100",
+    "Immediate Durable Object code update keeps SSR and Worker assets aligned"
+  ]
+}

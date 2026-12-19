@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-19T01:39:58.301989+00:00",
+  "account": "0369cdefda56cab0966bfe7cccb10bdd",
+  "worker": "flowplan-cf-native-app",
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "version": "2ae5b628-d488-4678-be69-2bd9bbbc6dce",
+  "allocation": 100,
+  "runtimeSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "bindings": [
+    {
+      "name": "APP_ENV_JSON",
+      "type": "secret_text"
+    },
+    {
+      "name": "APPLICATION",
+      "type": "durable_object_namespace",
+      "namespace_id": "de56593f751e4f7cb34392481913adbe",
+      "class_name": "NativeFlowplan"
+    },
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "CONTROL_TOKEN",
+      "type": "secret_text"
+    },
+    {
+      "name": "DB",
+      "type": "d1",
+      "id": "8c752094-9ce9-49ba-a10b-5b0ebb515115"
+    },
+    {
+      "name": "SOURCE",
+      "type": "plain_text"
+    },
+    {
+      "name": "UPLOADS",
+      "type": "r2_bucket",
+      "bucket_name": "flowplan-cf-trial"
+    }
+  ],
+  "containersActive": 0,
+  "historicalContainerInstanceStates": [
+    "failed"
+  ],
+  "postgresBinding": false,
+  "trialExpiry": null,
+  "newSubscription": false,
+  "costs": "Existing Workers Paid $5/month; shared Workers/DO/D1/R2 and AI metering can incur overages. Historical PostgreSQL recovery data retained."
+}
