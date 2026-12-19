@@ -38,7 +38,8 @@ const KEEP_MS = 24 * 3_600_000;
 // A process id: jobs of an earlier run of the server cannot finish any more.
 // (Not the instance id: FLOWPLAN_INSTANCE_ID may stay the same across a
 // restart of the container.)
-const BOOT = randomUUID();
+let bootId: string | undefined;
+const boot = () => bootId ??= randomUUID();
 // The instance running a job marks it alive this often; a job of another
 // process not marked for JOB_ALIVE_LIMIT counts as interrupted.
 export const JOB_ALIVE_EVERY = 15_000;
@@ -48,7 +49,7 @@ const aliveTimers = () => (alive.flowplanJobsAlive ??= new Map());
 
 // Whether a row in state "running" no longer runs anywhere.
 const isInterrupted = (job: { status: string; boot: string; updated_at: number | string }, now: number) =>
-  job.status === "running" && job.boot !== BOOT && (!hasPeers() || now - Number(job.updated_at) > JOB_ALIVE_LIMIT);
+  job.status === "running" && job.boot !== boot() && (!hasPeers() || now - Number(job.updated_at) > JOB_ALIVE_LIMIT);
 
 const current = new AsyncLocalStorage<{ id: string; reported: number; phase?: string }>();
 
@@ -61,7 +62,7 @@ export async function startJob(user: Pick<Identity, "id">, kind: JobKind, label:
     user.id,
     kind,
     label.slice(0, 200),
-    BOOT,
+    boot(),
     now,
     now,
     options.launched ? 1 : 0,

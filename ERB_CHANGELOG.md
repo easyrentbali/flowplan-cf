@@ -2,6 +2,7 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Initialize background-job boot identity on first use, within the Workers request lifecycle.
 - Defer journal archive schema references until validation to avoid a server dependency initialization cycle.
 - Preserve source module initialization across generated chunks so shared schemas load before the login render.
 - Native Workers runtime with a SQLite transaction workspace, atomic D1 row-image commits and receipt-based recovery.
