@@ -23,6 +23,7 @@
 // - Keys expire after 24 hours (sweepIdempotencyKeys in the operations
 //   worker). Requests without a key behave as before.
 import { AsyncLocalStorage } from "node:async_hooks";
+import { requestWithBody } from "./request-copy";
 import { createHash, randomUUID } from "node:crypto";
 import { one, run } from "./db";
 import { cookieName, HttpError } from "./auth";
@@ -378,7 +379,7 @@ export function withIdempotency<A extends unknown[]>(
       if (row) return answerFor(req, row, row.request_hash, extra);
     }
     const hashing = streamedHash(req);
-    const hashed = new Request(req, { body: req.body!.pipeThrough(hashing.through), duplex: "half" } as RequestInit);
+    const hashed = requestWithBody(req, req.body!.pipeThrough(hashing.through));
     const ctx: Context = { principal, key, hash: pending, now, atomic: false };
     const release = async () => await run("DELETE FROM idempotency_keys WHERE scope=? AND key=? AND status='processing'", principal.scope, key);
     // A refusal before the body was read (an upload above the person's

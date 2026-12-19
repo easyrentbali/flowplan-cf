@@ -5,6 +5,7 @@
 // limit at once and count the bytes while streaming, stopping at the limit
 // – also for chunked bodies without Content-Length.
 import { HttpError } from "./auth";
+import { requestWithBody } from "./request-copy";
 
 export async function readBodyLimited(req: Request, maxBytes: number, message = "Anfrage zu groß."): Promise<Buffer> {
   const header = req.headers.get("content-length");
@@ -73,5 +74,5 @@ export function limitedRequest(req: Request, maxBytes: number, message = "Anfrag
       else controller.enqueue(chunk);
     },
   });
-  return new Request(req, { body: req.body.pipeThrough(limit), duplex: "half" } as RequestInit);
+  return requestWithBody(req, req.body.pipeThrough(limit));
 }

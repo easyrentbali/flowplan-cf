@@ -2,6 +2,7 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Copy framework request streams by URL and explicit metadata across the native Workers boundary; preserve body limits and idempotency hashing.
 - Retain handled server errors in protected native diagnostics without exposing stacks in public responses.
 - Keep platform-owned SQLite metadata outside application foreign-key/cache introspection.
 - Initialize background-job boot identity on first use, within the Workers request lifecycle.
