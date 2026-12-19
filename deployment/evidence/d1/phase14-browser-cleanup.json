@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "sessions": [
+    {
+      "session": "flowplan-loading-before-cloudflare",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-before-zeabur",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-after-cloudflare",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-after-zeabur",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-final-cloudflare",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-final-zeabur",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-zeabur-diagnose",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-zeabur-hydration",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-loading-zeabur-assets",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-core-write",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-first-status",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-replica-final",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-final-replica",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-testerarmy-20261219",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-native-ui-release-20261219",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-sso-final-member",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-sso-final-admin",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-sso-final-external",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-core-final",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-core-final-anonymous",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-cleanup-final",
+      "active": false,
+      "survivors": []
+    },
+    {
+      "session": "flowplan-phase14-final-health",
+      "tracked": 18,
+      "survivors": []
+    }
+  ],
+  "sessionCount": 22,
+  "ownedSurvivors": 0
+}

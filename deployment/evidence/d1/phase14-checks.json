@@ -1,0 +1,21 @@
+{
+  "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+  "runtimeBuild": "passed",
+  "rootTypes": "passed",
+  "workerTypes": "passed",
+  "focusedRegressionCases": 62,
+  "focusedFailures": 0,
+  "fastGuards": 72,
+  "productionDependencyAdvisories": 0,
+  "outboxCoverage": {
+    "lines": 100,
+    "branches": 87.76
+  },
+  "streamCoverage": {
+    "lines": 100,
+    "branches": 100
+  },
+  "manualDesignDetectorFindings": 0,
+  "hostedWorkflowCases": 26,
+  "hostedWorkflowFailures": 0
+}

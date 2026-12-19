@@ -1,0 +1,14 @@
+{
+  "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+  "run": "01a28c37-a1ac-7db7-ae55-2ee0b56d1f93",
+  "status": "passed",
+  "exitCode": 0,
+  "startedAt": "2026-12-19T02:53:06.122Z",
+  "finishedAt": "2026-12-19T02:54:46.424Z",
+  "workflowCases": 26,
+  "testerArmyTests": 1,
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "failedRunRetained": "01a28c32-5309-7ea2-a22d-679de5706446",
+  "failureResolution": "Current authenticated page metadata used by full-page/split-pane/record editor commands while sidebar snapshot lags",
+  "localServer": false
+}

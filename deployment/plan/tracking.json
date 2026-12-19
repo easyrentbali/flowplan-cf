@@ -249,15 +249,16 @@
       "expected": "D1 adapter preserves Flowplan data, atomicity, concurrency and rollback; R2 retains files",
       "status": "verified",
       "evidence": [
-        "deployment/evidence/d1/native-ui-acceptance.json",
-        "deployment/evidence/d1/native-performance-tests.xml",
-        "deployment/evidence/d1/native-runtime-tests.xml"
+        "deployment/evidence/d1/phase14-regressions.xml",
+        "deployment/evidence/d1/phase14-restart-replication.json"
       ],
       "blockers": [],
-      "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
-      "actual": "364 tables/13696 source rows independently hashed before synthetic acceptance; callback/nested rollback, canonical operation receipts and uncertain-commit recovery verified within 190-row/8MiB admission. Hosted row and document persistence cases pass.",
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+      "actual": "Native SQLite provides atomic callback/nested rollback and immediate durable save; bounded transactional outbox asynchronously replicates ordered row images and operation receipts to D1/R2. Restart with53pendingjournals retained acknowledged page/session; autonomous catch-up reached equal epochs.",
       "exclusions": [
-        "Full optional integration reachability/parity remains unqualified; shared single writer only"
+        "D1 is an eventually consistent replica; restore/downgrade requires drained equal epochs",
+        "Optional Node/process/native integrations remain unqualified",
+        "190changedrows/8MiBpertransaction;256journal/64MiBbacklogadmission"
       ]
     },
     {
@@ -286,16 +287,17 @@
       "id": "FP-24",
       "expected": "Linked databases open without poll starvation or old SSR/new asset mismatch; bound initial row payload",
       "status": "verified",
-      "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
-      "actual": "All26exact-source UI cases pass; measured same window API12390ms/3602886bytes to403ms/30955bytes",
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+      "actual": "WholeHTTPqueue and HTML/RSCbuffering removed; durable SQLiteoutbox removesexternalSQLjournalroundtripsfromsave;openedpage metadata fixes sidebarlag. Matchedfirstdocument510ms vs7697msbefore;cached72\u201388ms;Zeabur281msfirst/65\u201371mscached.",
       "evidence": [
-        "deployment/evidence/d1/native-ui-acceptance.json",
-        "deployment/evidence/d1/native-performance.json",
-        "deployment/evidence/d1/native-testerarmy-final.json"
+        "deployment/evidence/d1/phase14-performance-final.json",
+        "deployment/evidence/d1/phase14-ui-acceptance.json",
+        "deployment/evidence/d1/phase14-testerarmy.json"
       ],
       "blockers": [],
       "limitations": [
-        "Single API sample; no full-page p95 guarantee"
+        "Small serialsamples;notp95orfullloadtest",
+        "CFAPI425mswarmand1745msoutlierstillaboveZeabur201\u2013204ms;geographicalcontributionunmeasured"
       ]
     },
     {
@@ -303,10 +305,10 @@
       "expected": "Matched CF/Zeabur full navigation baseline",
       "status": "verified",
       "evidence": [
-        "deployment/evidence/d1/phase14-initial-performance.json"
+        "deployment/evidence/d1/phase14-performance-final.json"
       ],
       "blockers": [],
-      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca"
     },
     {
       "id": "PERF-02",
@@ -317,7 +319,7 @@
         "deployment/evidence/d1/phase14-restart-replication.json"
       ],
       "blockers": [],
-      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca"
     },
     {
       "id": "PERF-03",
@@ -328,7 +330,7 @@
         "deployment/evidence/d1/phase14-restart-replication.json"
       ],
       "blockers": [],
-      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca"
     },
     {
       "id": "PERF-04",
@@ -339,7 +341,7 @@
         "deployment/evidence/d1/phase14-restart-replication.json"
       ],
       "blockers": [],
-      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca"
     },
     {
       "id": "PERF-05",
@@ -350,7 +352,7 @@
         "deployment/evidence/d1/phase14-restart-replication.json"
       ],
       "blockers": [],
-      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca"
     },
     {
       "id": "PERF-06",
@@ -361,18 +363,18 @@
         "deployment/evidence/d1/phase14-restart-replication.json"
       ],
       "blockers": [],
-      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca"
     },
     {
       "id": "PERF-07",
       "expected": "Exact-source complete hosted acceptance and final measurements",
-      "status": "in_progress",
+      "status": "verified",
       "evidence": [
-        "deployment/evidence/d1/phase14-regressions.xml",
-        "deployment/evidence/d1/phase14-restart-replication.json"
+        "deployment/evidence/d1/phase14-acceptance.json",
+        "deployment/evidence/d1/phase14-browser-cleanup.json"
       ],
       "blockers": [],
-      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca"
     }
   ],
   "limitations": [
@@ -404,6 +406,13 @@
       "evidenceCommit": "baa159332880f3a91b1a942785be8da954a231b3",
       "remoteVerified": true,
       "verifiedAt": "2026-12-19T01:48:45.594245+00:00"
+    },
+    "phase14": {
+      "runtimeSource": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+      "workerVersion": "a296a2c7-5872-42ff-a88a-00c4b3a5cf2e",
+      "target": "easyrentbali/flowplan-cf:main",
+      "runtimeRemoteVerified": true,
+      "evidencePublication": "pending"
     }
   },
   "production": {
@@ -413,10 +422,10 @@
     "evidence": ".planning/2026-12-17-flowplan-trial/evidence/production-acceptance.json"
   },
   "cloudflare": {
-    "runtime": "native Workers",
+    "runtime": "Workers + authoritative native SQLite + D1 replica + R2",
     "url": "https://plan-cf.intra.easyrentbali.com",
-    "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
-    "version": "2ae5b628-d488-4678-be69-2bd9bbbc6dce",
+    "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+    "version": "a296a2c7-5872-42ff-a88a-00c4b3a5cf2e",
     "trialExpiry": null,
     "sync": false,
     "containersActive": 0,
@@ -429,28 +438,32 @@
     "databaseId": "8c752094-9ce9-49ba-a10b-5b0ebb515115",
     "worker": "flowplan-cf-native-app",
     "url": "https://plan-cf.intra.easyrentbali.com",
-    "version": "2ae5b628-d488-4678-be69-2bd9bbbc6dce",
-    "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+    "version": "a296a2c7-5872-42ff-a88a-00c4b3a5cf2e",
+    "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
     "contract": "verified",
-    "fullApplication": "hosted core application verified; optional integrations explicitly unqualified",
+    "fullApplication": "Native core performance/UI/restart/SSO/AI/anonymous acceptance verified",
     "containersActive": 0,
     "frameworkBuild": "passed at runtime source 41d88f330cef2be0d947cd14438a63b79933a0c9",
-    "sourceBackup": "fresh read-only export,363tables verified",
+    "sourceBackup": "originalexportsandkeycustodyretained;nativeSQLitePITRbookmarkavailableprivately",
     "inventoryStatus": "Core acceptance inventory complete; optional upstream integration parity not claimed",
     "largeStateContract": "original4968046bytes preserved; exact R2/reference/receipt readback verified",
     "largeStateEvidence": "deployment/evidence/d1/original-large-state.json",
     "inventoryEvidence": "docs/plans/2026-12-18-d1-workers/native-boundaries.json",
     "transactionWorkspace": "SQLite Durable Object",
-    "sourceImport": "364tables/13696rows canonical hashes matched",
+    "sourceImport": "364tables/13696rows independently matched before acceptance; preserved original snapshots",
     "trialExpiry": null,
     "hostedCases": 26,
     "limitations": "Optional Node/process integrations not accepted; max190 changed rows/8MiB journal;121missing originals retained exclusion",
     "nativeOIDC": "member/admin/external and private page/file verified",
     "englishAI": "gpt-6-luna Responses passed",
     "anonymousWorkspaceFilesDiagnostics": 401,
-    "cleanup": "2syntheticappusersdisabled;5Authentikfixturesremoved;9namedbrowserszeroowneddescendants",
-    "performanceEvidence": "deployment/evidence/d1/native-performance.json",
-    "finalEvidence": "deployment/evidence/d1/native-application-acceptance.json"
+    "cleanup": "2appusersdisabled;5identityfixturesremoved;allownedbrowserszero survivors",
+    "performanceEvidence": "deployment/evidence/d1/phase14-performance-final.json",
+    "finalEvidence": "deployment/evidence/d1/phase14-acceptance.json",
+    "databaseAuthority": "durable SQLite",
+    "d1Role": "asynchronous replica",
+    "realRestart": "passedwith53pendingjournals;replicacaughtuptoequalepoch1261",
+    "rowImageLimits": "190changedrows/8MiBjournal;256pendingjournal/64MiBbacklog"
   },
   "legacyInventoryComplete": true,
   "nativeCoreInventoryComplete": true,
@@ -474,11 +487,28 @@
     }
   },
   "phase14": {
-    "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579",
-    "version": "b34a18f2-398c-4122-988c-c8a852a360ef",
+    "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+    "version": "a296a2c7-5872-42ff-a88a-00c4b3a5cf2e",
     "authority": "durable SQLite",
     "replica": "D1; eventually consistent",
-    "realRestart": "passed with7pendingjournals;page/sessionretained;autonomouscatchup",
-    "fullAcceptance": "in progress"
+    "realRestart": "passedwith53pendingjournals;save421ms;page/sessionretained;autonomouscatchuptoequalepoch1261",
+    "fullAcceptance": "verified",
+    "firstDocumentMs": 510,
+    "cachedNavigationMs": [
+      88,
+      72
+    ],
+    "zeaburFirstDocumentMs": 281,
+    "evidence": "deployment/evidence/d1/phase14-acceptance.json",
+    "cleanup": "2syntheticappusersdisabled;5Authentikfixturesremoved;allownedbrowserszero survivors",
+    "finalHealth": {
+      "authority": "durable SQLite",
+      "localEpoch": 1584,
+      "pendingBytes": 0,
+      "pendingJournals": 0,
+      "replica": "D1",
+      "replicatedEpoch": 1584
+    },
+    "publication": "final evidence scope pending"
   }
 }

@@ -1,0 +1,277 @@
+{
+  "at": "2026-12-19T06:48:08.026237+00:00",
+  "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+  "version": "a296a2c7-5872-42ff-a88a-00c4b3a5cf2e",
+  "before": [
+    {
+      "deployment": "Cloudflare",
+      "url": "https://plan-cf.intra.easyrentbali.com",
+      "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+      "warmDocumentNavigation": [
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 7697
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 84
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 72
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 21724,
+          "status": 200,
+          "ttfb": 21723
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 1617,
+          "status": 200,
+          "ttfb": 1616
+        },
+        {
+          "kind": "database",
+          "bytes": 30954,
+          "ms": 448,
+          "status": 200,
+          "ttfb": 396
+        },
+        {
+          "kind": "database",
+          "bytes": 31025,
+          "ms": 390,
+          "status": 200,
+          "ttfb": 388
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    },
+    {
+      "deployment": "Zeabur",
+      "url": "https://plan-test.intra.easyrentbali.com",
+      "source": "retained Node deployment",
+      "postSidebarHydrationWaitMs": 739,
+      "warmDocumentNavigation": [
+        {
+          "api": [
+            {
+              "bytes": 2618,
+              "ms": 204,
+              "ttfb": 203
+            },
+            {
+              "bytes": 0,
+              "ms": 4,
+              "ttfb": -2633
+            }
+          ],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 281
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 72
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 66
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 301,
+          "status": 200,
+          "ttfb": 300
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 203,
+          "status": 200,
+          "ttfb": 203
+        },
+        {
+          "kind": "database",
+          "bytes": 3602363,
+          "ms": 333,
+          "status": 200,
+          "ttfb": 249
+        },
+        {
+          "kind": "database",
+          "bytes": 3602363,
+          "ms": 322,
+          "status": 200,
+          "ttfb": 244
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    }
+  ],
+  "after": [
+    {
+      "deployment": "Cloudflare",
+      "url": "https://plan-cf.intra.easyrentbali.com",
+      "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+      "postSidebarHydrationWaitMs": 498,
+      "warmDocumentNavigation": [
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 510
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 88
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 72
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 1745,
+          "serverTiming": "fp-app;dur=0, fp-worker;dur=1678, cfExtPri",
+          "status": 200,
+          "ttfb": 1727
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 425,
+          "serverTiming": "fp-app;dur=0, fp-worker;dur=357, cfExtPri",
+          "status": 200,
+          "ttfb": 421
+        },
+        {
+          "kind": "database",
+          "bytes": 30954,
+          "ms": 493,
+          "serverTiming": "fp-app;dur=0, fp-worker;dur=376, cfExtPri",
+          "status": 200,
+          "ttfb": 438
+        },
+        {
+          "kind": "database",
+          "bytes": 31025,
+          "ms": 686,
+          "serverTiming": "fp-app;dur=0, fp-worker;dur=367, cfExtPri",
+          "status": 200,
+          "ttfb": 422
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    },
+    {
+      "deployment": "Zeabur",
+      "url": "https://plan-test.intra.easyrentbali.com",
+      "source": "retained Node deployment",
+      "postSidebarHydrationWaitMs": 755,
+      "warmDocumentNavigation": [
+        {
+          "api": [
+            {
+              "bytes": 2548,
+              "ms": 206,
+              "ttfb": 206
+            },
+            {
+              "bytes": 0,
+              "ms": 4,
+              "ttfb": null
+            }
+          ],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 281
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 71
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 65
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 204,
+          "serverTiming": null,
+          "status": 200,
+          "ttfb": 204
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 201,
+          "serverTiming": null,
+          "status": 200,
+          "ttfb": 201
+        },
+        {
+          "kind": "database",
+          "bytes": 3602293,
+          "ms": 345,
+          "serverTiming": null,
+          "status": 200,
+          "ttfb": 258
+        },
+        {
+          "kind": "database",
+          "bytes": 3602363,
+          "ms": 339,
+          "serverTiming": null,
+          "status": 200,
+          "ttfb": 251
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    }
+  ],
+  "scope": "One matching source document,3navigationsand2API requests/type/deployment;serial read-only content access;notp95orloadtest",
+  "measurementLimits": [
+    "Initial baseline CF navigation had no explicit hydration gate; final both deployments wait for React controls",
+    "Navigation starts after login/sidebar and hydration; not full cold browser startup",
+    "Resource timing can be privacy-redacted; negative TTFB is unavailable",
+    "fp-app measures handler clock time, not CPU; a zero duration does not prove zero processing",
+    "fp-worker includes routing/DO waiting; exact geographical contribution not established",
+    "Initial CF baseline used a different preparatory document before the measured target; cache/asset warmth may differ. The exact ratio is not a controlled causal estimate."
+  ],
+  "authority": "durable SQLite",
+  "replica": "D1; eventually consistent"
+}

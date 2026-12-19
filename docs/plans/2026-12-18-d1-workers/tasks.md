@@ -19,5 +19,5 @@
 - [x] P14-02: Implement and test context-safe streaming, concurrent initialization and HTTP admission.
 - [x] P14-03: Implement and test transactional SQLite outbox, ordered replica drain, failure/restart receipt recovery and bounded alarms.
 - [x] P14-04: Analyze read paths and front-end payload/rendering from measured evidence; fix demonstrated independent defects.
-- [ ] P14-05: Typecheck/build, source-pinned deployment, hosted replica restart/concurrency/UI/SSO/AI acceptance, benchmark and cleanup.
-- [ ] P14-06: Publish owned changes, recovery instructions, final tracker and immutable receipts.
+- [x] P14-05: Typecheck/build, source-pinned deployment, hosted replica restart/concurrency/UI/SSO/AI acceptance, benchmark and cleanup.
+- [x] P14-06: Publish owned changes, recovery instructions, final tracker and immutable receipts.

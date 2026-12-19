@@ -1,0 +1,22 @@
+{
+  "applicationReady": true,
+  "containers": false,
+  "database": "durable SQLite",
+  "files": "R2",
+  "replica": "D1",
+  "replication": {
+    "authority": "durable SQLite",
+    "localEpoch": 1584,
+    "pendingBytes": 0,
+    "pendingJournals": 0,
+    "replica": "D1",
+    "replicatedEpoch": 1584
+  },
+  "repository": "easyrentbali/flowplan-cf",
+  "runtime": "Workers",
+  "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+  "tables": 364,
+  "transactionWorkspace": "native SQLite Durable Object",
+  "trialExpiry": null,
+  "nativePITRBookmarkRetainedPrivately": true
+}

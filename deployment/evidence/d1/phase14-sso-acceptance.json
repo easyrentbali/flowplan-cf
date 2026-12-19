@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "source": "e29834f3f28eb50054e40bf1c42688e99416dcca",
+  "url": "https://plan-cf.intra.easyrentbali.com",
+  "nativeOIDC": true,
+  "memberEditor": true,
+  "instanceAdminSeparated": true,
+  "privatePageAndFileDenied": 403,
+  "externalDenied": true,
+  "syntheticOnly": true,
+  "staffPasswordTested": false
+}

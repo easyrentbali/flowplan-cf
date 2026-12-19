@@ -4,7 +4,7 @@
 Deliver permanent native Cloudflare Flowplan with preserved imported content, inline database creation, SSO, AI and durable D1/R2 storage; retain the existing comparison instance and record optional-integration limits.
 
 ## Next Step
-Core native Cloudflare deployment and exact-source acceptance are complete; preserve the recorded optional-integration exclusions and historical Zeabur dashboard passkey gate.
+Performance root fixes and exact-source acceptance are complete. Preserve the asynchronous-replica recovery contract, measured latency limits and optional integration exclusions.
 
 ## Current Phase
 Phase 14 — Document opening and durable write root fixes
@@ -98,9 +98,9 @@ Remaining acceptance gate: signed-in Zeabur dashboard visibility requires the ow
 Core native acceptance is complete; optional upstream integrations are not claimed as full parity. Phase10 retains the unrelated historical owner-passkey dashboard gate.
 
 ### Phase 14: Document opening and durable write root fixes
-- [ ] Measure full document navigation and API timings on CF and retained Zeabur using matching read-only source content
-- [ ] Remove coarse request serialization; stream HTML/RSC under a retained request context
-- [ ] Make native persistent SQLite the immediate authority with a transactional durable outbox to D1/R2; preserve restart/retry/rollback semantics
-- [ ] Deploy exact source; compare read/render/write behavior, verify replication after restart and all core hosted workflows
-- [ ] Publish measured results, recovery boundaries and immutable source receipts
-- **Status:** in_progress
+- [x] Measure full document navigation and API timings on CF and retained Zeabur using matching read-only source content
+- [x] Remove coarse request serialization; stream HTML/RSC under a retained request context
+- [x] Make native persistent SQLite the immediate authority with a transactional durable outbox to D1/R2; preserve restart/retry/rollback semantics
+- [x] Deploy exact source; compare read/render/write behavior, verify replication after restart and all core hosted workflows
+- [x] Publish measured results, recovery boundaries and immutable source receipts
+- **Status:** complete
