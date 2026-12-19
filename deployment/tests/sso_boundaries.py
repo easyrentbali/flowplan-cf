@@ -14,7 +14,7 @@ def main():
  admin=args.admin_session;member=args.member_session;m=api(member,'/api/bootstrap');a=api(admin,'/api/bootstrap')
  assert m['status']==a['status']==200;assert m['data']['user']['isAdmin']is False and a['data']['user']['isAdmin']is True;assert m['data']['workspaces'][0]['role']=='editor';assert m['data']['localAccount']is False and a['data']['localAccount']is False
  assert api(member,'/api/ai/admin')['status']==403 and api(admin,'/api/ai/admin')['status']==200
- fixture=STATE/'cf-sso-restriction-fixture.private.json';f=json.loads(fixture.read_text())if fixture.exists()else{'page':str(uuid.uuid4()),'spaceName':'[QA] SSO private restriction '+uuid.uuid4().hex[:8]};wid=m['data']['workspaces'][0]['id'];private_json(fixture,f)
+ fixture=STATE/os.environ.get('FLOWPLAN_SSO_FIXTURE','cf-sso-restriction-fixture.private.json');f=json.loads(fixture.read_text())if fixture.exists()else{'page':str(uuid.uuid4()),'spaceName':'[QA] SSO private restriction '+uuid.uuid4().hex[:8]};wid=m['data']['workspaces'][0]['id'];private_json(fixture,f)
  if not f.get('space'):
   r=api(admin,'/api/command',{'action':'space.create','workspaceId':wid,'name':f['spaceName'],'private':True});assert r['status']==200;f['space']=r['data']['id'];private_json(fixture,f)
  if not f.get('created'):

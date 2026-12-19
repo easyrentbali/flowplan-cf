@@ -97,6 +97,9 @@ function checkpoint(s: State) {
 }
 // A span of work of an area starts; the returned function ends it (once).
 export function enterArea(area: CpuArea): () => void {
+  // Workers exposes CPU through provider telemetry, not process.cpuUsage().
+  // Do not let optional process instrumentation interrupt application work.
+  if (process.env.FLOWPLAN_RUNTIME === "workers") return () => {};
   const s = state();
   checkpoint(s);
   s.active[area]++;
@@ -112,6 +115,7 @@ export function enterArea(area: CpuArea): () => void {
 // AI answer): one running span moves from `from` to `to` until the returned
 // function is called. Without a span of `from` it is a span of its own.
 export function shiftArea(from: CpuArea, to: CpuArea): () => void {
+  if (process.env.FLOWPLAN_RUNTIME === "workers") return () => {};
   const s = state();
   if (!s.active[from]) return enterArea(to);
   checkpoint(s);
@@ -143,6 +147,7 @@ export function takeCharged(): Charged {
   return out;
 }
 export function noteStream(delta: 1 | -1) {
+  if (process.env.FLOWPLAN_RUNTIME === "workers") return;
   const s = state();
   s.streams = Math.max(0, s.streams + delta);
 }

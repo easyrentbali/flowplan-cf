@@ -21,7 +21,9 @@ def main():
     if matches:
      user=matches[0]
      if user['path']!=PATH or user['type']!=kind:raise GuardError('Synthetic identity collision')
-    else:user=a.request('/core/users/','POST',{'username':u['username'],'name':'Flowplan QA '+role,'email':u['username']+'@example.test','type':kind,'is_active':active,'path':PATH,'groups':[admin]if role=='admin'else[]})
+    else:
+     u['passwordSet']=False;private_json(file,saved)
+     user=a.request('/core/users/','POST',{'username':u['username'],'name':'Flowplan QA '+role,'email':u['username']+'@example.test','type':kind,'is_active':active,'path':PATH,'groups':[admin]if role=='admin'else[]})
     u['pk']=user['pk'];private_json(file,saved)
     if not u.get('passwordSet'):
      a.request('/core/users/'+str(u['pk'])+'/set_password/','POST',{'password':u['password']});u['passwordSet']=True;private_json(file,saved)
