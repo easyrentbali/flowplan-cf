@@ -412,7 +412,10 @@
       "workerVersion": "a296a2c7-5872-42ff-a88a-00c4b3a5cf2e",
       "target": "easyrentbali/flowplan-cf:main",
       "runtimeRemoteVerified": true,
-      "evidencePublication": "pending"
+      "evidencePublication": "remote verified on refs/heads/main",
+      "evidenceCommit": "2f095bac717cf21709d3c8fb1ebb269b59a1be61",
+      "remoteVerified": true,
+      "verifiedAt": "2026-12-19T06:54:25.070989+00:00"
     }
   },
   "production": {
@@ -509,6 +512,11 @@
       "replica": "D1",
       "replicatedEpoch": 1584
     },
-    "publication": "final evidence scope pending"
+    "publication": {
+      "evidenceCommit": "2f095bac717cf21709d3c8fb1ebb269b59a1be61",
+      "target": "easyrentbali/flowplan-cf:main",
+      "remoteVerified": true,
+      "at": "2026-12-19T06:54:25.070989+00:00"
+    }
   }
 }

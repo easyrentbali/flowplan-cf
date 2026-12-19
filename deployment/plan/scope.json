@@ -37,9 +37,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "f67548b5c3c8596cdb29f260220c6d29eaca402d",
+  "currentSource": "2f095bac717cf21709d3c8fb1ebb269b59a1be61",
   "runtimeSource": "e29834f3f28eb50054e40bf1c42688e99416dcca",
-  "pushStatus": "Runtime and helper scopes remote verified; final acceptance evidence publication in progress",
+  "pushStatus": "Runtime and evidence 2f095bac717cf21709d3c8fb1ebb269b59a1be61 verified on refs/heads/main; containing receipt commit records that readback",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",
@@ -57,7 +57,7 @@
   "graph": "retired; not invoked",
   "agentIdentity": "root",
   "parentSource": "af306ad5c4384963c17472320d9582b7368dcb1f",
-  "evidenceSource": "baa159332880f3a91b1a942785be8da954a231b3",
+  "evidenceSource": "2f095bac717cf21709d3c8fb1ebb269b59a1be61",
   "phase14Authorization": "User: do all of them, fix all root issue please",
   "phase14Decision": "Durable SQLite immediate authority; D1 asynchronous replica via transactional local outbox; original D1 snapshot and R2 journals retained",
   "phase14OwnedPaths": [
@@ -72,5 +72,6 @@
   ],
   "databaseAuthority": "durable SQLite Durable Object",
   "d1Role": "asynchronous replica",
-  "currentPhase": 14
+  "currentPhase": 14,
+  "phase14Complete": true
 }

@@ -6,10 +6,14 @@
   "url": "https://plan-cf.intra.easyrentbali.com",
   "lastVerifiedCodeAndHelperCommit": "f67548b5c3c8596cdb29f260220c6d29eaca402d",
   "codePushVerified": true,
-  "evidenceCommit": "Use git log -1 -- deployment/evidence/d1/phase14-acceptance.json; final push readback is recorded after publication",
+  "evidenceCommit": "2f095bac717cf21709d3c8fb1ebb269b59a1be61",
   "sessionId": "unavailable in this runtime",
   "jjChangeId": "not applicable; separate Git repository",
   "parentUnchanged": "af306ad5c4384963c17472320d9582b7368dcb1f",
   "runtimeDiffersFromEvidenceCommit": true,
-  "at": "2026-12-19T06:53:22.705470+00:00"
+  "at": "2026-12-19T06:53:22.705470+00:00",
+  "evidencePushVerified": true,
+  "evidenceRemote": "refs/heads/main",
+  "verifiedAt": "2026-12-19T06:54:25.070989+00:00",
+  "receiptCommit": "Containing documentation commit records this verified evidence publication; it changes no runtime code"
 }
