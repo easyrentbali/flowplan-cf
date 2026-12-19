@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-19T02:48:15.148342+00:00",
+  "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579",
+  "version": "b34a18f2-398c-4122-988c-c8a852a360ef",
+  "allocation": 100,
+  "account": "0369cdefda56cab0966bfe7cccb10bdd",
+  "worker": "flowplan-cf-native-app",
+  "databaseAuthority": "durable SQLite",
+  "d1Role": "asynchronous replica",
+  "bindings": [
+    {
+      "name": "APP_ENV_JSON",
+      "type": "secret_text"
+    },
+    {
+      "name": "APPLICATION",
+      "type": "durable_object_namespace",
+      "namespace_id": "de56593f751e4f7cb34392481913adbe",
+      "class_name": "NativeFlowplan"
+    },
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "CONTROL_TOKEN",
+      "type": "secret_text"
+    },
+    {
+      "name": "DB",
+      "type": "d1",
+      "id": "8c752094-9ce9-49ba-a10b-5b0ebb515115"
+    },
+    {
+      "name": "SOURCE",
+      "type": "plain_text"
+    },
+    {
+      "name": "UPLOADS",
+      "type": "r2_bucket",
+      "bucket_name": "flowplan-cf-trial"
+    }
+  ],
+  "containersActive": 0,
+  "postgresBinding": false,
+  "trialExpiry": null,
+  "newSubscription": false
+}

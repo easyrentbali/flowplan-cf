@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579",
+  "saveMs": 486,
+  "pendingAfterSave": 7,
+  "restartChangedActivation": true,
+  "pageAndSessionPersisted": true,
+  "alarmCatchup": true,
+  "replication": {
+    "authority": "durable SQLite",
+    "localEpoch": 1081,
+    "pendingBytes": 0,
+    "pendingJournals": 0,
+    "replica": "D1",
+    "replicatedEpoch": 1081
+  },
+  "htmlStream": {
+    "completeMs": 733,
+    "firstBytes": 65536,
+    "firstChunkMs": 695,
+    "headersMs": 690,
+    "status": 200,
+    "totalBytes": 460509,
+    "type": "text/html; charset=utf-8"
+  },
+  "syntheticOnly": true,
+  "uncertainMutationReplay": false
+}

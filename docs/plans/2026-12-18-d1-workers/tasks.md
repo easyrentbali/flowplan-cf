@@ -15,9 +15,9 @@
 - [x] D1-T05a: Syntax inventory of240transaction candidates and159runtime imports across1730server/app source files, each pending semantic review. This is not a complete port inventory.
 
 ## Phase14 tasks
-- [ ] P14-01: Capture bounded read-only matched baseline and rendered navigation timing.
-- [ ] P14-02: Implement and test context-safe streaming, concurrent initialization and HTTP admission.
-- [ ] P14-03: Implement and test transactional SQLite outbox, ordered replica drain, failure/restart receipt recovery and bounded alarms.
-- [ ] P14-04: Analyze read paths and front-end payload/rendering from measured evidence; fix demonstrated independent defects.
+- [x] P14-01: Capture bounded read-only matched baseline and rendered navigation timing.
+- [x] P14-02: Implement and test context-safe streaming, concurrent initialization and HTTP admission.
+- [x] P14-03: Implement and test transactional SQLite outbox, ordered replica drain, failure/restart receipt recovery and bounded alarms.
+- [x] P14-04: Analyze read paths and front-end payload/rendering from measured evidence; fix demonstrated independent defects.
 - [ ] P14-05: Typecheck/build, source-pinned deployment, hosted replica restart/concurrency/UI/SSO/AI acceptance, benchmark and cleanup.
 - [ ] P14-06: Publish owned changes, recovery instructions, final tracker and immutable receipts.

@@ -301,51 +301,78 @@
     {
       "id": "PERF-01",
       "expected": "Matched CF/Zeabur full navigation baseline",
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/d1/phase14-initial-performance.json"
+      ],
+      "blockers": [],
+      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
     },
     {
       "id": "PERF-02",
       "expected": "No global HTTP queue; SQL isolation retained",
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/d1/phase14-regressions.xml",
+        "deployment/evidence/d1/phase14-restart-replication.json"
+      ],
+      "blockers": [],
+      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
     },
     {
       "id": "PERF-03",
       "expected": "Context-safe HTML/RSC streaming",
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/d1/phase14-regressions.xml",
+        "deployment/evidence/d1/phase14-restart-replication.json"
+      ],
+      "blockers": [],
+      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
     },
     {
       "id": "PERF-04",
       "expected": "Atomic persistent SQLite outbox before acknowledgement",
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/d1/phase14-regressions.xml",
+        "deployment/evidence/d1/phase14-restart-replication.json"
+      ],
+      "blockers": [],
+      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
     },
     {
       "id": "PERF-05",
       "expected": "Ordered durable replication and alarm/restart recovery",
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/d1/phase14-regressions.xml",
+        "deployment/evidence/d1/phase14-restart-replication.json"
+      ],
+      "blockers": [],
+      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
     },
     {
       "id": "PERF-06",
       "expected": "Safe authority transition and stale-replica/downgrade guards",
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "verified",
+      "evidence": [
+        "deployment/evidence/d1/phase14-regressions.xml",
+        "deployment/evidence/d1/phase14-restart-replication.json"
+      ],
+      "blockers": [],
+      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
     },
     {
       "id": "PERF-07",
       "expected": "Exact-source complete hosted acceptance and final measurements",
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "deployment/evidence/d1/phase14-regressions.xml",
+        "deployment/evidence/d1/phase14-restart-replication.json"
+      ],
+      "blockers": [],
+      "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579"
     }
   ],
   "limitations": [
@@ -445,5 +472,13 @@
         "pushStatus": "verified"
       }
     }
+  },
+  "phase14": {
+    "source": "1aae6bcdf0f89f10401f62ee5106deafa3f05579",
+    "version": "b34a18f2-398c-4122-988c-c8a852a360ef",
+    "authority": "durable SQLite",
+    "replica": "D1; eventually consistent",
+    "realRestart": "passed with7pendingjournals;page/sessionretained;autonomouscatchup",
+    "fullAcceptance": "in progress"
   }
 }

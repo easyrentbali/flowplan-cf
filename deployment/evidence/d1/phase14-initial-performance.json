@@ -1,0 +1,264 @@
+{
+  "sourceBefore": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+  "sourceAfter": "1565dfefd8db6c18edd547ef5477ac760b8cf771",
+  "before": [
+    {
+      "deployment": "Cloudflare",
+      "url": "https://plan-cf.intra.easyrentbali.com",
+      "source": "41d88f330cef2be0d947cd14438a63b79933a0c9",
+      "warmDocumentNavigation": [
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 7697
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 84
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 72
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 21724,
+          "status": 200,
+          "ttfb": 21723
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 1617,
+          "status": 200,
+          "ttfb": 1616
+        },
+        {
+          "kind": "database",
+          "bytes": 30954,
+          "ms": 448,
+          "status": 200,
+          "ttfb": 396
+        },
+        {
+          "kind": "database",
+          "bytes": 31025,
+          "ms": 390,
+          "status": 200,
+          "ttfb": 388
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    },
+    {
+      "deployment": "Zeabur",
+      "url": "https://plan-test.intra.easyrentbali.com",
+      "source": "retained Node deployment",
+      "postSidebarHydrationWaitMs": 739,
+      "warmDocumentNavigation": [
+        {
+          "api": [
+            {
+              "bytes": 2618,
+              "ms": 204,
+              "ttfb": 203
+            },
+            {
+              "bytes": 0,
+              "ms": 4,
+              "ttfb": -2633
+            }
+          ],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 281
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 72
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 66
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 301,
+          "status": 200,
+          "ttfb": 300
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 203,
+          "status": 200,
+          "ttfb": 203
+        },
+        {
+          "kind": "database",
+          "bytes": 3602363,
+          "ms": 333,
+          "status": 200,
+          "ttfb": 249
+        },
+        {
+          "kind": "database",
+          "bytes": 3602363,
+          "ms": 322,
+          "status": 200,
+          "ttfb": 244
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    }
+  ],
+  "after": [
+    {
+      "deployment": "Cloudflare",
+      "url": "https://plan-cf.intra.easyrentbali.com",
+      "source": "1565dfefd8db6c18edd547ef5477ac760b8cf771",
+      "postSidebarHydrationWaitMs": 606,
+      "warmDocumentNavigation": [
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 478
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 78
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 94
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 1917,
+          "status": 200,
+          "ttfb": 1907
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 382,
+          "status": 200,
+          "ttfb": 382
+        },
+        {
+          "kind": "database",
+          "bytes": 30954,
+          "ms": 464,
+          "status": 200,
+          "ttfb": 411
+        },
+        {
+          "kind": "database",
+          "bytes": 31025,
+          "ms": 450,
+          "status": 200,
+          "ttfb": 398
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    },
+    {
+      "deployment": "Zeabur",
+      "url": "https://plan-test.intra.easyrentbali.com",
+      "source": "retained Node deployment",
+      "postSidebarHydrationWaitMs": 742,
+      "warmDocumentNavigation": [
+        {
+          "api": [
+            {
+              "bytes": 2548,
+              "ms": 203,
+              "ttfb": 203
+            },
+            {
+              "bytes": 0,
+              "ms": 4,
+              "ttfb": -2675
+            }
+          ],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 281
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 71
+        },
+        {
+          "api": [],
+          "assetBytes": 0,
+          "done": true,
+          "ms": 67
+        }
+      ],
+      "apiSamples": [
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 198,
+          "status": 200,
+          "ttfb": 198
+        },
+        {
+          "kind": "document",
+          "bytes": 2618,
+          "ms": 199,
+          "status": 200,
+          "ttfb": 198
+        },
+        {
+          "kind": "database",
+          "bytes": 3602293,
+          "ms": 338,
+          "status": 200,
+          "ttfb": 254
+        },
+        {
+          "kind": "database",
+          "bytes": 3602363,
+          "ms": 333,
+          "status": 200,
+          "ttfb": 248
+        }
+      ],
+      "scope": "3 matching imported-document navigations and2API samples/type; not p95 or load test"
+    }
+  ],
+  "scope": "Serial matched read-only source page. Three navigations and two API requests/type. Initial CF baseline lacked an explicit hydration gate; compare post-hydration document readiness, not full cold load or p95. No load test.",
+  "rootFixes": [
+    "Remove global HTTP queue; preserve SQL isolation",
+    "Stream HTML and RSC retaining request context",
+    "Durable SQLite immediate authority; bounded transactional alarm-driven D1 replica outbox"
+  ],
+  "at": "2026-12-19T02:44:27.104209+00:00"
+}

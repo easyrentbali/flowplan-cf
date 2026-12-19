@@ -37,9 +37,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "daeb6e6a454d7cb1d518ef1239bac8ce0e9773bb",
-  "runtimeSource": "41d88f330cef2be0d947cd14438a63b79933a0c9",
-  "pushStatus": "Evidence baa159332880f3a91b1a942785be8da954a231b3 remote verified on origin/main; containing receipt commit records this readback",
+  "currentSource": "bcfee579f867c8b42b94f1e26d20b994914bc5a8",
+  "runtimeSource": "1aae6bcdf0f89f10401f62ee5106deafa3f05579",
+  "pushStatus": "runtime1aae6bcdf and faulttestsbcfee579f remote verified; final acceptance in progress",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",
@@ -52,7 +52,7 @@
   "runtimeApplicationReady": true,
   "actualFolder": "/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf",
   "nativeWorkspaceType": "separate nested Git repository explicitly requested by user",
-  "workerVersion": "2ae5b628-d488-4678-be69-2bd9bbbc6dce",
+  "workerVersion": "b34a18f2-398c-4122-988c-c8a852a360ef",
   "planPath": "deployment/plan/task_plan.md",
   "graph": "retired; not invoked",
   "agentIdentity": "root",
@@ -69,5 +69,8 @@
     "docs/session-summaries/2026-12-18-flowplan-cloudflare.md",
     "tasks/learnings.md",
     "ERB_CHANGELOG.md"
-  ]
+  ],
+  "databaseAuthority": "durable SQLite Durable Object",
+  "d1Role": "asynchronous replica",
+  "currentPhase": 14
 }
