@@ -81,3 +81,6 @@
 - Keep remote provider I/O and lazy response streams outside the native transaction gate; serialize SQL mutations with D1 durability at each business transaction boundary.
 - Retain stream scopes through usage/audit cleanup and await AI cancellation cleanup.
 - Verify the full native dataset against independent content checksums before login acceptance.
+
+## 0.3.6 — 2026-12-19 (native application acceptance in progress)
+- Retain original private request failure stacks inside the native object before RPC exception serialization removes their frames.

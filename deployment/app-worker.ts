@@ -111,7 +111,13 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     return Response.json({ imported: true, tables: manifest.tables.length, source: this.env.SOURCE });
   }
   async fetch(request: Request): Promise<Response> {
-    const execute = () => this.handle(request);
+    const execute = async () => {
+      try { return await this.handle(request); }
+      catch (error) {
+        await this.ctx.storage.put('lastRequestFailure', { message: error instanceof Error ? error.message : 'unknown', stack: error instanceof Error ? error.stack : undefined, at: new Date().toISOString() });
+        throw error;
+      }
+    };
     const result = this.tail.then(execute, execute);
     this.tail = result.catch(() => undefined);
     return result;
@@ -122,7 +128,7 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     const path = new URL(request.url).pathname;
     if (path === '/__native/diagnostics') {
       if (!this.env.CONTROL_TOKEN || request.headers.get('Authorization') !== 'Bearer ' + this.env.CONTROL_TOKEN) return new Response('Unauthorized', { status: 401 });
-      return Response.json({ source: this.env.SOURCE, imported: !!await this.ctx.storage.get('manifestKey'), failure: await this.ctx.storage.get('lastImportFailure'), tables: this.ctx.storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table'").toArray().map(t => t.name) });
+      return Response.json({ source: this.env.SOURCE, imported: !!await this.ctx.storage.get('manifestKey'), failure: await this.ctx.storage.get('lastImportFailure'), requestFailure: await this.ctx.storage.get('lastRequestFailure'), tables: this.ctx.storage.sql.exec("SELECT name FROM sqlite_master WHERE type='table'").toArray().map(t => t.name) });
     }
     if (path === '/__native/import' && request.method === 'POST') return this.importSource(request);
     const key = await this.ctx.storage.get<string>('manifestKey');
