@@ -48,8 +48,10 @@ export const pageExtrasShape = {
   journal: z
     .object({
       template: z.string().max(50_000).default(""),
-      trackers: z.array(trackerSchema).max(12).default([]),
-      options: journalOptionsSchema.optional(),
+      // Resolve these after server module initialization: journal helpers also
+      // reach archive code through the permission/document dependency graph.
+      trackers: z.array(z.lazy(() => trackerSchema)).max(12).default([]),
+      options: z.lazy(() => journalOptionsSchema).optional(),
     })
     .optional(),
   // Journal days: the tracker values and the place (no coordinates).
