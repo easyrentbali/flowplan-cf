@@ -16,6 +16,7 @@
 // no person.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomBytes } from "node:crypto";
+import { workerContext } from "./workers/context";
 
 export type CallerRole = "admin" | "member" | "demo" | "guest" | "anonymous" | "token" | "mcp";
 export type RequestContext = {
@@ -84,6 +85,8 @@ export function noteRequestCaller(identity: { isAdmin?: boolean; apiScope?: stri
 // wrapper thrown later). Never throws.
 export function noteRequestError(error: unknown) {
   try {
+    const native = workerContext();
+    if (native && native.error === undefined) native.error = error ?? new Error("(no error value)");
     const context = storage.getStore();
     if (context && context.error === undefined) context.error = error ?? new Error("(no error value)");
   } catch {}

@@ -12,6 +12,7 @@ export type WorkerSqlContext = {
   };
   after: (() => Promise<unknown>)[];
   ended: boolean;
+  error?: unknown;
 };
 const holder = globalThis as unknown as { flowplanWorkerContext?: AsyncLocalStorage<WorkerSqlContext>; flowplanWorkerInvalidate?: () => void };
 export const registerWorkerInvalidator = (callback: () => void) => { holder.flowplanWorkerInvalidate = callback; };

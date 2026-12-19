@@ -113,3 +113,12 @@ test('application write introspection leaves reserved native SQLite metadata unt
   assert.ok(seen.includes('PRAGMA foreign_key_list("sample")'));
   assert.ok(!seen.some(s=>/^PRAGMA foreign_key_list\("_/i.test(s)));
 });
+
+
+test('handled request errors remain in their native private context, with first error preserved', async () => {
+  const {serverError}=await import('../lib/request-context');
+  const scope={ended:false} as WorkerSqlContext;
+  const error=new Error('synthetic failure');
+  await workerContexts.run(scope,async()=>{assert.equal(serverError(error),500);serverError(new Error('later'));assert.equal(scope.error,error);});
+  assert.equal(workerContext(),undefined);
+});
