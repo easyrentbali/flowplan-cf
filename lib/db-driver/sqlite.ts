@@ -26,6 +26,10 @@ export function createSqliteDb(): Db {
     backend: "sqlite",
     dialect: sqliteDialect,
     one<T>(sql: string, ...params: Param[]) {
+      const native = workerContext();
+      if (native?.read) return /^\s*(SELECT\b|WITH\b(?![\s\S]*\b(INSERT|UPDATE|DELETE|REPLACE)\b)|PRAGMA\b)/i.test(sql)
+        ? native.read(() => sqliteOne<T>(sql, ...params))
+        : native.transaction(async () => sqliteOne<T>(sql, ...params));
       if (!held()) return settled(() => sqliteOne<T>(sql, ...params));
       return (async () => {
         while (held()) await dbContext.sqliteDone;
@@ -33,6 +37,10 @@ export function createSqliteDb(): Db {
       })();
     },
     all<T>(sql: string, ...params: Param[]) {
+      const native = workerContext();
+      if (native?.read) return /^\s*(SELECT\b|WITH\b(?![\s\S]*\b(INSERT|UPDATE|DELETE|REPLACE)\b)|PRAGMA\b)/i.test(sql)
+        ? native.read(() => sqliteAll<T>(sql, ...params))
+        : native.transaction(async () => sqliteAll<T>(sql, ...params));
       if (!held()) return settled(() => sqliteAll<T>(sql, ...params));
       return (async () => {
         while (held()) await dbContext.sqliteDone;
@@ -41,6 +49,8 @@ export function createSqliteDb(): Db {
     },
     run(sql: string, ...params: Param[]) {
       const go = () => ({ changes: Number(sqliteRun(sql, ...params).changes) });
+      const native = workerContext();
+      if (native?.read) return native.transaction(async () => go());
       if (!held()) return settled(go);
       return (async () => {
         while (held()) await dbContext.sqliteDone;
@@ -48,6 +58,8 @@ export function createSqliteDb(): Db {
       })();
     },
     async exec(sql: string) {
+      const native = workerContext();
+      if (native?.read) return native.transaction(async () => { try { connection().exec(sql); } finally { noteUnknownWrite(); } });
       while (held()) await dbContext.sqliteDone;
       try {
         connection().exec(sql);

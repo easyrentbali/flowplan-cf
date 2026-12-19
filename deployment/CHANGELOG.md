@@ -76,3 +76,8 @@
 ## 0.3.4 — 2026-12-19 (native application acceptance in progress)
 - Use the application-owned `_flowplan_cf_track_` trigger namespace; native SQLite reserves `_cf_` for platform internals.
 - Add async hosted import/checksum regression tooling with protected exact-object readback before retries.
+
+## 0.3.5 — 2026-12-19 (native application acceptance in progress)
+- Keep remote provider I/O and lazy response streams outside the native transaction gate; serialize SQL mutations with D1 durability at each business transaction boundary.
+- Retain stream scopes through usage/audit cleanup and await AI cancellation cleanup.
+- Verify the full native dataset against independent content checksums before login acceptance.

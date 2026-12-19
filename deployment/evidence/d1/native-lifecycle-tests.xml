@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="Responses uses instructions, typed history/images and disables storage" time="0.001504" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/ai-responses.test.ts"/>
+	<testcase name="fragmented Responses stream yields only visible text and terminal usage" time="0.001018" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/ai-responses.test.ts"/>
+	<testcase name="failed, incomplete, malformed or truncated Responses streams fail without secret echoes" time="0.004434" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/ai-responses.test.ts"/>
+	<testcase name="consumer cancellation closes the source stream" time="0.000224" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/ai-responses.test.ts"/>
+	<testcase name="terminal usage ignores invalid token values" time="0.000275" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/ai-responses.test.ts"/>
+	<testcase name="provider schema preserves backward default and explicit Responses configuration" time="6.581813" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/ai-responses.test.ts"/>
+	<testcase name="canonical native row hashes match an independent Python implementation" time="0.018166" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-checksum.test.ts"/>
+	<testcase name="native SQLite connection preserves BLOBs, SQL changes, row IDs and read-after-write" time="0.003608" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="native trigger/default results commit as exact row images with D1 epoch and receipt" time="0.012014" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="stale D1 epoch aborts all remote mutations without replaying an application callback" time="0.002901" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="lost D1 commit response reconciles through its exact receipt" time="0.002093" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="D1-committed/local-rolled-back state recovers exact rows from immutable journals" time="0.002856" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="journal corruption prevents recovered state from being accepted" time="0.002621" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-commit.test.ts"/>
+	<testcase name="native SQL contexts are isolated across awaits and ended scopes reject background access" time="0.001325" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="existing Db callbacks use native nested rollback and preserve outer read-after-write" time="0.296501" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="private R2 originals support ranges, HEAD and denial without buffering a large file" time="0.005571" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="standalone native Db writes commit separately while business callbacks remain one atomic unit" time="0.002574" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-context.test.ts"/>
+	<testcase name="a lazy response producer retains its scope until final usage writes finish" time="0.022688" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-response.test.ts"/>
+	<testcase name="cancelling a stream waits for producer cleanup and closes the scope exactly once" time="0.000557" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-response.test.ts"/>
+	<testcase name="producer errors still close its SQL scope and reach the client" time="0.001020" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-response.test.ts"/>
+	<testcase name="nested callbacks keep native rollback and acknowledge only one canonical commit" time="0.002576" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-transactions.test.ts"/>
+	<testcase name="concurrent root writes serialize and an unrelated read cannot see uncommitted state" time="0.000679" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-transactions.test.ts"/>
+	<testcase name="canonical failure rolls back local SQL and never replays the callback" time="0.000597" classname="test" file="/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf/tests/workers-transactions.test.ts"/>
+	<!-- tests 23 -->
+	<!-- suites 0 -->
+	<!-- pass 23 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 7335.021361 -->
+</testsuites>

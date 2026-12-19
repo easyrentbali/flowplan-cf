@@ -4,6 +4,7 @@ import type { DatabaseSync } from 'node:sqlite';
 export type WorkerSqlContext = {
   connection: DatabaseSync;
   transaction<T>(callback: () => Promise<T>): Promise<T>;
+  read?<T>(callback: () => T): Promise<T>;
   uploads: {
     get(key: string, options?: unknown): Promise<any>;
     head(key: string): Promise<any>;

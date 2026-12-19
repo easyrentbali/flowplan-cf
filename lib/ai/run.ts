@@ -230,9 +230,9 @@ export async function aiStreamResponse(
         c.close();
       }
     },
-    cancel() {
+    async cancel() {
       controller.abort();
-      void iterator.return?.(undefined);
+      await iterator.return?.(undefined);
     },
   });
   return new Response(stream, {

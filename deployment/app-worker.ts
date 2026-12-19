@@ -7,6 +7,8 @@ import { nativeConnection } from '../lib/workers/sqlite';
 import { APP_META_SCHEMA, APP_JOURNAL_SCHEMA, quote, decode, installTracking, commitChanges, reconcileWorkspace, digest, type TableShape } from '../lib/workers/commit';
 import type { D1Binding } from '../lib/db-driver/d1';
 import { rowChecksum } from '../lib/workers/checksum';
+import { NativeTransactions } from '../lib/workers/transactions';
+import { scopedResponseBody } from '../lib/workers/response';
 
 interface AppEnv {
   APPLICATION: DurableObjectNamespace<NativeFlowplan>;
@@ -23,6 +25,7 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
   private tail: Promise<unknown> = Promise.resolve();
   private manifest?: Manifest;
   private configured = false;
+  private transactions?: NativeTransactions;
   private configure() {
     if (this.configured) return;
     const values = JSON.parse(this.env.APP_ENV_JSON) as Record<string, string>;
@@ -137,10 +140,17 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       return Response.json({ source: this.env.SOURCE, sourceSnapshotSHA256: manifest.sourceSHA256, tables: result });
     }
     if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, runtime: 'Workers', database: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length });
-    return this.ctx.storage.transaction(async () => {
+    const transactions = this.transactions ??= new NativeTransactions(this.ctx.storage, () => commitChanges(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, 'app:' + crypto.randomUUID()));
+    await transactions.transaction(async () => {
       if (await reconcileWorkspace(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables)) invalidateWorkerCaches();
-      const scope: WorkerSqlContext = { connection: nativeConnection(this.ctx.storage.sql), transaction: callback => this.ctx.storage.transaction(callback), uploads: this.env.UPLOADS, after: [], ended: false };
-      return workerContexts.run(scope, async () => {
+    });
+    const scope: WorkerSqlContext = { connection: nativeConnection(this.ctx.storage.sql), transaction: callback => transactions.transaction(callback), read: callback => transactions.read(callback), uploads: this.env.UPLOADS, after: [], ended: false };
+    return workerContexts.run(scope, async () => {
+        let streaming = false;
+        const finish = async () => {
+          try { for (const callback of scope.after.splice(0)) await workerContexts.run(scope, callback); }
+          finally { scope.ended = true; }
+        };
         try {
           let response = await app.fetch(request, this.env, this.ctx as unknown as ExecutionContext);
           // Server rendering may finish while its response stream is read.
@@ -151,14 +161,15 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
             if (body.byteLength > 16 * 1024 * 1024) throw Error('Native render response exceeds admission budget');
             response = new Response(body, response);
           } else response = new Response(response.body, response);
-          await commitChanges(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, 'app:' + crypto.randomUUID());
-          // Object deletion is deferred until a separate durable cleanup pass;
-          // preserve originals and recovery references on failed requests.
+          if (response.body && (type.includes('text/event-stream') || type.includes('application/x-ndjson') || path.startsWith('/api/ai/'))) {
+            const guarded = scopedResponseBody(response.body, finish);
+            streaming = true;this.ctx.waitUntil(guarded.done);
+            response = new Response(guarded.stream, response);
+          }
           response.headers.set('X-Flowplan-Source', this.env.SOURCE);
           return response;
-        } finally { scope.ended = true; }
+        } finally { if (!streaming) await finish(); }
       });
-    });
   }
 }
 
@@ -170,7 +181,7 @@ export default {
     catch (error) {
       console.error('Native request failed', error instanceof Error ? error.stack : 'unknown');
       if (env.CONTROL_TOKEN && request.headers.get('Authorization') === 'Bearer ' + env.CONTROL_TOKEN)
-        return Response.json({ error: error instanceof Error ? error.message : 'unknown', source: env.SOURCE }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+        return Response.json({ error: error instanceof Error ? error.message : 'unknown', stack: error instanceof Error ? error.stack?.slice(0, 6000) : undefined, source: env.SOURCE }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
       return new Response('Flowplan is temporarily unavailable. Please retry.', { status: 503, headers: { 'Cache-Control': 'no-store' } });
     }
   },

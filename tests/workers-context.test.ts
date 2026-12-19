@@ -74,3 +74,23 @@ test('private R2 originals support ranges, HEAD and denial without buffering a l
     assert.equal((await nativeFileResponse(new Request(url, { method: 'HEAD' }), { ...file, mime: 'text/html' }))?.headers.get('Content-Type'), 'application/octet-stream');
   });
 });
+
+test('standalone native Db writes commit separately while business callbacks remain one atomic unit', async t => {
+  const d = new DatabaseSync(':memory:');t.after(() => d.close());d.exec('CREATE TABLE sample(id INTEGER PRIMARY KEY,value INTEGER)');d.exec('INSERT INTO sample VALUES(1,0)');
+  const { NativeTransactions } = await import('../lib/workers/transactions');
+  const { createSqliteDb } = await import('../lib/db-driver/sqlite');
+  const { dbContext } = await import('../lib/db-driver/context');
+  const previous={...dbContext.hooks};dbContext.hooks.beforeCommit=async()=>{};dbContext.hooks.afterCommit=async()=>{};t.after(()=>{dbContext.hooks=previous;});
+  let depth=0,commits=0;
+  const storage={transaction:async<T>(fn:()=>Promise<T>)=>{const nested=depth++>0,name='s'+depth;d.exec(nested?'SAVEPOINT '+name:'BEGIN');try{const v=await fn();d.exec(nested?'RELEASE '+name:'COMMIT');return v;}catch(e){d.exec(nested?'ROLLBACK TO '+name:'ROLLBACK');if(nested)d.exec('RELEASE '+name);throw e;}finally{depth--;}}};
+  const tx=new NativeTransactions(storage,async()=>{commits++;});
+  const scope={connection:d,ended:false,after:[],transaction:<T>(fn:()=>Promise<T>)=>tx.transaction(fn),read:<T>(fn:()=>T)=>tx.read(fn)}as unknown as WorkerSqlContext;
+  await workerContexts.run(scope,async()=>{
+    const db=createSqliteDb();await db.run('UPDATE sample SET value=1');assert.equal(commits,1);
+    await db.tx(async()=>{await db.run('UPDATE sample SET value=2');await db.run('UPDATE sample SET value=3');assert.equal((await db.one<{value:number}>('SELECT value FROM sample'))?.value,3);});
+    assert.equal(commits,2);
+    await assert.rejects(()=>db.tx(async()=>{await db.run('UPDATE sample SET value=4');throw Error('refused');}),/refused/);
+    assert.equal((await db.one<{value:number}>('SELECT value FROM sample'))?.value,3);assert.equal(commits,2);
+    const row=await db.one<{value:number}>('UPDATE sample SET value=5 RETURNING value');assert.equal(row?.value,5);assert.equal(commits,3);
+  });
+});
