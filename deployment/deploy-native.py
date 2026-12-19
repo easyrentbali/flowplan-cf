@@ -19,12 +19,12 @@ def main():
     values=read_env(Path.home()/'.env')
     if values['CLOUDFLARE_ACCOUNT_ID']!=ACCOUNT:raise GuardError('Native account identity changed')
     secrets=json.loads((STATE/'cf-native-app-secrets.private.json').read_text());app=json.loads(secrets['APP_ENV_JSON'])
-    app['APP_URL']=HOST;app['FLOWPLAN_SOURCE_URL']='https://github.com/easyrentbali/flowplan-cf/tree/'+source
+    app['APP_URL']=HOST;app['FLOWPLAN_ROWS_PAGE_THRESHOLD']='100';app['FLOWPLAN_SOURCE_URL']='https://github.com/easyrentbali/flowplan-cf/tree/'+source
     secrets['APP_ENV_JSON']=json.dumps(app);private=STATE/('cf-native-deploy-'+source+'.private.json');private_json(private,secrets)
     env={**os.environ,'CLOUDFLARE_ACCOUNT_ID':ACCOUNT,'CLOUDFLARE_API_TOKEN':values['CLOUDFLARE_API_TOKEN'],'FLOWPLAN_NATIVE_SOURCE':source}
     cli=str(ROOT/'deployment/native-worker/node_modules/.bin/cf')
     subprocess.run([cli,'build'],cwd=ROOT,env=env,check=True)
-    subprocess.run([cli,'deploy','--prebuilt','--secrets-file',str(private)]+([]if args.apply else['--dry-run']),cwd=ROOT,env=env,check=True)
+    subprocess.run([cli,'deploy','--prebuilt','--durable-objects-code-update-mode','immediate','--secrets-file',str(private)]+([]if args.apply else['--dry-run']),cwd=ROOT,env=env,check=True)
     print(json.dumps({'source':source,'host':HOST,'applied':args.apply,'containers':False,'postgres':False,'trialExpiry':None,'newSubscription':False}))
 
 if __name__=='__main__':main()

@@ -2,6 +2,7 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Apply immediate Durable Object code updates and enable record windows above 100 rows to keep page assets aligned and bound database payloads.
 - Coalesce linked-view refreshes so slow answers can render; recover the single-writer D1 journal once per activation/error and reuse native SQL metadata caches.
 - Deduplicate row tracking independently of an outer SQL UPSERT conflict policy; upgrade only owned infrastructure triggers transactionally.
 - Stream instance AI requests through native fetch with cancellation and deadlines; keep personal providers disabled until DNS pinning is available.
