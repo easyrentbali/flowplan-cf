@@ -1,5 +1,6 @@
 "use client";
 import { useT } from "./i18n";
+import { singleFlight } from "@/lib/single-flight";
 import { useEffect, useRef, useState } from "react";
 import {
   NodeViewWrapper,
@@ -89,8 +90,10 @@ function LinkedDatabaseView({
   const sequence = useRef(0),
     busy = useRef(false),
     alive = useRef(true);
+  const pendingRead = useRef(singleFlight<LinkedData | undefined>());
   async function load() {
-    if (busy.current) return;
+    if (busy.current || document.visibilityState === "hidden") return;
+    return pendingRead.current(JSON.stringify([host, hostRow, block]), async () => {
     const request = ++sequence.current;
     try {
       const next = await api<LinkedData>(
@@ -109,6 +112,7 @@ function LinkedDatabaseView({
         setError((error as Error).message);
       }
     }
+    });
   }
   useEffect(() => {
     alive.current = true;

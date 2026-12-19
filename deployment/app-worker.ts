@@ -8,6 +8,7 @@ import { APP_META_SCHEMA, APP_JOURNAL_SCHEMA, TRACKING_VERSION, quote, decode, i
 import type { D1Binding } from '../lib/db-driver/d1';
 import { rowChecksum } from '../lib/workers/checksum';
 import { NativeTransactions } from '../lib/workers/transactions';
+import { NativeRecovery } from '../lib/workers/recovery';
 import { scopedResponseBody } from '../lib/workers/response';
 
 interface AppEnv {
@@ -26,6 +27,8 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
   private manifest?: Manifest;
   private configured = false;
   private transactions?: NativeTransactions;
+  private recovery = new NativeRecovery();
+  private connection?: WorkerSqlContext["connection"];
   private configure() {
     if (this.configured) return;
     const values = JSON.parse(this.env.APP_ENV_JSON) as Record<string, string>;
@@ -115,6 +118,7 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     const execute = async () => {
       try { return await this.handle(request); }
       catch (error) {
+        this.recovery.invalidate();
         await this.ctx.storage.put('lastRequestFailure', { message: error instanceof Error ? error.message : 'unknown', stack: error instanceof Error ? error.stack : undefined, at: new Date().toISOString() });
         throw error;
       }
@@ -153,17 +157,27 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
       return Response.json({ source: this.env.SOURCE, sourceSnapshotSHA256: manifest.sourceSHA256, tables: result });
     }
     if (path === '/__native/status') return Response.json({ source: this.env.SOURCE, repository: 'easyrentbali/flowplan-cf', applicationReady: true, runtime: 'Workers', database: 'D1', transactionWorkspace: 'native SQLite Durable Object', files: 'R2', containers: false, trialExpiry: null, tables: manifest.tables.length });
-    const transactions = this.transactions ??= new NativeTransactions(this.ctx.storage, () => commitChanges(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, 'app:' + crypto.randomUUID()));
-    await transactions.transaction(async () => {
-      if (await reconcileWorkspace(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables)) invalidateWorkerCaches();
+    const transactions = this.transactions ??= new NativeTransactions(this.ctx.storage, async () => {
+      try { return await commitChanges(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables, 'app:' + crypto.randomUUID()); }
+      catch (error) { this.recovery.invalidate();throw error; }
     });
-    const scope: WorkerSqlContext = { connection: nativeConnection(this.ctx.storage.sql), transaction: callback => transactions.transaction(callback), read: callback => transactions.read(callback), uploads: this.env.UPLOADS, after: [], ended: false };
+    await this.recovery.ensure(() => transactions.transaction(async () => {
+      if (await reconcileWorkspace(this.env.DB, this.env.UPLOADS, this.ctx.storage.sql, manifest.tables)) invalidateWorkerCaches();
+    }));
+    // The native connection contains no request data. Reusing it preserves
+    // prepared/schema caches across reads of this same Durable Object.
+    const connection = this.connection ??= nativeConnection(this.ctx.storage.sql);
+    const scope: WorkerSqlContext = { connection, transaction: async callback => {
+      try { return await transactions.transaction(callback); }
+      catch (error) { this.recovery.invalidate();throw error; }
+    }, read: callback => transactions.read(callback), uploads: this.env.UPLOADS, after: [], ended: false };
     return workerContexts.run(scope, async () => {
         let streaming = false;
         const finish = async () => {
           try { for (const callback of scope.after.splice(0)) await workerContexts.run(scope, callback); }
           finally {
             if (scope.error !== undefined) {
+              this.recovery.invalidate();
               const error = scope.error;
               await this.ctx.storage.put('lastHandledFailure', { message: error instanceof Error ? error.message : 'unknown', stack: error instanceof Error ? error.stack : undefined, at: new Date().toISOString() });
             }

@@ -2,6 +2,7 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Coalesce linked-view refreshes so slow answers can render; recover the single-writer D1 journal once per activation/error and reuse native SQL metadata caches.
 - Deduplicate row tracking independently of an outer SQL UPSERT conflict policy; upgrade only owned infrastructure triggers transactionally.
 - Stream instance AI requests through native fetch with cancellation and deadlines; keep personal providers disabled until DNS pinning is available.
 - Keep Node-only process CPU instrumentation out of native AI/request spans; use Cloudflare telemetry for CPU usage.
