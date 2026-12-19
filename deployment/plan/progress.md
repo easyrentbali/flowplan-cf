@@ -103,3 +103,5 @@ Preloadfix reachedtrackingafterfulldata/index/triggerload, thenSQLITE_AUTH. Curr
 Native data import e3d8fb310/a4ef10bc committed. Independent364table/13696row canonicalcontenthashcomparison passed;source bytes preserved. RecoveryUI attempt found server503beforelogin controls;protectedrootdiagnostic reportsCannotconvertundefinedornulltoobject. Addedprivate stack diagnostics while preservingpublicgenericerror;next runtime isolates SQLtransactions fromprovider/network/streams. Lifecycle/nativeDB/concurrency/cancel regressions pass;backend/UIacceptancepending. Owned recovery browser closed immediatelyafterfailure;zerosurvivors.
 
 LifecycleWorker d238cd99a/4c9e7aef still reportsrendererrorCannotconvertundefined/null;ActorRPC stripsremoteerrorstack. PersistoriginalstackinsideownedDOandreadonlythroughcontrolauthorization;public503staysgeneric. No successfuluserlogin or appdomaincutover claimed.
+
+2026-12-19 continuation: restored clean dedicated flowplan-cf/main at8a86f98e09c9d9d866dff14470c9b13107a7e54e. Reusing completed364table checksum evidence; deploying existing private render diagnostic fix before tracing login503. No original-app or parent source edits.

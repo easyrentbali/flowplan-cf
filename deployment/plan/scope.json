@@ -37,9 +37,9 @@
   "publicationTarget": "origin/main",
   "originalForkUnchanged": true,
   "sessionIdentity": "unavailable in this runtime",
-  "currentSource": "a633b7a7f8c9bbf4a975df91add64d925978cef8",
+  "currentSource": "8a86f98e09c9d9d866dff14470c9b13107a7e54e",
   "runtimeSource": "3a84435c85ef7634eb0ab9f2aa40135c4ffeb471",
-  "pushStatus": "a633b7a7f remote-verified on origin/main; continuation in progress",
+  "pushStatus": "continuation; remote verification pending",
   "requestedTarget": {
     "runtime": "Cloudflare Workers",
     "database": "D1",
@@ -48,6 +48,8 @@
     "postgres": false,
     "zeroExtraCost": "Requested constraint; must verify actual included usage and runtime suitability"
   },
-  "runtimeURL": "https://flowplan-cf-d1-preview.vonzbern.workers.dev/status",
-  "runtimeApplicationReady": false
+  "runtimeURL": "https://flowplan-cf-native-app.vonzbern.workers.dev",
+  "runtimeApplicationReady": false,
+  "actualFolder": "/home/it03/.paseo/worktrees/1b5kynja/admiring-walrus/tmp/flowplan-cf",
+  "nativeWorkspaceType": "separate nested Git repository explicitly requested by user"
 }
