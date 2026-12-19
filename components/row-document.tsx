@@ -34,6 +34,7 @@ export default function RowDocument({
   rowId,
   userId,
   pages,
+  currentPage,
   members,
   editable,
   fields,
@@ -57,6 +58,7 @@ export default function RowDocument({
   rowId: string;
   userId: string;
   pages: Page[];
+  currentPage?: Page;
   members: User[];
   editable: boolean;
   // The database's properties, for the placeholder menu of templates.
@@ -263,6 +265,7 @@ export default function RowDocument({
         <DocumentEditor
           key={`${rowId}-${data.generation}`}
           pageId={pageId}
+          currentPage={currentPage}
           rowId={rowId}
           userId={userId}
           pages={pages}

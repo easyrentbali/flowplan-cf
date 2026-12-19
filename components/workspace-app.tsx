@@ -8266,6 +8266,7 @@ export default function WorkspaceApp({
                       }
                       generation={data.generation}
                       pageId={data.page.id}
+                      currentPage={data.page}
                       userId={boot.user.id}
                       pages={activePages}
                       members={boot.members}

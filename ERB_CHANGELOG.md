@@ -2,6 +2,8 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Use current-page metadata for editor commands when a newly created page is not yet present in the sidebar snapshot.
+
 - Remove whole-request serialization and stream HTML/RSC with context-safe cleanup.
 - Commit saves to durable native SQLite with an atomic bounded outbox; asynchronously replicate to D1/R2 using ordered operation receipts and restart alarms. D1 is now an eventually consistent replica.
 

@@ -34,7 +34,7 @@ try:
    apis=[]
    for kind,path in [('document','/api/pages/'+target['id']+'?rows=window'),('database','/api/pages/'+selection['easyDatabase']+'?rows=window')]:
     for _ in range(2):
-     item=evaluate(session,"(async()=>{const start=performance.now();const r=await fetch("+json.dumps(path)+",{cache:'no-store'});const headers=performance.now();const data=await r.arrayBuffer();return{status:r.status,ms:Math.round(performance.now()-start),ttfb:Math.round(headers-start),bytes:data.byteLength}})()")
+     item=evaluate(session,"(async()=>{const start=performance.now();const r=await fetch("+json.dumps(path)+",{cache:'no-store'});const headers=performance.now();const data=await r.arrayBuffer();return{status:r.status,ms:Math.round(performance.now()-start),ttfb:Math.round(headers-start),bytes:data.byteLength,serverTiming:r.headers.get('Server-Timing')}})()")
      assert item['status']==200;apis.append({'kind':kind,**item})
    results.append({'deployment':name,'url':base,'source':a.source if name=='Cloudflare'else 'retained Node deployment','postSidebarHydrationWaitMs':hydration_ms,'warmDocumentNavigation':nav,'apiSamples':apis,'scope':'3 matching imported-document navigations and2API samples/type; not p95 or load test'})
   except Exception:

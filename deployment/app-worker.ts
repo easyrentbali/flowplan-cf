@@ -170,7 +170,12 @@ export class NativeFlowplan extends DurableObject<AppEnv> {
     return Response.json({ imported: true, tables: manifest.tables.length, source: this.env.SOURCE });
   }
   async fetch(request: Request): Promise<Response> {
-      try { return await this.handle(request); }
+      const started = performance.now();
+      try {
+        const response = await this.handle(request);
+        response.headers.append('Server-Timing', 'fp-app;dur=' + Math.round(performance.now() - started));
+        return response;
+      }
       catch (error) {
         await this.ctx.storage.put('lastRequestFailure', { message: error instanceof Error ? error.message : 'unknown', stack: error instanceof Error ? error.stack : undefined, at: new Date().toISOString() });
         throw error;
@@ -248,7 +253,13 @@ export default {
   async fetch(request: Request, env: AppEnv): Promise<Response> {
     const path = new URL(request.url).pathname;
     if (path.startsWith('/_next/static/') || path.startsWith('/assets/')) return env.ASSETS.fetch(request);
-    try { return await env.APPLICATION.getByName('flowplan-cf-native-instance-v1').fetch(request); }
+    try {
+      const started = performance.now();
+      const response = await env.APPLICATION.getByName('flowplan-cf-native-instance-v1').fetch(request);
+      const forwarded = new Response(response.body, response);
+      forwarded.headers.append('Server-Timing', 'fp-worker;dur=' + Math.round(performance.now() - started));
+      return forwarded;
+    }
     catch (error) {
       console.error('Native request failed', error instanceof Error ? error.stack : 'unknown');
       if (env.CONTROL_TOKEN && request.headers.get('Authorization') === 'Bearer ' + env.CONTROL_TOKEN)

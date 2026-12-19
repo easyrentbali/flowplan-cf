@@ -1,5 +1,6 @@
 "use client";
 import { announcePageSaved } from "@/lib/page-saved";
+import { editorPages } from "@/lib/editor-pages";
 import { useKeyboardHints } from "@/lib/keyboard-hints";
 import { safeCollisionPadding } from "./safe-area";
 import { TaskStatusMenu, type TaskStatusTarget } from "./task-status-menu";
@@ -365,7 +366,8 @@ export default function DocumentEditor({
   pageId,
   rowId,
   userId,
-  pages,
+  pages: knownPages,
+  currentPage,
   members,
   state,
   html,
@@ -414,6 +416,7 @@ export default function DocumentEditor({
   rowId?: string;
   userId: string;
   pages: Page[];
+  currentPage?: Page;
   members: User[];
   state: string | null;
   html: string;
@@ -424,6 +427,7 @@ export default function DocumentEditor({
   onError: (v: string) => void;
   onHtml: (v: string) => void;
 }) {
+  const pages = useMemo(() => editorPages(knownPages, currentPage), [knownPages, currentPage]);
   const t = useT();
   // The swatches' names, translated (#1294).
   const colorNames = blockColorLabels(t);

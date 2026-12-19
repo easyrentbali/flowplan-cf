@@ -462,6 +462,7 @@ export function SplitPane({
         key={`${data.page.id}-${data.generation}`}
         generation={data.generation}
         pageId={data.page.id}
+        currentPage={data.page}
         userId={userId}
         pages={pages}
         captionNumbers={!!data.page.caption_numbers}
