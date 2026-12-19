@@ -48,9 +48,9 @@ elif a.phase=='read':
 elif a.phase=='ai':
     assert not f.get('aiSent'),'Inspect retained AI checkpoint before another request'
     f['aiSent']=True;private_json(fixture,f)
-    ai=evaluate(session,"""(async()=>{const r=await fetch('/api/ai/test',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const text=await r.text();return{status:r.status,text:text.slice(0,180)}})()""")
-    f['ai']=ai;private_json(fixture,f);assert ai['status']==200,ai
-    result.update({'nativeProviderTest':True})
+    ai=evaluate(session,"""(async()=>{const r=await fetch('/api/ai/write',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pageId:PAGE,action:'prompt',instruction:'Reply in English with exactly: The Cloudflare app is ready.',context:false,links:false,locale:'en'})});const text=await r.text();return{status:r.status,text:text.slice(0,180),model:r.headers.get('X-Flowplan-AI-Model')}})()""".replace('PAGE',json.dumps(f['page'])))
+    f['ai']=ai;private_json(fixture,f);assert ai['status']==200 and 'The Cloudflare app is ready.' in ai['text'],ai
+    result.update({'nativeProviderTest':True,'englishResponse':True,'model':ai.get('model')})
 else:
     deleted=api('/api/command',{'action':'page.delete','pageId':f['page']});assert deleted['status']==200,deleted
     f['cleaned']=True;private_json(fixture,f);result['syntheticPageSoftTrashed']=True

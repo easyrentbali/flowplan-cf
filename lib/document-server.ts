@@ -1,4 +1,5 @@
-import { Window } from "happy-dom";
+import type { Window } from "happy-dom";
+import { documentWindow } from "./workers/document-dom";
 import * as HappyDom from "happy-dom/lib/PropertySymbol.js";
 import { DOMParser as SchemaParser, DOMSerializer, Node as PMNode, type Schema } from "@tiptap/pm/model";
 import { embedHosts, embedOpenUrl, embedProvider } from "./embed-providers";
@@ -412,15 +413,7 @@ function drawioAttributes(result: sanitize.Tag): sanitize.Tag {
 let shared: { window: Window; schema: Schema } | null = null;
 function serverDom() {
   shared ??= {
-    window: new Window({
-      settings: {
-        disableJavaScriptEvaluation: true,
-        disableJavaScriptFileLoading: true,
-        disableCSSFileLoading: true,
-        disableIframePageLoading: true,
-        disableComputedStyleRendering: true,
-      },
-    }),
+    window: documentWindow(process.env.FLOWPLAN_RUNTIME === "workers"),
     schema: documentSchema(),
   };
   return shared;

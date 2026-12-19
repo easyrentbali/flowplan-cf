@@ -2,6 +2,7 @@
 
 ## 0.15.0-cf.1 — 2026-12-19
 
+- Parse and serialize server documents with the existing DOM implementation and script execution disabled, without requiring a Node VM on Workers.
 - Copy framework request streams by URL and explicit metadata across the native Workers boundary; preserve body limits and idempotency hashing.
 - Retain handled server errors in protected native diagnostics without exposing stacks in public responses.
 - Keep platform-owned SQLite metadata outside application foreign-key/cache introspection.
