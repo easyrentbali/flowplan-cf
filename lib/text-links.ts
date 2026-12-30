@@ -15,6 +15,7 @@
 // before backlinks are looked up. Schema 108's data step marks them all once.
 import { all, one, run, transaction } from "./db";
 import { readerThread } from "./db-driver/context";
+import { workerContext } from "./workers/context";
 
 // The characters of a page or record id (UUIDs); an id with others is
 // looked up by the scan (lib/text-backlinks.ts).
@@ -41,21 +42,32 @@ export async function drainTextLinks() {
   for (;;) {
     if (!(await one("SELECT 1 AS dirty FROM text_link_dirty LIMIT 1"))) return;
     await transaction(async () => {
+      const native = !!workerContext();
+      let images = 0;
       for (const source of await all<{ page_id: string; row_id: string }>(
         "SELECT page_id,row_id FROM text_link_dirty ORDER BY page_id,row_id LIMIT ?",
-        BATCH,
+        native ? 80 : BATCH,
       )) {
-        // The mark goes first: a change that comes in meanwhile marks the
-        // source again (PostgreSQL: another instance's save).
-        await run("DELETE FROM text_link_dirty WHERE page_id=? AND row_id=?", source.page_id, source.row_id);
-        await run("DELETE FROM text_links WHERE page_id=? AND row_id=?", source.page_id, source.row_id);
-        const html = source.row_id
+        const sourceHtml = async () => source.row_id
           ? (await one<{ html: string }>(
               "SELECT COALESCE(rd.html,r.content,'') html FROM rows r LEFT JOIN row_documents rd ON rd.row_id=r.id WHERE r.id=?",
               source.row_id,
             ))?.html
           : (await one<{ html: string | null }>("SELECT html FROM documents WHERE page_id=?", source.page_id))?.html;
-        for (const target of linkTargets(html || ""))
+        const targets = native ? linkTargets((await sourceHtml()) || "") : null;
+        if (native) {
+          const old = (await one<{ n: number }>("SELECT COUNT(*) n FROM text_links WHERE page_id=? AND row_id=?", source.page_id, source.row_id))?.n || 0;
+          const next = 1 + old + targets!.length;
+          // Deletions are row images too. Leave headroom for transaction
+          // hooks; the native190-image admission remains authoritative.
+          if (images && images + next > 150) break;
+          images += next;
+        }
+        // The mark goes first: a change that comes in meanwhile marks the
+        // source again (PostgreSQL: another instance's save).
+        await run("DELETE FROM text_link_dirty WHERE page_id=? AND row_id=?", source.page_id, source.row_id);
+        await run("DELETE FROM text_links WHERE page_id=? AND row_id=?", source.page_id, source.row_id);
+        for (const target of targets ?? linkTargets((await sourceHtml()) || ""))
           await run(
             "INSERT INTO text_links(page_id,row_id,target) VALUES(?,?,?) ON CONFLICT DO NOTHING",
             source.page_id,

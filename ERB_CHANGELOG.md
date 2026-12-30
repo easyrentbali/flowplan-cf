@@ -1,5 +1,9 @@
 # EasyRent Flowplan changes
 
+## 0.15.0-cf.5 — 2026-12-30
+
+- Bound native backlink refresh batches by dirty-source, removed-link and inserted-link row images so page reads after a bulk import remain within the existing journal admission.
+
 ## 0.15.0-cf.4 — 2026-12-30
 
 - Keep native schema additions within the transaction journal bound when new stored fields have no existing values. Preserve full reindexing for changed access/search rules, removals, computed properties and value restoration.

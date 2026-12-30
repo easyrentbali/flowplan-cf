@@ -66,3 +66,23 @@ test('adding empty stored fields to 282 native records stays inside real outbox 
   assert.equal(rows?.n,initialDirty?.n);
  });
 });
+
+test('native backlink refresh drains more than190 sources with real outbox admission',async()=>{
+ const {drainTextLinks}=await import('../lib/text-links');
+ const links=Array.from({length:36},(_,i)=>'<a href="/#page=target_'+i+'">target</a>').join('');
+ await run('UPDATE rows SET content=? WHERE page_id=?',links,page);
+ await run('DELETE FROM row_activity_queue');
+ sql.exec('DELETE FROM _flowplan_cf_delta');
+ await workerContexts.run(scope,async()=>{
+  await drainTextLinks();
+  assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM text_link_dirty'))?.n,0);
+  assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM text_links WHERE row_id IN (SELECT id FROM rows WHERE page_id=?)',page))?.n,282*36);
+ });
+ await run("INSERT INTO text_link_dirty(page_id,row_id) SELECT '',id FROM rows WHERE page_id=? ON CONFLICT DO NOTHING",page);
+ sql.exec('DELETE FROM _flowplan_cf_delta');
+ await workerContexts.run(scope,async()=>{
+  await drainTextLinks();
+  assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM text_link_dirty'))?.n,0);
+  assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM text_links WHERE row_id IN (SELECT id FROM rows WHERE page_id=?)',page))?.n,282*36);
+ });
+});
