@@ -1,5 +1,9 @@
 # EasyRent Flowplan changes
 
+## 0.15.0-cf.4 — 2026-12-30
+
+- Keep native schema additions within the transaction journal bound when new stored fields have no existing values. Preserve full reindexing for changed access/search rules, removals, computed properties and value restoration.
+
 ## 0.15.0-cf.1 — 2026-12-19
 
 - Use current-page metadata for editor commands when a newly created page is not yet present in the sidebar snapshot.

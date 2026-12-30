@@ -39,7 +39,7 @@ test('native original registration rechecks permissions, preserves ownership and
   const storage={transaction:async<T>(callback:()=>Promise<T>)=>{const n=depth++,name='original_'+n;d.exec(n?'SAVEPOINT '+name:'BEGIN');try{const value=await callback();d.exec(n?'RELEASE '+name:'COMMIT');return value;}catch(e){d.exec(n?'ROLLBACK TO '+name:'ROLLBACK');if(n)d.exec('RELEASE '+name);throw e;}finally{depth--;}}};
   const tx=new NativeTransactions(storage,async()=>{}),objects=new Map<string,{data:Buffer;metadata?:Record<string,string>}>(),parts=new Map<string,{key:string;metadata:Record<string,string>;data?:Buffer}>();
   const uploads={
-    get:async(key:string)=>{const o=objects.get(key);return o?{size:o.data.length,customMetadata:o.metadata,text:async()=>o.data.toString(),body:new Response(o.data).body}:null;},
+    get:async(key:string)=>{const o=objects.get(key);return o?{size:o.data.length,customMetadata:o.metadata,text:async()=>o.data.toString(),body:new Response(Uint8Array.from(o.data).buffer).body}:null;},
     head:async(key:string)=>{const o=objects.get(key);return o?{size:o.data.length,customMetadata:o.metadata}:null;},
     put:async(key:string,data:string)=>{objects.set(key,{data:Buffer.from(data)});},delete:async(key:string)=>{objects.delete(key);},
     list:async({prefix}:{prefix:string})=>({objects:[...objects.keys()].filter(key=>key.startsWith(prefix)).map(key=>({key})),truncated:false}),

@@ -1,4 +1,5 @@
 import { VIEW_MODULE } from "./feature-modules";
+import { searchSchemaRefresh } from "./search-schema-refresh";
 import { inlineDatabaseSetup, inlineViewTypes } from "./inline-database";
 import { MAX_PROPERTIES } from "./page-properties";
 import { slaCommented } from "./sla-server";
@@ -3706,10 +3707,7 @@ async function runCommand(
         await validateViewRowOrders(pid(), views);
         // Changed read rules change what search may index, so does "In
         // Suche einbeziehen" (#1170).
-        if (
-          JSON.stringify(d.fields.map((f) => [f.id, f.access?.read ?? null, f.searchable ?? true])) !==
-          JSON.stringify(fields.map((f) => [f.id, f.access?.read ?? null, f.searchable ?? true]))
-        ) {
+        if (await searchSchemaRefresh(pid(), d.fields, fields, b.restoreValues === true)) {
           await run(
             "INSERT INTO search_dirty(page_id,row_id) SELECT page_id,id FROM rows WHERE page_id=? ON CONFLICT DO NOTHING",
             pid(),
