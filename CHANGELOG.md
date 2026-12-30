@@ -2,6 +2,10 @@
 
 All releases of Flowplan, newest first. Written by the release workflow: the curated notes of release-notes/ where a release has them, and its commits.
 
+## v0.15.0-cf.3 – 2026-12-30
+
+- Native Workers: bounded, owner-bound R2 multipart original uploads with streamed SHA256 verification and authoritative permission/quota checks.
+
 ## v0.15.0 – 2026-12-17
 
 ### Security

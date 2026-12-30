@@ -12,6 +12,8 @@
 // purpose, spaceId, parentId, rowId, fileId); "import": workspaceId, spaceId
 // and target ("source" or "zip"). The limits of the target are checked at
 // the start, before anything is sent, and again at the end.
+import { originalUploadsFor } from "@/lib/workers/original-upload-app";
+import { OriginalUploadError } from "@/lib/workers/original-upload";
 import { randomBytes } from "node:crypto";
 import { mkdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
@@ -33,6 +35,7 @@ const noStore = { headers: { "Cache-Control": "private, no-store" } };
 type Context = { params: Promise<{ path?: string[] }> };
 
 function failure(e: unknown) {
+  if (e instanceof OriginalUploadError) return NextResponse.json({ error: e.message }, { status: e.status });
   if (e instanceof z.ZodError || e instanceof SyntaxError) return NextResponse.json({ error: "Ungültige Eingabe." }, { status: 400 });
   if (!(e instanceof HttpError)) console.error(e);
   return NextResponse.json(
@@ -77,11 +80,13 @@ const startSchema = z.object({
   type: z.string().max(200).optional(),
   fields: z.record(z.string(), z.string().max(300)).optional(),
   partSize: z.number().int().positive().optional(),
+  nativeSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 });
 
 async function handleGET(_req: Request, { params }: Context) {
   try {
     const user = await requireUser();
+    if (new URL(_req.url).searchParams.get("native") === "1") return NextResponse.json(await originalUploadsFor(user).status(uploadId((await params).path, 1)), noStore);
     return NextResponse.json(await uploadStatus(user.id, uploadId((await params).path, 1)), noStore);
   } catch (e) {
     return failure(e);
@@ -100,6 +105,11 @@ async function handlePOST(req: Request, { params }: Context) {
       const fields = new Map(Object.entries(body.fields ?? {}));
       const file = { size: body.size, type: body.type ?? "" };
       const limits = await limitsFor(user, body.purpose, fields, file);
+      if (body.nativeSha256) {
+        if (body.purpose !== "upload" || Object.keys(body.fields ?? {}).some(key => key !== "pageId")) throw new HttpError(400, "Native originals support existing page attachments only.");
+        const pageId = z.uuid().parse(fields.get("pageId"));
+        return NextResponse.json(await originalUploadsFor(user).start({ pageId, name: body.name, type: body.type ?? "", size: body.size, sha256: body.nativeSha256 }, 2 * limits.maxBytes), noStore);
+      }
       if (body.size > limits.maxBytes) throw limits.tooLarge();
       return NextResponse.json(
         await startUpload(
@@ -120,6 +130,7 @@ async function handlePOST(req: Request, { params }: Context) {
     if (path.length !== 2 || path[1] !== "complete") throw new HttpError(404, "Nicht gefunden.");
     const id = path[0];
     const { size } = z.object({ size: z.number().int().positive() }).parse(await readJsonLimited(req, 4_000));
+    if (new URL(req.url).searchParams.get("native") === "1") return NextResponse.json(await originalUploadsFor(user).complete(id, size), noStore);
     const taken = await takeUpload(user.id, id, size);
     const fields = new Map(Object.entries(taken.meta.fields));
     try {
@@ -156,6 +167,7 @@ async function handlePUT(req: Request, { params }: Context) {
     const id = uploadId((await params).path, 1);
     const raw = new URL(req.url).searchParams.get("offset");
     const offset = raw !== null && /^\d{1,15}$/.test(raw) ? Number(raw) : -1;
+    if (new URL(req.url).searchParams.get("native") === "1") return NextResponse.json(await originalUploadsFor(user).part(id, offset, req.body), noStore);
     const length = req.headers.get("content-length");
     return NextResponse.json(await putPart(user.id, id, offset, length && /^\d{1,15}$/.test(length) ? Number(length) : null, req.body), noStore);
   } catch (e) {
