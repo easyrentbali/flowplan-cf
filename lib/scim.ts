@@ -46,6 +46,7 @@ import { reapplySsoUser } from "./sso-mappings";
 import { identityOwner } from "./identities";
 import {
   ENTERPRISE_SCHEMA,
+  FLOWPLAN_USER_SCHEMA,
   GROUP_SCHEMA,
   ScimFilterError,
   USER_SCHEMA,
@@ -62,7 +63,7 @@ import { mapAsync } from "./each-async";
 const ERROR_SCHEMA = "urn:ietf:params:scim:api:messages:2.0:Error";
 const LIST_SCHEMA = "urn:ietf:params:scim:api:messages:2.0:ListResponse";
 const PATCH_SCHEMA = "urn:ietf:params:scim:api:messages:2.0:PatchOp";
-export const FLOWPLAN_USER_SCHEMA = "urn:ietf:params:scim:schemas:extension:flowplan:2.0:User";
+export { FLOWPLAN_USER_SCHEMA } from "./scim-filter";
 export const SCIM_CONTENT_TYPE = "application/scim+json; charset=utf-8";
 const MAX_COUNT = 200;
 const MAX_TOKENS = 20;
@@ -154,26 +155,45 @@ export type ScimOverview = Awaited<ReturnType<typeof scimOverview>>;
 // address – when its e-mail matches. Only an unambiguous match counts.
 // The claimed account also gets the identity (user_identities, #101).
 export async function claimProvisionedAccount(subject: string, sub: string, email: string, emailVerified: boolean) {
-  const issuer = subject.slice(0, subject.length - sub.length - 1);
-  if (await identityOwner(issuer, sub)) return;
-  const candidates = await all<{ id: string }>(
-    `SELECT u.id FROM scim_users s JOIN users u ON u.id=s.user_id WHERE u.subject LIKE 'scim:%'
-       AND (s.external_id=? OR (?=1 AND u.email<>'' AND lower(u.email)=lower(?)))`,
-    sub,
-    emailVerified ? 1 : 0,
-    email,
-  );
-  if (candidates.length !== 1) return;
-  await run("UPDATE users SET subject=? WHERE id=?", subject, candidates[0].id);
-  await run(
-    "INSERT INTO user_identities(id,user_id,provider,issuer,subject,email,created_at) VALUES(?,?,'oidc',?,?,?,?) ON CONFLICT DO NOTHING",
-    id(),
-    candidates[0].id,
-    issuer,
-    sub,
-    email,
-    Date.now(),
-  );
+  return await transaction(async () => {
+    const issuer = subject.slice(0, subject.length - sub.length - 1);
+    const owner = await identityOwner(issuer, sub);
+    if (owner) {
+      await confirmNativeProfile(owner, sub, email, emailVerified);
+      return;
+    }
+    const candidates = await all<{ id: string }>(
+      `SELECT u.id FROM scim_users s JOIN users u ON u.id=s.user_id WHERE u.subject LIKE 'scim:%'
+         AND (s.external_id=? OR (?=1 AND u.email<>'' AND lower(u.email)=lower(?)
+           AND NOT EXISTS(SELECT 1 FROM local_accounts a WHERE a.user_id=u.id)))`,
+      sub,
+      emailVerified ? 1 : 0,
+      email,
+    );
+    if (candidates.length !== 1) return;
+    await run("UPDATE users SET subject=? WHERE id=?", subject, candidates[0].id);
+    await run(
+      "INSERT INTO user_identities(id,user_id,provider,issuer,subject,email,created_at) VALUES(?,?,'oidc',?,?,?,?) ON CONFLICT DO NOTHING",
+      id(),
+      candidates[0].id,
+      issuer,
+      sub,
+      email,
+      Date.now(),
+    );
+    // No confirmation from provisioning alone: the exact linked OIDC subject
+    // must vouch for the same address before the password setup can use it.
+    if (await identityOwner(issuer, sub) === candidates[0].id)
+      await confirmNativeProfile(candidates[0].id, sub, email, emailVerified);
+  });
+}
+
+async function confirmNativeProfile(userId: string, sub: string, email: string, verified: boolean) {
+  if (!verified || !email) return;
+  const profile = await one("SELECT 1 FROM local_accounts a JOIN scim_users s ON s.user_id=a.user_id WHERE a.user_id=? AND s.external_id=? AND lower(a.email)=lower(?) AND a.password_hash='' AND a.is_admin=0 AND a.email_verified=0", userId, sub, email);
+  if (!profile) return;
+  await run("UPDATE local_accounts SET email_verified=1 WHERE user_id=?", userId);
+  await run("UPDATE users SET email_verified=1 WHERE id=? AND lower(email)=lower(?)", userId, email);
 }
 
 // ---- Resources ----
@@ -213,7 +233,7 @@ async function renderUser(row: UserRow): Promise<Json> {
   );
   const formatted = [row.given_name, row.family_name].filter(Boolean).join(" ");
   return {
-    schemas: [USER_SCHEMA],
+    schemas: [USER_SCHEMA, FLOWPLAN_USER_SCHEMA],
     id: row.id,
     ...(row.external_id ? { externalId: row.external_id } : {}),
     userName: row.user_name,
@@ -225,6 +245,7 @@ async function renderUser(row: UserRow): Promise<Json> {
     displayName: row.display_name || row.name,
     ...(row.email ? { emails: [{ value: row.email, type: "work", primary: true }] } : {}),
     active: !row.disabled,
+    [FLOWPLAN_USER_SCHEMA]: { nativePasswordProfile: await isLocal(row.user_id) },
     groups: groups.map((g) => ({ value: g.id, display: g.display_name, $ref: `${scimBase()}/Groups/${g.id}` })),
     meta: meta("User", row),
   };
@@ -266,7 +287,7 @@ const bool = (value: unknown, fallback: boolean) => {
 };
 // named: the request names the person (displayName, name); activeGiven:
 // it says whether the account is active.
-type UserInput = { userName: string; externalId: string | null; givenName: string | null; familyName: string | null; displayName: string | null; email: string; active: boolean; named: boolean; activeGiven: boolean; linkExisting: boolean };
+type UserInput = { userName: string; externalId: string | null; givenName: string | null; familyName: string | null; displayName: string | null; email: string; active: boolean; named: boolean; activeGiven: boolean; linkExisting: boolean; nativePasswordProfile: boolean };
 function userInput(r: unknown): UserInput {
   if (!r || typeof r !== "object" || Array.isArray(r)) throw new ScimError(400, "A JSON object is expected.", "invalidSyntax");
   const userName = str(getKey(r, "userName"), "userName");
@@ -295,6 +316,7 @@ function userInput(r: unknown): UserInput {
     named: !!(givenName || familyName || displayName),
     activeGiven: rawActive !== undefined && rawActive !== null,
     linkExisting: bool(getKey(getKey(r, FLOWPLAN_USER_SCHEMA), "linkExisting"), false),
+    nativePasswordProfile: bool(getKey(getKey(r, FLOWPLAN_USER_SCHEMA), "nativePasswordProfile"), false),
   };
 }
 const flowplanName = (u: UserInput) => (u.displayName || [u.givenName, u.familyName].filter(Boolean).join(" ") || u.userName).slice(0, 80);
@@ -433,6 +455,17 @@ async function setActive(userId: string, active: boolean) {
   }
 }
 const isLocal = async (userId: string) => !!(await one("SELECT 1 FROM local_accounts WHERE user_id=?", userId));
+async function ensureNativeProfile(userId: string, requested: boolean) {
+  if (!requested || await isLocal(userId)) return;
+  const user = await one<{ email: string }>("SELECT email FROM users WHERE id=?", userId);
+  if (!user?.email) throw new ScimError(400, "A native password profile requires an e-mail address.", "invalidValue");
+  if (await one("SELECT 1 FROM local_accounts WHERE lower(email)=lower(?)", user.email))
+    throw new ScimError(409, "This address already has a native password profile.", "uniqueness");
+  // No password is accepted over SCIM. Existing profiles, roles, passwords
+  // and confirmations are untouched, including on repeated requests.
+  await run("INSERT INTO local_accounts(user_id,email,password_hash,is_admin,email_verified,verify_required,created_at) VALUES(?,?,'',0,0,1,?)", userId, user.email, Date.now());
+  await audit("", "scim.user.native-profile", userId);
+}
 async function updateProfile(userId: string, input: UserInput, linking = false) {
   // Linking an existing account: its name stays unless the request names
   // the person (the userName alone is no name).
@@ -485,6 +518,7 @@ async function createUser(body: unknown) {
     // A linked account keeps its state unless the request says otherwise.
     if (!linking || input.activeGiven) await setActive(userId, input.active);
     await reapplySsoUser(userId);
+    await ensureNativeProfile(userId, input.nativePasswordProfile);
     await audit("", linking ? "scim.user.link" : "scim.user.create", userId, input.userName);
     return await renderUser((await userRow(scimId))!);
   });
@@ -506,6 +540,7 @@ async function replaceUser(scimId: string, input: UserInput) {
     );
     await updateProfile(row.user_id, input);
     await setActive(row.user_id, input.active);
+    await ensureNativeProfile(row.user_id, input.nativePasswordProfile);
     return await renderUser((await userRow(scimId))!);
   });
 }
@@ -740,13 +775,17 @@ const schemas = () => [
   {
     id: FLOWPLAN_USER_SCHEMA,
     name: "FlowplanUser",
-    description: "Flowplan's request-only options for creating users",
+    description: "Flowplan provisioning options",
     attributes: [
       attribute("linkExisting", {
         type: "boolean",
         mutability: "writeOnly",
         returned: "never",
         description: "Only link an existing account with this confirmed e-mail address; never create one (404 without).",
+      }),
+      attribute("nativePasswordProfile", {
+        type: "boolean",
+        description: "Opt in to an empty non-admin native password profile. True in readback when one exists. False or omission never removes a profile or changes a password. Set group memberships first; existing native-account mapping rules apply.",
       }),
     ],
     meta: { resourceType: "Schema", location: `${scimBase()}/Schemas/${FLOWPLAN_USER_SCHEMA}` },

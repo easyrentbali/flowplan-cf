@@ -30,7 +30,11 @@ Mit SCIM 2.0 legt der Identitätsanbieter Konten in Flowplan an, hält Name und 
 
 Nicht unterstützt: Bulk, Sortierung, `/Me` und Passwortänderungen (Flowplan speichert für SCIM-Konten kein Passwort).
 
-### SCIM bei verbreiteten Anbietern
+#### Optionales natives Passwortprofil {since=0.15.1}
+
+Der Cloudflare-Fork akzeptiert `nativePasswordProfile: true` in der Erweiterung `urn:ietf:params:scim:schemas:extension:flowplan:2.0:User` bei POST, PUT oder PATCH. SCIM-Gruppenmitgliedschaften für Arbeitsbereiche müssen **vorher** zugewiesen werden: Die bestehende Regel, dass native Konten ihre Mitgliedschaften behalten, gilt weiterhin. Die Antwort zeigt, ob das Profil existiert. Es beginnt ohne Passwort, ohne Administratorrolle und mit unbestätigter Adresse. Nach SSO mit exakt dem provisionierten Subject und einer bestätigten übereinstimmenden Adresse kann die Person in ihren Anmeldeeinstellungen über die bestehende Bestätigung ein Passwort setzen. SCIM nimmt keine Passwörter entgegen und gibt sie weder aus noch setzt oder synchronisiert es sie. Vorhandene Profile und Passwörter bleiben unverändert; false oder Weglassen entfernt sie nicht. Eine Deaktivierung beendet weiterhin native und SSO-Sitzungen.
+
+## SCIM bei verbreiteten Anbietern
 
 - **Okta**: App-Integration (SAML oder OIDC) → **Provisioning** → „SCIM connector base URL“ = `<APP_URL>/api/scim/v2`, „Unique identifier field for users“ = `userName`, Authentication Mode **HTTP Header** mit dem Token. Unter „To App“ *Create Users*, *Update User Attributes* und *Deactivate Users* einschalten; Gruppen unter **Push Groups** hinzufügen.
 - **Microsoft Entra ID**: Unternehmensanwendung → **Bereitstellung** → Modus *Automatisch*, „Mandanten-URL“ = `<APP_URL>/api/scim/v2`, „Geheimes Token“ = der Token, **Verbindung testen**. In den Attributzuordnungen `userPrincipalName` → `userName` und `objectId` → `externalId` belassen; Bereich auf „Nur zugewiesene Benutzer und Gruppen“. Entra arbeitet in Zyklen von etwa 40 Minuten.

@@ -28,7 +28,11 @@ With SCIM 2.0 your identity provider creates accounts in Flowplan, keeps name an
 - Accounts with e-mail and password can be linked and deactivated, but mappings do not change their memberships.
 - The **last SCIM requests** with their status are listed under **Settings → Instance → Sign-in & SSO → SCIM tokens** – useful when the provider reports errors.
 
-Not supported: bulk, sorting, `/Me` and password changes (Flowplan stores no password for SCIM accounts).
+Not supported: bulk, sorting, `/Me` and password changes over SCIM.
+
+### Optional native password profile {since=0.15.1}
+
+The Cloudflare fork accepts `nativePasswordProfile: true` in the `urn:ietf:params:scim:schemas:extension:flowplan:2.0:User` extension on POST, PUT or PATCH. Provision workspace SCIM group memberships **before** requesting the profile: the existing rule that native accounts keep their memberships still applies. Readback reports whether the profile exists. It starts with an empty password, no administrator role and an unconfirmed address. After SSO with the exact provisioned subject and a verified matching address, the person can set a password through the existing confirmation flow in their sign-in settings. SCIM never accepts, returns, resets or synchronizes passwords. Existing profiles and passwords remain unchanged; false or omission does not remove them. Deactivation still ends both native and SSO sessions.
 
 ### SCIM with common providers
 

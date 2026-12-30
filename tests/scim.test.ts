@@ -34,6 +34,7 @@ async function scim(method: string, path: string, body?: unknown, auth = `Bearer
   return { status: result.status, body: result.body as Json, headers: result.headers || {} };
 }
 const disabled = async (userId: string) => (await one<{ disabled: number }>("SELECT disabled FROM users WHERE id=?", userId))?.disabled;
+const profileSchema = "urn:ietf:params:scim:schemas:extension:flowplan:2.0:User";
 const userIdOf = async (scimId: string) => (await one<{ user_id: string }>("SELECT user_id FROM scim_users WHERE id=?", scimId))!.user_id;
 async function session(userId: string, groups: string[] = []) {
   await run(
@@ -350,4 +351,62 @@ test("a new address from SCIM is not confirmed by the old address's confirmation
   // Another address: nobody vouched for it yet.
   await scim("PUT", `/Users/${created.body.id}`, okta("mallory@example.com", { externalId: "mallory", emails: [{ primary: true, value: "victim2@example.com" }] }));
   assert.deepEqual({ ...(await verified()) }, { email: "victim2@example.com", email_verified: 0 });
+});
+
+test("native password profile is opt-in, empty, non-admin and confirmed by matching verified OIDC", async () => {
+  const created = await scim("POST", "/Users", okta("native-profile@example.com", {
+    externalId: "native-profile-sub", [profileSchema]: { nativePasswordProfile: true },
+  }));
+  assert.equal(created.status, 201);
+  assert.equal(created.body[profileSchema].nativePasswordProfile, true);
+  const uid = await userIdOf(created.body.id);
+  const account = () => one<{ password_hash: string; is_admin: number; email_verified: number }>(
+    "SELECT password_hash,is_admin,email_verified FROM local_accounts WHERE user_id=?", uid);
+  assert.deepEqual(await account(), { password_hash: "", is_admin: 0, email_verified: 0 });
+  await claimProvisionedAccount("https://idp|native-profile-sub", "native-profile-sub", "other@example.com", true);
+  assert.equal((await account())?.email_verified, 0);
+  await claimProvisionedAccount("https://idp|native-profile-sub", "native-profile-sub", "NATIVE-PROFILE@example.com", true);
+  assert.equal((await account())?.email_verified, 1);
+  assert.equal((await one<{ email_verified: number }>("SELECT email_verified FROM users WHERE id=?", uid))?.email_verified, 1);
+  assert.equal((await scim("GET", `/Users/${created.body.id}`)).body[profileSchema].nativePasswordProfile, true);
+  assert.equal((await scim("GET", `/Users/${created.body.id}`)).body.password, undefined);
+});
+
+test("native profile PATCH preserves passwords and admin status", async () => {
+  const created = await scim("POST", "/Users", okta("profile-patch@example.com"));
+  const uid = await userIdOf(created.body.id);
+  assert.equal(await one("SELECT 1 FROM local_accounts WHERE user_id=?", uid), undefined);
+  const patch = (value: unknown) => scim("PATCH", `/Users/${created.body.id}`, {
+    Operations: [{ op: "add", path: profileSchema, value: { nativePasswordProfile: value } }],
+  });
+  assert.equal((await patch("invalid")).status, 400);
+  assert.equal((await patch(true)).status, 200);
+  await run("UPDATE local_accounts SET password_hash='existing-hash',is_admin=1 WHERE user_id=?", uid);
+  assert.equal((await patch(true)).status, 200);
+  assert.equal((await patch(false)).status, 200);
+  assert.deepEqual(await one("SELECT password_hash,is_admin FROM local_accounts WHERE user_id=?", uid),
+    { password_hash: "existing-hash", is_admin: 1 });
+  const off = await scim("PATCH", `/Users/${created.body.id}`, { Operations: [{ op: "replace", path: "active", value: false }] });
+  assert.equal(off.body.active, false);
+});
+
+test("native profile rejects address collisions atomically", async () => {
+  const collision = id();
+  await run("INSERT INTO users(id,subject,name,email,email_verified) VALUES(?,?,?,?,0)", collision, `local:${collision}`, "Other", "profile-collision@example.com");
+  await run("INSERT INTO local_accounts(user_id,email,password_hash,is_admin,email_verified,created_at) VALUES(?,?,?,0,0,?)",
+    collision, "profile-collision@example.com", "keep", Date.now());
+  const created = await scim("POST", "/Users", okta("profile-collision@example.com", { [profileSchema]: { nativePasswordProfile: true } }));
+  assert.equal(created.status, 409);
+  assert.equal((await scim("GET", `/Users?filter=${encodeURIComponent('userName eq "profile-collision@example.com"')}`)).body.totalResults, 0);
+  assert.equal((await one<{ password_hash: string }>("SELECT password_hash FROM local_accounts WHERE user_id=?", collision))?.password_hash, "keep");
+});
+
+test("a native profile cannot be claimed by another subject using only its e-mail", async () => {
+  const created = await scim("POST", "/Users", okta("profile-subject@example.com", {
+    externalId: "profile-exact-sub", [profileSchema]: { nativePasswordProfile: true },
+  }));
+  const uid = await userIdOf(created.body.id);
+  await claimProvisionedAccount("https://idp|different-sub", "different-sub", "profile-subject@example.com", true);
+  assert.equal((await one<{ subject: string }>("SELECT subject FROM users WHERE id=?", uid))?.subject, "scim:profile-exact-sub");
+  assert.equal((await one<{ email_verified: number }>("SELECT email_verified FROM local_accounts WHERE user_id=?", uid))?.email_verified, 0);
 });

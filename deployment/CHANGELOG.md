@@ -1,5 +1,10 @@
 # Cloudflare hosting changes
 
+## 0.15.0-cf.2 — 2026-12-30
+
+- Add opt-in SCIM native password profiles without password synchronization or administrator elevation.
+- Confirm empty native profiles only after an exact provisioned OIDC subject presents the same verified address; retain native membership rules and dual-session deactivation.
+
 ## 0.1.0 — 2026-12-18
 
 - Isolated CloudflareContainer/PostgreSQL/R2 comparison runtime with a two-hour admission deadline.
