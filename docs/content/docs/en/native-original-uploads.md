@@ -17,3 +17,5 @@ Adding empty stored properties on the native Cloudflare runtime does not reindex
 Native backlink refreshes also budget removed and inserted link rows per transaction. Pages remain readable after a large import without raising the journal limit.
 
 Record previews on the native runtime refresh in batches of80 records. Both the cleared dirty markers and refreshed previews fit the unchanged journal limit, including after a large import.
+
+Moving a page below another page in the same space preserves descendant space assignments without redundant writes. Actual space moves still update the descendants and retain permission and protection checks.

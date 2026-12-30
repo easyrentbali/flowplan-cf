@@ -17,3 +17,5 @@ Neue leere gespeicherte Eigenschaften im nativen Cloudflare-Betrieb indexieren n
 Native Rückverweise berücksichtigen auch entfernte und neue Verweiszeilen pro Transaktion. Seiten bleiben nach großen Importen lesbar, ohne die Journalgrenze anzuheben.
 
 Datensatzvorschauen im nativen Betrieb werden in Gruppen von80 Einträgen aktualisiert. Entfernte Markierungen und neue Vorschauen passen auch nach großen Importen unter die unveränderte Journalgrenze.
+
+Beim Verschieben unter eine Seite im selben Bereich bleiben die Bereichszuweisungen der Unterseiten ohne unnötige Schreibvorgänge erhalten. Echte Bereichswechsel aktualisieren weiterhin die Unterseiten und prüfen Berechtigungen und Schutz.

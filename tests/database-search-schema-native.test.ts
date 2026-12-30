@@ -97,3 +97,15 @@ test('native record preview refresh fits the real outbox for a large database',a
   assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM row_preview_dirty WHERE row_id IN (SELECT id FROM rows WHERE page_id=?)',page))?.n,0);
  });
 });
+
+test('same-space parent moves do not rewrite descendant spaces and exceed native admission',async()=>{
+ const parent=id();await command(user,{action:'page.create',pageId:parent,workspaceId:wid,spaceId:sid,title:'Destination',kind:'document'});
+ for(let i=0;i<92;i++)await run('INSERT INTO pages(id,workspace_id,space_id,parent_id,title,kind,created_by) VALUES(?,?,?,?,?,?,?)',id(),wid,sid,page,'Child '+i,'document',user.id);
+ await run('DELETE FROM search_dirty');await run('DELETE FROM ai_embed_dirty');await run('DELETE FROM row_activity_queue');
+ sql.exec('DELETE FROM _flowplan_cf_delta');
+ await workerContexts.run(scope,async()=>{
+  await command(user,{action:'page.move',pageId:page,parentId:parent});
+  assert.equal((await one<{parent_id:string}>('SELECT parent_id FROM pages WHERE id=?',page))?.parent_id,parent);
+  assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM pages WHERE parent_id=? AND space_id=?',page,sid))?.n,92);
+ });
+});

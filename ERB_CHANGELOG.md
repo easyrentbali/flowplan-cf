@@ -1,5 +1,9 @@
 # EasyRent Flowplan changes
 
+## 0.15.0-cf.7 — 2026-12-30
+
+- Skip unchanged descendant space assignments during a parent move; retain actual cross-space updates and existing permission/protection checks.
+
 ## 0.15.0-cf.6 — 2026-12-30
 
 - Refresh native record previews in batches of80, counting both dirty-marker deletions and preview writes under the existing190-row journal bound.

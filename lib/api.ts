@@ -2641,7 +2641,7 @@ async function runCommand(
         const wasShielded = await underProtection(p.id);
         afterMove.push(async () => await reindexIfShielded(p.id, wasShielded));
         for (const child of subtree)
-          await run("UPDATE pages SET space_id=? WHERE id=?", sid, child);
+          await run("UPDATE pages SET space_id=? WHERE id=? AND space_id IS DISTINCT FROM ?", sid, child, sid);
         await applyMovePlan(user, subtree, foreignMeta, metaPlan, { workspaceId: destination.workspace_id, spaceId: sid });
         await run(
           "UPDATE pages SET parent_id=?,parent_row_id=?,updated_at=? WHERE id=?",
