@@ -410,3 +410,14 @@ test("a native profile cannot be claimed by another subject using only its e-mai
   assert.equal((await one<{ subject: string }>("SELECT subject FROM users WHERE id=?", uid))?.subject, "scim:profile-exact-sub");
   assert.equal((await one<{ email_verified: number }>("SELECT email_verified FROM local_accounts WHERE user_id=?", uid))?.email_verified, 0);
 });
+
+test("native profile requires the actual login address and rolls back mismatched replacements", async () => {
+  const invalid = await scim("POST", "/Users", okta("profile-invalid@example.com", {
+    emails: [{ value: "other-work@example.com", primary: true }], [profileSchema]: { nativePasswordProfile: true },
+  }));
+  assert.equal(invalid.status, 400);
+  const created = await scim("POST", "/Users", okta("profile-address@example.com", { [profileSchema]: { nativePasswordProfile: true } }));
+  const result = await scim("PUT", `/Users/${created.body.id}`, okta("different-address@example.com", { [profileSchema]: { nativePasswordProfile: true } }));
+  assert.equal(result.status, 409);
+  assert.equal((await scim("GET", `/Users/${created.body.id}`)).body.userName, "profile-address@example.com");
+});

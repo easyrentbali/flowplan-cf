@@ -305,6 +305,7 @@ function userInput(r: unknown): UserInput {
     familyName = str(getKey(name, "familyName"), "name.familyName", 100),
     displayName = str(getKey(r, "displayName"), "displayName", 100) || str(getKey(name, "formatted"), "name.formatted", 100);
   const rawActive = getKey(r, "active");
+  const nativePasswordProfile = bool(getKey(getKey(r, FLOWPLAN_USER_SCHEMA), "nativePasswordProfile"), false);
   return {
     userName,
     externalId: str(getKey(r, "externalId"), "externalId"),
@@ -316,7 +317,7 @@ function userInput(r: unknown): UserInput {
     named: !!(givenName || familyName || displayName),
     activeGiven: rawActive !== undefined && rawActive !== null,
     linkExisting: bool(getKey(getKey(r, FLOWPLAN_USER_SCHEMA), "linkExisting"), false),
-    nativePasswordProfile: bool(getKey(getKey(r, FLOWPLAN_USER_SCHEMA), "nativePasswordProfile"), false),
+    nativePasswordProfile,
   };
 }
 const flowplanName = (u: UserInput) => (u.displayName || [u.givenName, u.familyName].filter(Boolean).join(" ") || u.userName).slice(0, 80);
@@ -455,10 +456,15 @@ async function setActive(userId: string, active: boolean) {
   }
 }
 const isLocal = async (userId: string) => !!(await one("SELECT 1 FROM local_accounts WHERE user_id=?", userId));
-async function ensureNativeProfile(userId: string, requested: boolean) {
-  if (!requested || await isLocal(userId)) return;
+async function ensureNativeProfile(userId: string, input: UserInput) {
+  if (!input.nativePasswordProfile) return;
   const user = await one<{ email: string }>("SELECT email FROM users WHERE id=?", userId);
   if (!user?.email) throw new ScimError(400, "A native password profile requires an e-mail address.", "invalidValue");
+  if (user.email.toLowerCase() !== input.email.toLowerCase())
+    throw new ScimError(409, "The existing native address must be reconciled first.", "uniqueness");
+  if (await isLocal(userId)) return;
+  if (input.userName.toLowerCase() !== user.email.toLowerCase())
+    throw new ScimError(400, "A native password profile requires userName to match the work e-mail address.", "invalidValue");
   if (await one("SELECT 1 FROM local_accounts WHERE lower(email)=lower(?)", user.email))
     throw new ScimError(409, "This address already has a native password profile.", "uniqueness");
   // No password is accepted over SCIM. Existing profiles, roles, passwords
@@ -518,7 +524,7 @@ async function createUser(body: unknown) {
     // A linked account keeps its state unless the request says otherwise.
     if (!linking || input.activeGiven) await setActive(userId, input.active);
     await reapplySsoUser(userId);
-    await ensureNativeProfile(userId, input.nativePasswordProfile);
+    await ensureNativeProfile(userId, input);
     await audit("", linking ? "scim.user.link" : "scim.user.create", userId, input.userName);
     return await renderUser((await userRow(scimId))!);
   });
@@ -540,7 +546,7 @@ async function replaceUser(scimId: string, input: UserInput) {
     );
     await updateProfile(row.user_id, input);
     await setActive(row.user_id, input.active);
-    await ensureNativeProfile(row.user_id, input.nativePasswordProfile);
+    await ensureNativeProfile(row.user_id, input);
     return await renderUser((await userRow(scimId))!);
   });
 }
