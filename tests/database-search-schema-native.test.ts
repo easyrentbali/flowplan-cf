@@ -86,3 +86,14 @@ test('native backlink refresh drains more than190 sources with real outbox admis
   assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM text_links WHERE row_id IN (SELECT id FROM rows WHERE page_id=?)',page))?.n,282*36);
  });
 });
+
+test('native record preview refresh fits the real outbox for a large database',async()=>{
+ const {recordPreviews}=await import('../lib/record-previews');
+ const {rows}=await import('../lib/api');
+ await workerContexts.run(scope,async()=>{
+  const records=await rows(page);
+  const result=await recordPreviews(page,records);
+  assert.equal(result.previews.size,282);
+  assert.equal((await one<{n:number}>('SELECT COUNT(*) n FROM row_preview_dirty WHERE row_id IN (SELECT id FROM rows WHERE page_id=?)',page))?.n,0);
+ });
+});

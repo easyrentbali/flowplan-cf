@@ -15,3 +15,5 @@ Auf der nativen Cloudflare-Installation laden Integrationen Originaldateien ohne
 Neue leere gespeicherte Eigenschaften im nativen Cloudflare-Betrieb indexieren nicht alle vorhandenen Einträge innerhalb der Schema-Transaktion neu. Spätere Zelländerungen aktualisieren weiterhin Suche und KI-Index. Änderungen bestehender Lese- und Suchregeln, entfernte Eigenschaften, berechnete Eigenschaften und wiederhergestellte Werte behalten die vollständige Aktualisierung bei. Die native Journalgrenze bleibt unverändert.
 
 Native Rückverweise berücksichtigen auch entfernte und neue Verweiszeilen pro Transaktion. Seiten bleiben nach großen Importen lesbar, ohne die Journalgrenze anzuheben.
+
+Datensatzvorschauen im nativen Betrieb werden in Gruppen von80 Einträgen aktualisiert. Entfernte Markierungen und neue Vorschauen passen auch nach großen Importen unter die unveränderte Journalgrenze.

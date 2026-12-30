@@ -15,3 +15,5 @@ On the Cloudflare native deployment, integrations can upload non-photo originals
 Adding empty stored properties on the native Cloudflare runtime does not reindex every existing record in the schema transaction. Later cell edits still update search and AI indexes. Changes to existing read/search rules, removed properties, computed properties and restored values retain the full refresh behavior. The native journal admission limit remains unchanged.
 
 Native backlink refreshes also budget removed and inserted link rows per transaction. Pages remain readable after a large import without raising the journal limit.
+
+Record previews on the native runtime refresh in batches of80 records. Both the cleared dirty markers and refreshed previews fit the unchanged journal limit, including after a large import.

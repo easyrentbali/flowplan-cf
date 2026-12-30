@@ -1,5 +1,9 @@
 # EasyRent Flowplan changes
 
+## 0.15.0-cf.6 — 2026-12-30
+
+- Refresh native record previews in batches of80, counting both dirty-marker deletions and preview writes under the existing190-row journal bound.
+
 ## 0.15.0-cf.5 — 2026-12-30
 
 - Bound native backlink refresh batches by dirty-source, removed-link and inserted-link row images so page reads after a bulk import remain within the existing journal admission.

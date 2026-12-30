@@ -12,6 +12,7 @@
 // the record again, and its preview is made anew next time.
 import { all, run, sql, transaction } from "./db";
 import { documentPreview, PREVIEW_FORMAT, type DocumentPreview } from "./document-preview";
+import { workerContext } from "./workers/context";
 
 const BATCH = 200;
 const EMPTY = "";
@@ -40,8 +41,11 @@ export async function recordPreviews(databaseId: string, records: readonly { id:
     (await all<{ row_id: string }>(`SELECT d.row_id FROM row_documents d JOIN rows r ON r.id=d.row_id WHERE r.page_id=?${only}`, databaseId, ...ids)).map((d) => d.row_id),
   );
   const missing = records.filter((r) => !previews.has(r.id) && (documents.has(r.id) || !!r.content)).map((r) => r.id);
-  for (let i = 0; i < missing.length; i += BATCH) {
-    const batch = missing.slice(i, i + BATCH);
+  // Every preview also deletes its dirty marker: at most160 native row
+  // images, leaving room below the190-image journal admission.
+  const batchSize = workerContext() ? 80 : BATCH;
+  for (let i = 0; i < missing.length; i += batchSize) {
+    const batch = missing.slice(i, i + batchSize);
     const marks = batch.map(() => "?").join(",");
     await transaction(async () => {
       await run(`DELETE FROM row_preview_dirty WHERE row_id IN (${marks})`, ...batch);
